@@ -38,7 +38,7 @@ export function Portfolio() {
                             // Every second item sits lower, for an unhurried, staggered rhythm.
                             className={cn(index % 2 === 1 && 'md:mt-24')}
                         >
-                            <Reveal delay={index * 120}>
+                            <Reveal delay={(index % 2) * 120}>
                                 <Work item={item} />
                             </Reveal>
                         </li>
@@ -81,12 +81,14 @@ export function Portfolio() {
 function Work({ item }: { item: PortfolioItem }) {
     const image = (
         <div className="bg-paper-deep overflow-hidden">
-            <img
-                src={item.image}
-                alt={`Tampilan ${item.title}`}
-                loading="lazy"
-                className="ease-out-expo aspect-[4/3] w-full object-cover transition-transform duration-[1.4s] group-hover:scale-[1.03]"
-            />
+            <div data-drift="3">
+                <img
+                    src={item.image}
+                    alt={`Tampilan ${item.title}`}
+                    loading="lazy"
+                    className="ease-out-expo aspect-[4/3] w-full object-cover transition-transform duration-[1.4s] group-hover:scale-[1.03]"
+                />
+            </div>
         </div>
     );
 
@@ -129,6 +131,16 @@ function Work({ item }: { item: PortfolioItem }) {
                             item.title
                         )}
                     </h3>
+                    {item.comingSoon && (
+                        <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[12px]">
+                            <span className="border-ai text-ai border px-2 py-0.5">
+                                Segera hadir
+                            </span>
+                            <span className="text-ink-subtle">
+                                {item.comingSoon}
+                            </span>
+                        </p>
+                    )}
                 </div>
                 <p className="text-ink-muted max-w-[520px] text-[15px] leading-[1.75]">
                     {item.summary}

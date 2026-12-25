@@ -8,6 +8,7 @@ import { Pricing } from '@/components/landing/pricing';
 import { Process } from '@/components/landing/process';
 import { Services } from '@/components/landing/services';
 import { StatusCheck } from '@/components/landing/status-check';
+import { useLocale } from '@/lib/locale';
 import type { Option, PackageCategory } from '@/types';
 
 type Props = {
@@ -16,14 +17,29 @@ type Props = {
     services: Option[];
 };
 
+const copy = {
+    id: {
+        title: 'Jasa Pembuatan Website & Aplikasi',
+        description:
+            'Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), deploy dan maintenance server, pemulihan website kena hack, dan integrasi sistem untuk UMKM, startup, instansi, dan personal.',
+    },
+    en: {
+        title: 'Website & App Development',
+        description:
+            'Miravatech, a professional developer team in Indonesia: websites (Laravel & React), mobile apps (Flutter), server deployment and maintenance, hacked website recovery and system integration.',
+    },
+};
+
 export default function Home({ categories, showPrices, services }: Props) {
+    const t = copy[useLocale()];
+
     return (
         <>
-            <Head title="Jasa Pembuatan Website & Aplikasi">
+            <Head title={t.title}>
                 <meta
                     head-key="description"
                     name="description"
-                    content="Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), deploy dan maintenance server, pemulihan website kena hack, dan integrasi sistem untuk UMKM, startup, instansi, dan personal."
+                    content={t.description}
                 />
             </Head>
 

@@ -8,7 +8,9 @@
         'url' => url('/'),
         'logo' => url('/apple-touch-icon.png'),
         'image' => url('/images/og.jpg'),
-        'description' => 'Tim developer profesional untuk website, aplikasi mobile, dan server.',
+        'description' => $english
+            ? 'Professional developer team for websites, mobile apps and servers.'
+            : 'Tim developer profesional untuk website, aplikasi mobile, dan server.',
         'email' => $contact['email'],
         'telephone' => $contact['whatsapp'] ? '+'.preg_replace('/^0/', '62', preg_replace('/\D/', '', $contact['whatsapp'])) : null,
         'sameAs' => $contact['instagram'] ? ['https://instagram.com/'.ltrim($contact['instagram'], '@')] : null,
@@ -19,7 +21,7 @@
         ],
         'makesOffer' => collect(App\Enums\ServiceEnum::cases())
             ->reject(fn ($service) => $service === App\Enums\ServiceEnum::Other)
-            ->map(fn ($service) => ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $service->label()]])
+            ->map(fn ($service) => ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => $service->label(app()->getLocale())]])
             ->values(),
     ]);
 @endphp

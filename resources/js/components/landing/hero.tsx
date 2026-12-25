@@ -7,10 +7,35 @@ import {
     Container,
     WhatsappLink,
 } from '@/components/landing/primitives';
+import { sectionHref, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import { CONSULT_MESSAGE } from '@/lib/whatsapp';
 
+const copy = {
+    id: {
+        lines: ['Teknologi yang', 'membawa bisnis', 'ke masa depan'],
+        intro: 'Miravatech membangun website, aplikasi mobile, dan server yang rapi dan mudah dikembangkan. Harga bersahabat untuk bisnis yang baru mulai, dengan standar kerja yang siap untuk skala lebih besar.',
+        audienceLabel: 'Untuk',
+        audience: 'UMKM, industri, klien internasional',
+        consult: 'Konsultasi gratis',
+        packages: 'Lihat paket',
+        meaning: 'mirai · masa depan',
+    },
+    en: {
+        lines: ['Technology that', 'takes business', 'to the future'],
+        intro: 'Miravatech builds websites, mobile apps and servers that are clean and easy to extend. Friendly prices for businesses just starting out, with working standards ready for a larger scale.',
+        audienceLabel: 'For',
+        audience: 'Small businesses, industry, international clients',
+        consult: 'Free consultation',
+        packages: 'See packages',
+        meaning: 'mirai · the future',
+    },
+};
+
 export function Hero() {
+    const locale = useLocale();
+    const t = copy[locale];
+
     return (
         <section className="relative overflow-hidden">
             <p
@@ -25,10 +50,11 @@ export function Hero() {
             <Container className="flex min-h-[min(calc(100svh-4rem),760px)] flex-col justify-between gap-12 pt-12 pb-10 sm:min-h-[min(calc(100svh-5rem),840px)] sm:pt-16 lg:gap-16 lg:pt-20">
                 <div className="grid items-end gap-12 lg:grid-cols-12 lg:gap-10">
                     <h1 className="font-display text-[44px] leading-[1.02] font-light tracking-[-0.045em] sm:text-[72px] lg:col-span-7 lg:text-[76px] xl:text-[92px]">
-                        <MaskLine>Teknologi yang</MaskLine>
-                        <MaskLine delay={120}>membawa bisnis</MaskLine>
+                        <MaskLine>{t.lines[0]}</MaskLine>
+                        <MaskLine delay={120}>{t.lines[1]}</MaskLine>
                         <MaskLine delay={240}>
-                            ke masa depan<span className="text-ai">.</span>
+                            {t.lines[2]}
+                            <span className="text-ai">.</span>
                         </MaskLine>
                     </h1>
 
@@ -42,18 +68,15 @@ export function Hero() {
                         style={{ '--delay': '800ms' } as React.CSSProperties}
                     >
                         <p className="text-ink-muted max-w-[440px] text-[15px] leading-[1.75] sm:text-base lg:col-span-5">
-                            Miravatech membangun website, aplikasi mobile, dan
-                            server yang rapi dan mudah dikembangkan. Harga
-                            bersahabat untuk bisnis yang baru mulai, dengan
-                            standar kerja yang siap untuk skala lebih besar.
+                            {t.intro}
                         </p>
 
                         <dl className="flex flex-col gap-3 text-[13px] lg:col-span-3">
                             <div className="flex gap-4">
                                 <dt className="text-ink-subtle w-16 shrink-0">
-                                    Untuk
+                                    {t.audienceLabel}
                                 </dt>
-                                <dd>UMKM, industri, klien internasional</dd>
+                                <dd>{t.audience}</dd>
                             </div>
                             <div className="flex gap-4">
                                 <dt className="text-ink-subtle w-16 shrink-0">
@@ -63,19 +86,19 @@ export function Hero() {
                             </div>
                         </dl>
 
-                        <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row lg:col-span-4 lg:justify-end">
+                        <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row lg:col-span-4 lg:flex-wrap lg:content-start lg:justify-end">
                             <WhatsappLink
-                                message={CONSULT_MESSAGE}
+                                message={CONSULT_MESSAGE[locale]}
                                 className={cn(buttonPrimary, 'h-13 px-7')}
                             >
-                                Konsultasi gratis
+                                {t.consult}
                                 <ArrowRight className="size-4" />
                             </WhatsappLink>
                             <a
-                                href="/#paket"
+                                href={sectionHref(locale, 'paket')}
                                 className={cn(buttonOutline, 'h-13 px-7')}
                             >
-                                Lihat paket
+                                {t.packages}
                             </a>
                         </div>
                     </div>
@@ -112,7 +135,7 @@ function Sunrise({ className }: { className?: string }) {
                     未来
                 </span>
                 <span className="font-mono tracking-[0.08em] uppercase">
-                    mirai · masa depan
+                    {copy[useLocale()].meaning}
                 </span>
             </div>
         </div>

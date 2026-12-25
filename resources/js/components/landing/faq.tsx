@@ -5,12 +5,28 @@ import { useId, useState } from 'react';
 import { Container, SectionHeading } from '@/components/landing/primitives';
 import { faq } from '@/data/faq';
 import type { FaqItem } from '@/data/faq';
+import { useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 
 // Answers that still hold a [PLACEHOLDER] stay hidden until the real policy is filled in.
-const answered = faq.filter((item) => !/\[[^\]]+\]/.test(item.answer));
+const isAnswered = (item: FaqItem) => !/\[[^\]]+\]/.test(item.answer);
+
+const copy = {
+    id: {
+        title: 'Yang sering ditanyakan.',
+        intro: 'Pertanyaan lain? Tanyakan langsung lewat WhatsApp.',
+    },
+    en: {
+        title: 'Common questions.',
+        intro: 'Something else? Ask us on WhatsApp.',
+    },
+};
 
 export function Faq() {
+    const locale = useLocale();
+    const t = copy[locale];
+    const answered = faq[locale].filter(isAnswered);
+
     if (answered.length === 0) {
         return null;
     }
@@ -25,8 +41,8 @@ export function Faq() {
                     index={7}
                     label="FAQ"
                     ja="質問"
-                    title="Yang sering ditanyakan."
-                    description="Pertanyaan lain? Tanyakan langsung lewat WhatsApp."
+                    title={t.title}
+                    description={t.intro}
                     className="self-start lg:sticky lg:top-28 lg:col-span-5"
                 />
 

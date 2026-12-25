@@ -1,11 +1,35 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal, Rule } from '@/components/landing/motion';
 import { Container, SectionHeading } from '@/components/landing/primitives';
+import { useLocale } from '@/lib/locale';
+
+const copy = {
+    id: {
+        label: 'Tentang',
+        title: 'Kami tim di balik Miravatech.',
+        who: 'Tim developer profesional yang membangun website dengan Laravel dan React, aplikasi mobile dengan Flutter, dan mengurus server sampai semuanya benar-benar online.',
+        name: 'Nama Miravatech artinya kurang lebih teknologi yang menciptakan inovasi untuk masa depan.',
+        infrastructure: 'Infrastruktur',
+        meanings: [
+            'dari mirai, masa depan',
+            'dari innovate, inovasi',
+            'teknologi',
+        ],
+    },
+    en: {
+        label: 'About',
+        title: 'We are the team behind Miravatech.',
+        who: 'A professional developer team. We build websites with Laravel and React, mobile apps with Flutter, and run the servers until everything is really online.',
+        name: 'The name Miravatech means, roughly, technology that creates innovation for the future.',
+        infrastructure: 'Infrastructure',
+        meanings: ['from mirai, the future', 'from innovate', 'technology'],
+    },
+};
 
 const roots = [
-    { root: 'Mira', ja: '未来', meaning: 'dari mirai, masa depan' },
-    { root: 'Vate', ja: '革新', meaning: 'dari innovate, inovasi' },
-    { root: 'Tech', ja: '技術', meaning: 'teknologi' },
+    { root: 'Mira', ja: '未来' },
+    { root: 'Vate', ja: '革新' },
+    { root: 'Tech', ja: '技術' },
 ];
 
 const team = [
@@ -21,13 +45,15 @@ const team = [
     },
 ];
 
-const expertise = [
+const expertise = (infrastructure: string) => [
     { area: 'Web', tools: 'Laravel · React' },
     { area: 'Mobile', tools: 'Flutter' },
-    { area: 'Infrastruktur', tools: 'Server · CI/CD' },
+    { area: infrastructure, tools: 'Server · CI/CD' },
 ];
 
 export function About() {
+    const t = copy[useLocale()];
+
     return (
         <section
             id="tentang"
@@ -37,24 +63,16 @@ export function About() {
                 <div className="flex flex-col gap-8 lg:col-span-6">
                     <SectionHeading
                         index={6}
-                        label="Tentang"
+                        label={t.label}
                         ja="紹介"
-                        title="Kami tim di balik Miravatech."
+                        title={t.title}
                     />
                     <Reveal
                         delay={100}
                         className="text-ink-soft flex max-w-[560px] flex-col gap-5 text-[16px] leading-[1.8] sm:pl-[calc(1.5rem+2rem)] sm:text-[17px] lg:pl-[calc(1.5rem+3rem)]"
                     >
-                        <p>
-                            Tim developer profesional yang membangun website
-                            dengan Laravel dan React, aplikasi mobile dengan
-                            Flutter, dan mengurus server sampai semuanya
-                            benar-benar online.
-                        </p>
-                        <p>
-                            Nama Miravatech artinya kurang lebih teknologi yang
-                            menciptakan inovasi untuk masa depan.
-                        </p>
+                        <p>{t.who}</p>
+                        <p>{t.name}</p>
                         <ul className="border-line mt-3 grid gap-x-10 gap-y-5 border-t pt-6 sm:grid-cols-2">
                             {team.map((person) => (
                                 <li
@@ -81,7 +99,7 @@ export function About() {
                             ))}
                         </ul>
                         <dl className="border-line flex flex-wrap gap-x-10 gap-y-4 border-t pt-6">
-                            {expertise.map((item) => (
+                            {expertise(t.infrastructure).map((item) => (
                                 <div
                                     key={item.area}
                                     className="flex flex-col gap-1"
@@ -111,7 +129,7 @@ export function About() {
                                         {item.root}
                                     </p>
                                     <p className="text-ink-subtle text-[14px]">
-                                        {item.meaning}
+                                        {t.meanings[index]}
                                     </p>
                                 </div>
                                 <p

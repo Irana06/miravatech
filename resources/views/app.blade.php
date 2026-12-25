@@ -1,3 +1,7 @@
+@php
+    $english = app()->getLocale() === 'en';
+    $languages = $page['props']['languages'] ?? null;
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" @class(['dark' => ($appearance ?? 'system') == 'dark'])>
     <head>
@@ -37,15 +41,18 @@
 
         {{-- Link previews (WhatsApp, Facebook, LinkedIn, X) read these without running JavaScript. --}}
         <link rel="canonical" href="{{ url()->current() }}">
+        @foreach ($languages ?? [] as $language => $url)
+            <link rel="alternate" hreflang="{{ $language }}" href="{{ $url }}">
+        @endforeach
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="Miravatech">
         <meta property="og:url" content="{{ url()->current() }}">
-        <meta property="og:title" content="Miravatech · Jasa Pembuatan Website & Aplikasi">
-        <meta property="og:description" content="Website, aplikasi mobile, dan server untuk UMKM, industri, dan klien internasional.">
+        <meta property="og:title" content="{{ $english ? 'Miravatech · Website & App Development' : 'Miravatech · Jasa Pembuatan Website & Aplikasi' }}">
+        <meta property="og:description" content="{{ $english ? 'Websites, mobile apps and servers for small businesses, industry and international clients.' : 'Website, aplikasi mobile, dan server untuk UMKM, industri, dan klien internasional.' }}">
         <meta property="og:image" content="{{ url('/images/og.jpg') }}">
         <meta property="og:image:width" content="1200">
         <meta property="og:image:height" content="630">
-        <meta property="og:locale" content="id_ID">
+        <meta property="og:locale" content="{{ $english ? 'en_US' : 'id_ID' }}">
         <meta name="twitter:card" content="summary_large_image">
 
         @includeWhen($page['component'] === 'public/home', 'partials.organization-schema')
@@ -56,7 +63,7 @@
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         {{-- Only used when server rendering is off: otherwise each page sends its own. --}}
         <x-inertia::head>
-            <meta name="description" content="Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), maintenance, pemulihan website kena hack, dan integrasi sistem.">
+            <meta name="description" content="{{ $english ? 'Miravatech, a professional developer team: websites (Laravel & React), mobile apps (Flutter), maintenance, hacked website recovery and system integration.' : 'Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), maintenance, pemulihan website kena hack, dan integrasi sistem.' }}">
             <title>{{ config('app.name', 'Laravel') }}</title>
         </x-inertia::head>
     </head>

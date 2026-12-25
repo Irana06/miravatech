@@ -14,6 +14,9 @@ declare module '@inertiajs/core' {
             auth: Auth;
             contact: Contact;
             sidebarOpen: boolean;
+            locale: string;
+            /** This page in each language, or null when it has only one. */
+            languages: { id: string; en: string } | null;
             [key: string]: unknown;
         };
     }

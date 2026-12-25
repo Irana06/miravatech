@@ -2,10 +2,47 @@ import { usePage } from '@inertiajs/react';
 import { MiravaLogo } from '@/components/landing/brand';
 import { Container } from '@/components/landing/primitives';
 import { portfolio } from '@/data/portfolio';
-import { privacy } from '@/routes';
+import { localRoutes, sectionHref, useLocale } from '@/lib/locale';
+
+const copy = {
+    id: {
+        about: 'Jasa pembuatan website, aplikasi mobile, dan deploy server. Untuk UMKM, industri, dan klien internasional.',
+        services: 'LAYANAN',
+        serviceNames: [
+            'Pembuatan Website',
+            'Aplikasi Mobile',
+            'Deploy & Maintenance',
+            'Pemulihan Website Kena Hack',
+            'Integrasi Sistem',
+        ],
+        portfolio: 'Portofolio',
+        status: 'Cek Status Project',
+        team: 'Tentang',
+        contact: 'Kontak',
+        privacy: 'Kebijakan Privasi',
+    },
+    en: {
+        about: 'Website and mobile app development, and server deployment. For small businesses, industry and international clients.',
+        services: 'SERVICES',
+        serviceNames: [
+            'Website Development',
+            'Mobile Apps',
+            'Deployment & Maintenance',
+            'Hacked Website Recovery',
+            'System Integration',
+        ],
+        portfolio: 'Portfolio',
+        status: 'Project Status',
+        team: 'About',
+        contact: 'Contact',
+        privacy: 'Privacy Policy',
+    },
+};
 
 export function SiteFooter() {
     const { contact } = usePage().props;
+    const locale = useLocale();
+    const t = copy[locale];
 
     const instagram = contact.instagram?.replace(/^@/, '');
 
@@ -19,31 +56,31 @@ export function SiteFooter() {
                             className="w-36 shrink-0 sm:w-44"
                         />
                         <p className="text-night-muted max-w-[280px] text-sm leading-[1.7] sm:text-[15px]">
-                            Jasa pembuatan website, aplikasi mobile, dan deploy
-                            server. Untuk UMKM, industri, dan klien
-                            internasional.
+                            {t.about}
                         </p>
                     </div>
 
-                    <FooterColumn title="LAYANAN">
-                        <a href="/#layanan">Pembuatan Website</a>
-                        <a href="/#layanan">Aplikasi Mobile</a>
-                        <a href="/#layanan">Deploy &amp; Maintenance</a>
-                        <a href="/#layanan">Pemulihan Website Kena Hack</a>
-                        <a href="/#layanan">Integrasi Sistem</a>
+                    <FooterColumn title={t.services}>
+                        {t.serviceNames.map((name) => (
+                            <a key={name} href={sectionHref(locale, 'layanan')}>
+                                {name}
+                            </a>
+                        ))}
                     </FooterColumn>
 
                     <FooterColumn title="MIRAVATECH">
                         {portfolio.length > 0 && (
-                            <a href="/#portofolio">Portofolio</a>
+                            <a href={sectionHref(locale, 'portofolio')}>
+                                {t.portfolio}
+                            </a>
                         )}
-                        <a href="/#status">Cek Status Project</a>
-                        <a href="/#tentang">Tentang</a>
-                        <a href="/#faq">FAQ</a>
-                        <a href="/#kontak">Kontak</a>
+                        <a href={sectionHref(locale, 'status')}>{t.status}</a>
+                        <a href={sectionHref(locale, 'tentang')}>{t.team}</a>
+                        <a href={sectionHref(locale, 'faq')}>FAQ</a>
+                        <a href={sectionHref(locale, 'kontak')}>{t.contact}</a>
                     </FooterColumn>
 
-                    <FooterColumn title="KONTAK">
+                    <FooterColumn title={t.contact}>
                         {contact.whatsapp && (
                             <span>WhatsApp {contact.whatsapp}</span>
                         )}
@@ -68,10 +105,10 @@ export function SiteFooter() {
                     <p>
                         © {new Date().getFullYear()} Miravatech
                         <a
-                            href={privacy.url()}
+                            href={localRoutes[locale].privacy.url()}
                             className="ml-5 transition-colors hover:text-white"
                         >
-                            Kebijakan Privasi
+                            {t.privacy}
                         </a>
                     </p>
                     <p lang="ja" className="font-mincho tracking-[0.3em]">

@@ -37,6 +37,21 @@ export function CategoryForm({ category }: { category?: AdminCategory }) {
                             </FormField>
 
                             <FormField
+                                label="Nama (Inggris)"
+                                htmlFor="name_en"
+                                optional
+                                error={errors.name_en}
+                                hint="Tampil di halaman /en. Kosongkan untuk memakai teks Indonesia."
+                            >
+                                <Input
+                                    id="name_en"
+                                    name="name_en"
+                                    lang="en"
+                                    defaultValue={category?.name_en ?? ''}
+                                />
+                            </FormField>
+
+                            <FormField
                                 label="Slug"
                                 htmlFor="slug"
                                 optional

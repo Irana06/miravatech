@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Enums\StatusEnum;
+use App\Models\Product;
 use App\Models\Project;
 use App\Models\ProjectStatusLog;
 use Carbon\CarbonImmutable;
@@ -40,13 +41,14 @@ class ProjectStatusController extends Controller
      */
     private function present(Project $project): array
     {
+        $locale = app()->getLocale();
         $logs = $project->statusLogs;
 
         $timeline = collect(StatusEnum::cases())
             ->reject(fn (StatusEnum $status) => $status === StatusEnum::Cancelled)
             ->map(fn (StatusEnum $status) => [
                 'status' => $status->value,
-                'label' => $status->label(),
+                'label' => $status->label($locale),
                 'reached_at' => $this->formatDate(
                     $logs->filter(fn (ProjectStatusLog $log) => $log->status === $status)
                         ->sortBy('created_at')
@@ -63,10 +65,10 @@ class ProjectStatusController extends Controller
             'code' => $project->project_code,
             'title' => $project->title,
             'package' => $project->product
-                ? "Paket {$project->product->name} · {$project->product->category->name}"
+                ? $this->presentPackage($project->product, $locale)
                 : null,
             'status' => $project->status->value,
-            'status_label' => $project->status->label(),
+            'status_label' => $project->status->label($locale),
             'timeline' => $timeline,
             'latest_note' => $note ? [
                 'comment' => $note->comment,
@@ -77,6 +79,15 @@ class ProjectStatusController extends Controller
 
     private function formatDate(?CarbonImmutable $date): ?string
     {
-        return $date?->settings(['locale' => 'id'])->translatedFormat('j F Y');
+        return $date?->settings(['locale' => app()->getLocale()])->translatedFormat('j F Y');
+    }
+
+    private function presentPackage(Product $product, string $locale): string
+    {
+        $category = $product->category->nameFor($locale);
+
+        return $locale === 'en'
+            ? "{$product->nameFor($locale)} package · {$category}"
+            : "Paket {$product->nameFor($locale)} · {$category}";
     }
 }

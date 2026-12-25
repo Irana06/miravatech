@@ -30,15 +30,17 @@ enum StatusEnum: string
         );
     }
 
-    public function label(): string
+    public function label(string $locale = 'id'): string
     {
-        return match ($this) {
-            self::Pending => 'Brief diterima',
-            self::Design => 'Desain',
-            self::Development => 'Development',
-            self::Review => 'Review & revisi',
-            self::Completed => 'Online & serah terima',
-            self::Cancelled => 'Dibatalkan',
+        [$indonesian, $english] = match ($this) {
+            self::Pending => ['Brief diterima', 'Brief received'],
+            self::Design => ['Desain', 'Design'],
+            self::Development => ['Development', 'Development'],
+            self::Review => ['Review & revisi', 'Review & revisions'],
+            self::Completed => ['Online & serah terima', 'Online & handover'],
+            self::Cancelled => ['Dibatalkan', 'Cancelled'],
         };
+
+        return $locale === 'en' ? $english : $indonesian;
     }
 }

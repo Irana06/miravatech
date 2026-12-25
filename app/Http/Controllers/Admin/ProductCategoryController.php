@@ -81,6 +81,7 @@ class ProductCategoryController extends Controller
         return [
             'id' => $category->id,
             'name' => $category->name,
+            'name_en' => $category->name_en,
             'slug' => $category->slug,
             'description' => $category->description,
             'sort_order' => $category->sort_order,

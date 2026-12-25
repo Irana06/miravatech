@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 /**
  * @property string $id
  * @property string $name
+ * @property string|null $name_en
  * @property string|null $description
  * @property string $slug
  * @property int $sort_order
@@ -20,7 +21,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
-#[Fillable(['name', 'description', 'slug', 'sort_order'])]
+#[Fillable(['name', 'name_en', 'description', 'slug', 'sort_order'])]
 class ProductCategory extends Model
 {
     /** @use HasFactory<ProductCategoryFactory> */
@@ -36,6 +37,12 @@ class ProductCategory extends Model
         return [
             'sort_order' => 'integer',
         ];
+    }
+
+    /** The name in the given language. Falls back to Indonesian while there is no translation. */
+    public function nameFor(string $locale): string
+    {
+        return ($locale === 'en' ? $this->name_en : null) ?? $this->name;
     }
 
     /**

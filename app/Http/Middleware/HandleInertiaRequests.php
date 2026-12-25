@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -47,7 +48,28 @@ class HandleInertiaRequests extends Middleware
                 'instagram' => config('miravatech.instagram'),
                 'business_hours' => config('miravatech.business_hours'),
             ],
+            // Closures, because the route sets its language after this middleware runs.
+            'locale' => fn () => app()->getLocale(),
+            'languages' => fn () => $this->languages($request),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
+    }
+
+    /**
+     * The URL of this page in each language, or null when it has only one.
+     *
+     * @return array{id: string, en: string}|null
+     */
+    private function languages(Request $request): ?array
+    {
+        $name = Str::after((string) $request->route()?->getName(), 'en.');
+
+        if (! in_array($name, ['home', 'project-status', 'privacy'], true)) {
+            return null;
+        }
+
+        $query = $request->only('kode');
+
+        return ['id' => route($name, $query), 'en' => route("en.{$name}", $query)];
     }
 }

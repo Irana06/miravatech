@@ -24,7 +24,7 @@ class HomeController extends Controller
         return Inertia::render('public/home', [
             'categories' => $categories->map(fn (ProductCategory $category) => $this->presentCategory($category)),
             'showPrices' => config('miravatech.show_prices'),
-            'services' => ServiceEnum::options(),
+            'services' => ServiceEnum::options(app()->getLocale()),
         ]);
     }
 
@@ -35,7 +35,7 @@ class HomeController extends Controller
     {
         return [
             'id' => $category->id,
-            'name' => $category->name,
+            'name' => $category->nameFor(app()->getLocale()),
             'slug' => $category->slug,
             'products' => $category->products->map(fn (Product $product) => $this->presentProduct($product)),
         ];
@@ -46,15 +46,18 @@ class HomeController extends Controller
      */
     private function presentProduct(Product $product): array
     {
+        $locale = app()->getLocale();
+
         return [
             'id' => $product->id,
-            'name' => $product->name,
+            'name' => $product->nameFor($locale),
             'slug' => $product->slug,
-            'tagline' => $product->tagline,
+            'tagline' => ($locale === 'en' ? $product->tagline_en : null) ?? $product->tagline,
             // Hidden prices are left out of the page entirely, not just visually.
             'price' => config('miravatech.show_prices') ? $product->price : null,
-            'features' => $product->features ?? [],
-            'wa_template' => $product->wa_template,
+            'features' => ($locale === 'en' ? $product->features_en : null) ?: ($product->features ?? []),
+            // Templates are written in Indonesian; the English page has its own default.
+            'wa_template' => $locale === 'en' ? null : $product->wa_template,
             'is_featured' => $product->is_featured,
         ];
     }

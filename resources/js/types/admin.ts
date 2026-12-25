@@ -137,3 +137,13 @@ export type AdminProjectDetail = {
     status_url: string;
     logs: AdminProjectLog[];
 };
+
+export type AdminContactMessage = {
+    id: string;
+    name: string;
+    email: string;
+    service: string;
+    message: string;
+    emailed: boolean;
+    created_at: string | null;
+};

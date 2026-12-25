@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectStatusController;
 use Illuminate\Support\Facades\Route;
@@ -11,9 +12,13 @@ Route::get('cek-status', ProjectStatusController::class)
     ->middleware('throttle:30,1')
     ->name('project-status');
 
+Route::post('kontak', ContactMessageController::class)->name('contact.store');
+
+Route::inertia('privasi', 'public/privacy')->name('privacy');
+
 // Built per request so the URLs follow APP_URL on whichever domain the site runs.
 Route::get('sitemap.xml', function () {
-    $urls = [route('home'), route('project-status')];
+    $urls = [route('home'), route('project-status'), route('privacy')];
 
     return response()
         ->view('sitemap', ['urls' => $urls])

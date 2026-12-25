@@ -13,6 +13,20 @@ export function useMotionReady() {
     }, []);
 }
 
+/** Runs the callback once the browser is idle. Returns the cancel function. */
+function whenIdle(callback: () => void) {
+    // Safari has no requestIdleCallback.
+    if (!('requestIdleCallback' in window)) {
+        const timer = setTimeout(callback, 1500);
+
+        return () => clearTimeout(timer);
+    }
+
+    const handle = requestIdleCallback(callback, { timeout: 4000 });
+
+    return () => cancelIdleCallback(handle);
+}
+
 /**
  * Starts the smooth scroll and scroll-linked scenes, again on every page.
  * They are extras, so a failed download just leaves the page still.
@@ -24,16 +38,20 @@ export function useScrollMotion() {
         let stop: (() => void) | undefined;
         let left = false;
 
-        import('@/components/landing/scroll-motion')
-            .then(({ startScrollMotion }) => {
-                if (!left) {
-                    stop = startScrollMotion();
-                }
-            })
-            .catch(() => {});
+        // Waits for a quiet moment, so the page answers taps and scrolls first.
+        const idle = whenIdle(() => {
+            import('@/components/landing/scroll-motion')
+                .then(({ startScrollMotion }) => {
+                    if (!left) {
+                        stop = startScrollMotion();
+                    }
+                })
+                .catch(() => {});
+        });
 
         return () => {
             left = true;
+            idle();
             stop?.();
         };
     }, [component]);

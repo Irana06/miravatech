@@ -36,7 +36,6 @@
         <meta name="theme-color" content="#111111">
 
         {{-- Link previews (WhatsApp, Facebook, LinkedIn, X) read these without running JavaScript. --}}
-        <meta name="description" content="Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), maintenance, pemulihan website kena hack, dan integrasi sistem.">
         <link rel="canonical" href="{{ url()->current() }}">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="Miravatech">
@@ -49,11 +48,15 @@
         <meta property="og:locale" content="id_ID">
         <meta name="twitter:card" content="summary_large_image">
 
+        @includeWhen($page['component'] === 'public/home', 'partials.organization-schema')
+
         @fonts
 
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
+        {{-- Only used when server rendering is off: otherwise each page sends its own. --}}
         <x-inertia::head>
+            <meta name="description" content="Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), maintenance, pemulihan website kena hack, dan integrasi sistem.">
             <title>{{ config('app.name', 'Laravel') }}</title>
         </x-inertia::head>
     </head>

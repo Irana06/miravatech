@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\ServiceEnum;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use Inertia\Inertia;
@@ -23,6 +24,7 @@ class HomeController extends Controller
         return Inertia::render('public/home', [
             'categories' => $categories->map(fn (ProductCategory $category) => $this->presentCategory($category)),
             'showPrices' => config('miravatech.show_prices'),
+            'services' => ServiceEnum::options(),
         ]);
     }
 

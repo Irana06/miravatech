@@ -1,5 +1,13 @@
 import { Link } from '@inertiajs/react';
-import { FolderKanban, Globe, LayoutGrid, Package, Tags } from 'lucide-react';
+import {
+    FolderKanban,
+    Globe,
+    Inbox,
+    LayoutGrid,
+    Package,
+    Tags,
+} from 'lucide-react';
+import ContactMessageController from '@/actions/App/Http/Controllers/Admin/ContactMessageController';
 import ProductCategoryController from '@/actions/App/Http/Controllers/Admin/ProductCategoryController';
 import ProductController from '@/actions/App/Http/Controllers/Admin/ProductController';
 import ProjectController from '@/actions/App/Http/Controllers/Admin/ProjectController';
@@ -30,6 +38,11 @@ const mainNavItems: NavItem[] = [
         href: ProjectController.index(),
         icon: FolderKanban,
         activeWhenNested: true,
+    },
+    {
+        title: 'Pesan',
+        href: ContactMessageController.index(),
+        icon: Inbox,
     },
     {
         title: 'Paket',

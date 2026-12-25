@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
@@ -14,6 +15,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::resource('categories', ProductCategoryController::class)->except('show');
         Route::resource('products', ProductController::class)->except('show');
         Route::resource('projects', ProjectController::class);
+        Route::resource('messages', ContactMessageController::class)->only('index', 'destroy');
         Route::post('projects/{project}/status', ProjectStatusUpdateController::class)->name('projects.status');
     });
 });

@@ -22,6 +22,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
 
+        // The contact form is public and changes nothing for a signed-in user, so
+        // a page left open past the session can still send its message.
+        $middleware->validateCsrfTokens(except: ['kontak']);
+
         $middleware->alias([
             'admin' => EnsureUserIsAdmin::class,
         ]);

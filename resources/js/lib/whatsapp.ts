@@ -1,8 +1,14 @@
-export const CONSULT_MESSAGE =
-    'Halo Miravatech, saya ingin konsultasi tentang pembuatan website/aplikasi.';
+import type { Locale } from '@/lib/locale';
 
-export const PACKAGE_MESSAGE =
-    'Halo Miravatech, saya tertarik dengan paket {paket} ({kategori}). Boleh konsultasi dulu?';
+export const CONSULT_MESSAGE: Record<Locale, string> = {
+    id: 'Halo Miravatech, saya ingin konsultasi tentang pembuatan website/aplikasi.',
+    en: 'Hello Miravatech, I would like to discuss a website or app project.',
+};
+
+export const PACKAGE_MESSAGE: Record<Locale, string> = {
+    id: 'Halo Miravatech, saya tertarik dengan paket {paket} ({kategori}). Boleh konsultasi dulu?',
+    en: 'Hello Miravatech, I am interested in the {paket} package ({kategori}). Can we discuss it?',
+};
 
 /**
  * Build a wa.me link. Local numbers (08xx) are converted to 628xx.

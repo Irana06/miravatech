@@ -38,6 +38,7 @@ The website for **Miravatech**, a professional team building websites (Laravel +
 | 🗂️ **Admin panel**           | Manage service categories, packages, and projects; post status updates that build each project's timeline      |
 | 💳 **Payment status**        | Unpaid, down payment, or paid, tracked per project                                                             |
 | 🔐 **Accounts**              | Laravel Fortify login with two-factor authentication and passkeys                                              |
+| 🌐 **Two languages**         | Indonesian at `/`, English at `/en`, with a switch in the header                                               |
 | ✉️ **Contact form**          | Saves each message, emails it to the team with the visitor as reply-to, and lists it under Pesan for 12 months |
 | 💬 **WhatsApp ordering**     | Each package button opens WhatsApp with a message naming the package                                           |
 
@@ -102,7 +103,8 @@ php artisan inertia:start-ssr     # keep running with systemd or Supervisor, res
 | ------------------- | ------------------------------------------------------------------------------------------ |
 | Portfolio items     | `resources/js/data/portfolio.ts` (covers in `public/images/portfolio/`)                    |
 | FAQ                 | `resources/js/data/faq.ts` (answers with a `[BRACKETED]` part stay hidden until filled in) |
-| Packages and prices | Admin panel → Products                                                                     |
+| Page text           | The `copy` object at the top of each component, Indonesian and English side by side        |
+| Packages and prices | Admin panel → Products, with optional English fields                                       |
 
 ---
 

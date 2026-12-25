@@ -1,8 +1,8 @@
 import { Form } from '@inertiajs/react';
 import { Search } from 'lucide-react';
 import { buttonPrimary } from '@/components/landing/primitives';
+import { localRoutes, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
-import { projectStatus } from '@/routes';
 
 type Props = {
     defaultCode?: string | null;
@@ -10,16 +10,18 @@ type Props = {
 };
 
 export function StatusCheckForm({ defaultCode, tone = 'dark' }: Props) {
+    const locale = useLocale();
+
     return (
         <Form
-            {...projectStatus.form()}
+            {...localRoutes[locale].projectStatus.form()}
             options={{ viewTransition: true }}
             className="flex flex-col gap-2.5 sm:flex-row sm:gap-0"
         >
             {({ processing }) => (
                 <>
                     <label htmlFor="kode" className="sr-only">
-                        Kode project
+                        {locale === 'en' ? 'Project code' : 'Kode project'}
                     </label>
                     <div className="relative flex-1">
                         <Search
@@ -51,7 +53,7 @@ export function StatusCheckForm({ defaultCode, tone = 'dark' }: Props) {
                                 'bg-ai hover:bg-ai-deep focus-visible:outline-ai-light',
                         )}
                     >
-                        Cek Status
+                        {locale === 'en' ? 'Check status' : 'Cek Status'}
                     </button>
                 </>
             )}

@@ -40,6 +40,7 @@ export type RecentUpdate = {
 export type AdminCategory = {
     id: string;
     name: string;
+    name_en: string | null;
     slug: string;
     description: string | null;
     sort_order: number;
@@ -53,11 +54,14 @@ export type AdminProduct = {
     id: string;
     category_id: string;
     name: string;
+    name_en: string | null;
     slug: string;
     tagline: string | null;
+    tagline_en: string | null;
     description: string | null;
     price: string | null;
     features: string[];
+    features_en: string[];
     wa_template: string | null;
     is_featured: boolean;
     published: boolean;

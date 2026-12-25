@@ -10,6 +10,7 @@ import {
 } from '@/components/landing/primitives';
 import { Aftercare } from '@/components/landing/aftercare';
 import { formatRupiah } from '@/lib/format';
+import { useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import { fillTemplate, PACKAGE_MESSAGE } from '@/lib/whatsapp';
 import type { PackageCategory, PackageProduct } from '@/types';
@@ -22,8 +23,50 @@ const tierKanji: Record<string, string> = {
 };
 
 // Categories billed per period instead of once per project.
-const priceUnit: Record<string, string> = {
-    maintenance: '/bulan',
+const monthly = ['maintenance'];
+
+const copy = {
+    id: {
+        label: 'Paket & harga',
+        title: 'Harga bersahabat, mulai dari yang paling sederhana.',
+        intro: 'Tiga tingkatan ala Jepang: Ume (梅, plum), Take (竹, bambu), dan Matsu (松, pinus) yang tertinggi. Mulai dari yang Anda butuhkan sekarang, naik kelas saat bisnis tumbuh. Semua paket bisa disesuaikan.',
+        tabs: 'Kategori layanan',
+        perMonth: '/bulan',
+        startingPrices:
+            'Harga di atas adalah harga awal; harga final ditentukan setelah diskusi brief.',
+        hiddenPrices:
+            'Harga sedang kami susun ulang. Tanyakan langsung via WhatsApp untuk penawaran sesuai kebutuhan Anda.',
+        orderNote:
+            'Tombol pesan membuka WhatsApp dengan pesan yang sudah terisi otomatis.',
+        recommended: 'Rekomendasi',
+        price: 'Harga',
+        from: 'Mulai dari',
+        custom: 'Sesuai brief',
+        soon: 'Segera hadir',
+        order: 'Pesan via WhatsApp',
+        discuss: 'Diskusikan via WhatsApp',
+        ask: 'Tanya harga via WhatsApp',
+    },
+    en: {
+        label: 'Packages & pricing',
+        title: 'Friendly prices, starting with the simplest.',
+        intro: 'Three Japanese ranks: Ume (梅, plum), Take (竹, bamboo) and Matsu (松, pine), the highest. Start with what you need now and move up as your business grows. Every package can be adjusted.',
+        tabs: 'Service categories',
+        perMonth: '/month',
+        startingPrices:
+            'These are starting prices. We set the final price after discussing your brief.',
+        hiddenPrices:
+            'We are revising our prices. Ask on WhatsApp for a quote that fits your needs.',
+        orderNote: 'The buttons open WhatsApp with a message already written.',
+        recommended: 'Recommended',
+        price: 'Price',
+        from: 'From',
+        custom: 'Depends on the brief',
+        soon: 'Coming soon',
+        order: 'Order on WhatsApp',
+        discuss: 'Discuss on WhatsApp',
+        ask: 'Ask for the price on WhatsApp',
+    },
 };
 
 export function Pricing({
@@ -33,6 +76,7 @@ export function Pricing({
     categories: PackageCategory[];
     showPrices: boolean;
 }) {
+    const t = copy[useLocale()];
     const [activeSlug, setActiveSlug] = useState(categories[0]?.slug);
     const active =
         categories.find((category) => category.slug === activeSlug) ??
@@ -50,17 +94,17 @@ export function Pricing({
             <Container className="flex flex-col gap-12 sm:gap-16">
                 <SectionHeading
                     index={3}
-                    label="Paket & harga"
+                    label={t.label}
                     ja="料金"
-                    title="Harga bersahabat, mulai dari yang paling sederhana."
-                    description="Tiga tingkatan ala Jepang: Ume (梅, plum), Take (竹, bambu), dan Matsu (松, pinus) yang tertinggi. Mulai dari yang Anda butuhkan sekarang, naik kelas saat bisnis tumbuh. Semua paket bisa disesuaikan."
+                    title={t.title}
+                    description={t.intro}
                 />
 
                 <div className="flex flex-col">
                     {categories.length > 1 && (
                         <div
                             role="tablist"
-                            aria-label="Kategori layanan"
+                            aria-label={t.tabs}
                             className="-mx-5 flex gap-7 overflow-x-auto px-5 sm:mx-0 sm:gap-10 sm:px-0"
                         >
                             {categories.map((category) => {
@@ -101,7 +145,11 @@ export function Pricing({
                                 product={product}
                                 index={index}
                                 categoryName={active.name}
-                                unit={priceUnit[active.slug]}
+                                unit={
+                                    monthly.includes(active.slug)
+                                        ? t.perMonth
+                                        : undefined
+                                }
                                 showPrice={showPrices}
                             />
                         ))}
@@ -109,11 +157,8 @@ export function Pricing({
                 </div>
 
                 <p className="text-ink-subtle max-w-[620px] text-[13px] leading-[1.7]">
-                    {showPrices
-                        ? 'Harga di atas adalah harga awal; harga final ditentukan setelah diskusi brief.'
-                        : 'Harga sedang kami susun ulang. Tanyakan langsung via WhatsApp untuk penawaran sesuai kebutuhan Anda.'}{' '}
-                    Tombol pesan membuka WhatsApp dengan pesan yang sudah terisi
-                    otomatis.
+                    {showPrices ? t.startingPrices : t.hiddenPrices}{' '}
+                    {t.orderNote}
                 </p>
 
                 <Aftercare />
@@ -135,12 +180,17 @@ function PackageColumn({
     unit?: string;
     showPrice: boolean;
 }) {
+    const locale = useLocale();
+    const t = copy[locale];
     const featured = product.is_featured;
     const kanji = tierKanji[product.name.toLowerCase()];
-    const message = fillTemplate(product.wa_template ?? PACKAGE_MESSAGE, {
-        paket: product.name,
-        kategori: categoryName,
-    });
+    const message = fillTemplate(
+        product.wa_template ?? PACKAGE_MESSAGE[locale],
+        {
+            paket: product.name,
+            kategori: categoryName,
+        },
+    );
 
     return (
         <li className="border-line relative border-b lg:border-b-0 lg:border-l lg:first:border-l-0 lg:[&:first-child>div]:pl-0">
@@ -182,16 +232,16 @@ function PackageColumn({
                 <div className="flex flex-col gap-2.5">
                     <p className="text-ink-subtle font-mono text-[11px] tracking-[0.12em] uppercase">
                         {featured && (
-                            <span className="text-ai">Rekomendasi · </span>
+                            <span className="text-ai">{t.recommended} · </span>
                         )}
-                        {product.price === null ? 'Harga' : 'Mulai dari'}
+                        {product.price === null ? t.price : t.from}
                     </p>
                     <p className="text-[34px] leading-none font-light tracking-[-0.03em] tabular-nums sm:text-[40px]">
                         {product.price !== null
                             ? formatRupiah(product.price)
                             : showPrice
-                              ? 'Sesuai brief'
-                              : 'Segera hadir'}
+                              ? t.custom
+                              : t.soon}
                         {product.price !== null && unit && (
                             <span className="text-ink-subtle ml-1.5 text-base tracking-normal">
                                 {unit}
@@ -222,10 +272,10 @@ function PackageColumn({
                     )}
                 >
                     {product.price !== null
-                        ? 'Pesan via WhatsApp'
+                        ? t.order
                         : showPrice
-                          ? 'Diskusikan via WhatsApp'
-                          : 'Tanya harga via WhatsApp'}
+                          ? t.discuss
+                          : t.ask}
                     <ArrowRight className="size-4" />
                 </WhatsappLink>
             </Reveal>

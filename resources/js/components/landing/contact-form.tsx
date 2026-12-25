@@ -2,20 +2,52 @@ import { Form, router } from '@inertiajs/react';
 import { Check } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
-import ContactMessageController from '@/actions/App/Http/Controllers/ContactMessageController';
 import { buttonBase } from '@/components/landing/primitives';
 import { Spinner } from '@/components/ui/spinner';
+import { localRoutes, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
-import { privacy } from '@/routes';
 import type { Option } from '@/types';
 
 const control =
     'border-night-muted text-night-text placeholder:text-night-muted focus-visible:border-white focus-visible:outline-ai-light aria-invalid:border-red-400 w-full rounded-none border-b bg-transparent py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-4';
 
+const copy = {
+    id: {
+        sent: 'Pesan Anda sudah kami terima.',
+        reply: 'Kami membalas ke alamat email yang Anda isi.',
+        another: 'Kirim pesan lain',
+        name: 'Nama',
+        service: 'Layanan yang dibutuhkan',
+        choose: 'Pilih layanan',
+        message: 'Pesan',
+        hint: 'Ceritakan kebutuhan, target waktu, atau contoh yang Anda suka…',
+        failed: 'Pesan belum terkirim. Tulisan Anda masih ada di sini: coba lagi, atau hubungi kami lewat WhatsApp.',
+        submit: 'Kirim pesan',
+        use: 'Data Anda hanya dipakai untuk menjawab pesan ini.',
+        privacy: 'Kebijakan privasi',
+    },
+    en: {
+        sent: 'We have received your message.',
+        reply: 'We will reply to the email address you entered.',
+        another: 'Send another message',
+        name: 'Name',
+        service: 'Service you need',
+        choose: 'Choose a service',
+        message: 'Message',
+        hint: 'Tell us what you need, your timing, or examples you like…',
+        failed: 'Your message was not sent. Your text is still here: try again, or reach us on WhatsApp.',
+        submit: 'Send message',
+        use: 'We only use your details to answer this message.',
+        privacy: 'Privacy policy',
+    },
+};
+
 /** In the order they appear, so focus goes to the first mistake. */
 const fields = ['name', 'email', 'service', 'message'];
 
 export function ContactForm({ services }: { services: Option[] }) {
+    const locale = useLocale();
+    const t = copy[locale];
     const ref = useRef<HTMLDivElement>(null);
     const [sent, setSent] = useState(false);
     const [failed, setFailed] = useState(false);
@@ -59,17 +91,17 @@ export function ContactForm({ services }: { services: Option[] }) {
                     strokeWidth={1.5}
                 />
                 <p className="text-[24px] leading-[1.25] font-light tracking-[-0.02em]">
-                    Pesan Anda sudah kami terima.
+                    {t.sent}
                 </p>
                 <p className="text-night-muted text-[15px] leading-[1.75]">
-                    Kami membalas ke alamat email yang Anda isi.
+                    {t.reply}
                 </p>
                 <button
                     type="button"
                     onClick={() => setSent(false)}
                     className="link-sweep py-1 text-[14px]"
                 >
-                    Kirim pesan lain
+                    {t.another}
                 </button>
             </div>
         );
@@ -78,7 +110,7 @@ export function ContactForm({ services }: { services: Option[] }) {
     return (
         <div ref={ref}>
             <Form
-                {...ContactMessageController.form()}
+                {...localRoutes[locale].sendMessage.form()}
                 options={{ preserveScroll: true }}
                 onStart={() => {
                     sending.current = true;
@@ -99,7 +131,11 @@ export function ContactForm({ services }: { services: Option[] }) {
                 {({ errors, processing }) => (
                     <>
                         <div className="grid gap-7 sm:grid-cols-2 sm:gap-8">
-                            <Field label="Nama" name="name" error={errors.name}>
+                            <Field
+                                label={t.name}
+                                name="name"
+                                error={errors.name}
+                            >
                                 {(field) => (
                                     <input
                                         {...field}
@@ -126,7 +162,7 @@ export function ContactForm({ services }: { services: Option[] }) {
                             </Field>
                         </div>
                         <Field
-                            label="Layanan yang dibutuhkan"
+                            label={t.service}
                             name="service"
                             error={errors.service}
                         >
@@ -140,7 +176,7 @@ export function ContactForm({ services }: { services: Option[] }) {
                                     )}
                                 >
                                     <option value="" disabled>
-                                        Pilih layanan
+                                        {t.choose}
                                     </option>
                                     {services.map((service) => (
                                         <option
@@ -154,7 +190,7 @@ export function ContactForm({ services }: { services: Option[] }) {
                             )}
                         </Field>
                         <Field
-                            label="Pesan"
+                            label={t.message}
                             name="message"
                             error={errors.message}
                         >
@@ -163,7 +199,7 @@ export function ContactForm({ services }: { services: Option[] }) {
                                     {...field}
                                     rows={5}
                                     maxLength={5000}
-                                    placeholder="Ceritakan kebutuhan, target waktu, atau contoh yang Anda suka…"
+                                    placeholder={t.hint}
                                     className={cn(control, 'resize-y')}
                                 />
                             )}
@@ -182,9 +218,7 @@ export function ContactForm({ services }: { services: Option[] }) {
                             role="alert"
                             className="text-[14px] leading-[1.6] text-red-300 empty:hidden"
                         >
-                            {errors.form ??
-                                (failed &&
-                                    'Pesan belum terkirim. Tulisan Anda masih ada di sini: coba lagi, atau hubungi kami lewat WhatsApp.')}
+                            {errors.form ?? (failed && t.failed)}
                         </p>
 
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
@@ -197,16 +231,15 @@ export function ContactForm({ services }: { services: Option[] }) {
                                 )}
                             >
                                 {processing && <Spinner />}
-                                Kirim pesan
+                                {t.submit}
                             </button>
                             <p className="text-night-muted text-[13px] leading-[1.6]">
-                                Data Anda hanya dipakai untuk menjawab pesan
-                                ini.{' '}
+                                {t.use}{' '}
                                 <a
-                                    href={privacy.url()}
+                                    href={localRoutes[locale].privacy.url()}
                                     className="text-night-text underline underline-offset-4"
                                 >
-                                    Kebijakan privasi
+                                    {t.privacy}
                                 </a>
                             </p>
                         </div>

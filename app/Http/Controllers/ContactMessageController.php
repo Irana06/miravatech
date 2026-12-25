@@ -27,7 +27,9 @@ class ContactMessageController extends Controller
 
         if (! RateLimiter::attempt("contact:{$request->ip()}", 5, fn () => true, 600)) {
             throw ValidationException::withMessages([
-                'form' => 'Terlalu banyak pesan dalam waktu singkat. Coba lagi dalam 10 menit, atau hubungi kami lewat WhatsApp.',
+                'form' => app()->getLocale() === 'en'
+                    ? 'Too many messages in a short time. Try again in 10 minutes, or reach us on WhatsApp.'
+                    : 'Terlalu banyak pesan dalam waktu singkat. Coba lagi dalam 10 menit, atau hubungi kami lewat WhatsApp.',
             ]);
         }
 

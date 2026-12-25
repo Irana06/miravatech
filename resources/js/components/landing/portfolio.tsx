@@ -4,9 +4,29 @@ import { Container, SectionHeading } from '@/components/landing/primitives';
 import { portfolio } from '@/data/portfolio';
 import type { PortfolioItem } from '@/data/portfolio';
 import { testimonials } from '@/data/testimonials';
+import { useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 
+const copy = {
+    id: {
+        label: 'Portofolio',
+        title: 'Karya terpilih.',
+        clients: 'Kata klien',
+        soon: 'Segera hadir',
+        alt: 'Tampilan',
+    },
+    en: {
+        label: 'Portfolio',
+        title: 'Selected work.',
+        clients: 'What clients say',
+        soon: 'Coming soon',
+        alt: 'Cover of',
+    },
+};
+
 export function Portfolio() {
+    const t = copy[useLocale()];
+
     if (portfolio.length === 0) {
         return null;
     }
@@ -19,9 +39,9 @@ export function Portfolio() {
             <Container className="flex flex-col gap-12 sm:gap-20">
                 <SectionHeading
                     index={5}
-                    label="Portofolio"
+                    label={t.label}
                     ja="実績"
-                    title="Karya terpilih."
+                    title={t.title}
                 />
 
                 <ul
@@ -48,7 +68,7 @@ export function Portfolio() {
                 {testimonials.length > 0 && (
                     <div className="border-ink flex flex-col gap-10 border-t pt-10">
                         <h3 className="text-ink-subtle font-mono text-[11px] tracking-[0.14em] uppercase">
-                            Kata klien
+                            {t.clients}
                         </h3>
                         <ul className="grid gap-12 md:grid-cols-2 md:gap-10">
                             {testimonials.map((item) => (
@@ -79,12 +99,15 @@ export function Portfolio() {
 }
 
 function Work({ item }: { item: PortfolioItem }) {
+    const locale = useLocale();
+    const t = copy[locale];
+    const { category, summary, highlights } = item[locale];
     const image = (
         <div className="bg-paper-deep overflow-hidden">
             <div data-drift="3">
                 <img
                     src={item.image}
-                    alt={`Tampilan ${item.title}`}
+                    alt={`${t.alt} ${item.title}`}
                     loading="lazy"
                     className="ease-out-expo aspect-[4/3] w-full object-cover transition-transform duration-[1.4s] group-hover:scale-[1.03]"
                 />
@@ -111,7 +134,7 @@ function Work({ item }: { item: PortfolioItem }) {
             <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-3">
                     <p className="text-ink-subtle font-mono text-[11px] tracking-[0.1em] uppercase">
-                        {item.category}
+                        {category}
                     </p>
                     <h3 className="text-[26px] leading-none font-light tracking-[-0.03em] sm:text-[32px]">
                         {item.url ? (
@@ -134,7 +157,7 @@ function Work({ item }: { item: PortfolioItem }) {
                     {item.comingSoon && (
                         <p className="flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-[12px]">
                             <span className="border-ai text-ai border px-2 py-0.5">
-                                Segera hadir
+                                {t.soon}
                             </span>
                             <span className="text-ink-subtle">
                                 {item.comingSoon}
@@ -143,11 +166,11 @@ function Work({ item }: { item: PortfolioItem }) {
                     )}
                 </div>
                 <p className="text-ink-muted max-w-[520px] text-[15px] leading-[1.75]">
-                    {item.summary}
+                    {summary}
                 </p>
-                {item.highlights && item.highlights.length > 0 && (
+                {highlights && highlights.length > 0 && (
                     <ul className="border-line flex flex-col gap-2.5 border-t pt-4 text-[14px] leading-[1.6]">
-                        {item.highlights.map((point) => (
+                        {highlights.map((point) => (
                             <li key={point} className="flex gap-3.5">
                                 <span
                                     aria-hidden="true"

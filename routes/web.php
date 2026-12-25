@@ -5,20 +5,37 @@ use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectStatusController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', HomeController::class)->name('home');
+Route::middleware('locale:id')->group(function () {
+    Route::get('/', HomeController::class)->name('home');
 
-// Throttled so project codes cannot be guessed by brute force.
-Route::get('cek-status', ProjectStatusController::class)
-    ->middleware('throttle:30,1')
-    ->name('project-status');
+    // Throttled so project codes cannot be guessed by brute force.
+    Route::get('cek-status', ProjectStatusController::class)
+        ->middleware('throttle:30,1')
+        ->name('project-status');
 
-Route::post('kontak', ContactMessageController::class)->name('contact.store');
+    Route::post('kontak', ContactMessageController::class)->name('contact.store');
 
-Route::inertia('privasi', 'public/privacy')->name('privacy');
+    Route::inertia('privasi', 'public/privacy')->name('privacy');
+});
+
+Route::middleware('locale:en')->prefix('en')->name('en.')->group(function () {
+    Route::get('/', HomeController::class)->name('home');
+
+    Route::get('status', ProjectStatusController::class)
+        ->middleware('throttle:30,1')
+        ->name('project-status');
+
+    Route::post('contact', ContactMessageController::class)->name('contact.store');
+
+    Route::inertia('privacy', 'public/privacy')->name('privacy');
+});
 
 // Built per request so the URLs follow APP_URL on whichever domain the site runs.
 Route::get('sitemap.xml', function () {
-    $urls = [route('home'), route('project-status'), route('privacy')];
+    $urls = array_map(
+        fn (string $name) => route($name),
+        ['home', 'project-status', 'privacy', 'en.home', 'en.project-status', 'en.privacy'],
+    );
 
     return response()
         ->view('sitemap', ['urls' => $urls])

@@ -16,13 +16,18 @@ class ProductSeeder extends Seeder
      */
     public function run(): void
     {
+        $english = require database_path('data/packages_en.php');
+
         $categories = collect([
             ['slug' => 'website', 'name' => 'Website', 'sort_order' => 1, 'description' => 'Company profile, toko online, hingga sistem dan dashboard custom dengan Laravel & React.'],
             ['slug' => 'aplikasi-mobile', 'name' => 'Aplikasi Mobile', 'sort_order' => 2, 'description' => 'Aplikasi Android & iOS dari satu kode dengan Flutter.'],
             ['slug' => 'maintenance', 'name' => 'Maintenance', 'sort_order' => 3, 'description' => 'Website dan aplikasi tetap online, aman, dan terbarui. Dibayar per bulan.'],
             ['slug' => 'perbaikan', 'name' => 'Perbaikan & Integrasi', 'sort_order' => 4, 'description' => 'Pemulihan website kena hack, perbaikan bug, dan integrasi sistem. Dibayar per pekerjaan.'],
         ])->mapWithKeys(fn (array $category) => [
-            $category['slug'] => ProductCategory::updateOrCreate(['slug' => $category['slug']], $category),
+            $category['slug'] => ProductCategory::updateOrCreate(
+                ['slug' => $category['slug']],
+                [...$category, 'name_en' => $english['categories'][$category['slug']]],
+            ),
         ]);
 
         $waTemplate = 'Halo Miravatech, saya tertarik dengan paket {paket} ({kategori}). Boleh konsultasi dulu?';
@@ -190,6 +195,7 @@ class ProductSeeder extends Seeder
 
                 $product->fill([
                     ...$package,
+                    ...$english['products'][$package['slug']],
                     'category_id' => $categories[$categorySlug]->id,
                     'price' => $price,
                     'is_featured' => $package['is_featured'] ?? false,

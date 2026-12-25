@@ -89,6 +89,21 @@ export function ProductForm({ product, categories }: Props) {
                             </div>
 
                             <FormField
+                                label="Nama paket (Inggris)"
+                                htmlFor="name_en"
+                                optional
+                                error={errors.name_en}
+                                hint="Tampil di halaman /en. Kosongkan untuk memakai teks Indonesia."
+                            >
+                                <Input
+                                    id="name_en"
+                                    name="name_en"
+                                    lang="en"
+                                    defaultValue={product?.name_en ?? ''}
+                                />
+                            </FormField>
+
+                            <FormField
                                 label="Tagline"
                                 htmlFor="tagline"
                                 optional
@@ -99,6 +114,21 @@ export function ProductForm({ product, categories }: Props) {
                                     id="tagline"
                                     name="tagline"
                                     defaultValue={product?.tagline ?? ''}
+                                />
+                            </FormField>
+
+                            <FormField
+                                label="Tagline (Inggris)"
+                                htmlFor="tagline_en"
+                                optional
+                                error={errors.tagline_en}
+                                hint="Tampil di halaman /en. Kosongkan untuk memakai teks Indonesia."
+                            >
+                                <Input
+                                    id="tagline_en"
+                                    name="tagline_en"
+                                    lang="en"
+                                    defaultValue={product?.tagline_en ?? ''}
                                 />
                             </FormField>
 
@@ -135,6 +165,24 @@ export function ProductForm({ product, categories }: Props) {
                                     placeholder={
                                         'Website multi-halaman + panel admin\nSEO dasar & kecepatan halaman'
                                     }
+                                />
+                            </FormField>
+
+                            <FormField
+                                label="Fitur (Inggris)"
+                                htmlFor="features_en"
+                                optional
+                                error={firstNestedError(errors, 'features_en')}
+                                hint="Satu fitur per baris. Tampil di halaman /en. Kosongkan untuk memakai teks Indonesia."
+                            >
+                                <Textarea
+                                    id="features_en"
+                                    name="features_en"
+                                    lang="en"
+                                    rows={5}
+                                    defaultValue={product?.features_en.join(
+                                        '\n',
+                                    )}
                                 />
                             </FormField>
 
@@ -230,7 +278,7 @@ export function ProductForm({ product, categories }: Props) {
                                         defaultValue={
                                             product?.wa_template ?? ''
                                         }
-                                        placeholder={PACKAGE_MESSAGE}
+                                        placeholder={PACKAGE_MESSAGE.id}
                                     />
                                 </FormField>
                             </CardContent>

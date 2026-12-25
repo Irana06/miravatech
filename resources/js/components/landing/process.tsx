@@ -1,38 +1,72 @@
 import { Reveal, Rule } from '@/components/landing/motion';
 import { Container, SectionHeading } from '@/components/landing/primitives';
+import { useLocale } from '@/lib/locale';
 
 const steps = [
-    {
-        kanji: '聞く',
-        romaji: 'KIKU',
-        title: 'Dengar Kebutuhan',
-        description:
-            'Ngobrol soal tujuan, target pengguna, fitur, dan budget. Belum yakin butuh apa? Justru di sini kita cari tahu bersama.',
-    },
-    {
-        kanji: '設計',
-        romaji: 'SEKKEI',
-        title: 'Rancang',
-        description:
-            'Alur, desain tampilan, estimasi waktu, dan penawaran harga yang jelas sebelum pengerjaan dimulai.',
-    },
-    {
-        kanji: '作る',
-        romaji: 'TSUKURU',
-        title: 'Bangun',
-        description:
-            'Pengerjaan bertahap. Progres bisa Anda pantau kapan saja lewat kode project di halaman Cek Status.',
-    },
-    {
-        kanji: '届ける',
-        romaji: 'TODOKERU',
-        title: 'Serahkan',
-        description:
-            'Deploy ke server, serah terima akses, dan pendampingan agar Anda nyaman memakainya sendiri.',
-    },
+    { kanji: '聞く', romaji: 'KIKU' },
+    { kanji: '設計', romaji: 'SEKKEI' },
+    { kanji: '作る', romaji: 'TSUKURU' },
+    { kanji: '届ける', romaji: 'TODOKERU' },
 ];
 
+const copy = {
+    id: {
+        label: 'Proses kerja',
+        title: 'Empat langkah, tanpa kejutan di tengah jalan.',
+        steps: [
+            {
+                title: 'Dengar Kebutuhan',
+                description:
+                    'Ngobrol soal tujuan, target pengguna, fitur, dan budget. Belum yakin butuh apa? Justru di sini kita cari tahu bersama.',
+            },
+            {
+                title: 'Rancang',
+                description:
+                    'Alur, desain tampilan, estimasi waktu, dan penawaran harga yang jelas sebelum pengerjaan dimulai.',
+            },
+            {
+                title: 'Bangun',
+                description:
+                    'Pengerjaan bertahap. Progres bisa Anda pantau kapan saja lewat kode project di halaman Cek Status.',
+            },
+            {
+                title: 'Serahkan',
+                description:
+                    'Deploy ke server, serah terima akses, dan pendampingan agar Anda nyaman memakainya sendiri.',
+            },
+        ],
+    },
+    en: {
+        label: 'How we work',
+        title: 'Four steps, no surprises along the way.',
+        steps: [
+            {
+                title: 'Listen',
+                description:
+                    'We talk about your goals, users, features and budget. Not sure what you need yet? This is where we work it out together.',
+            },
+            {
+                title: 'Design',
+                description:
+                    'User flow, visual design, a time estimate and a clear quote before any work starts.',
+            },
+            {
+                title: 'Build',
+                description:
+                    'We build in stages. Follow the progress at any time with your project code on the Project Status page.',
+            },
+            {
+                title: 'Deliver',
+                description:
+                    'Deployment, handover of all access, and guidance until you are comfortable using it yourself.',
+            },
+        ],
+    },
+};
+
 export function Process() {
+    const t = copy[useLocale()];
+
     return (
         <section
             id="proses"
@@ -41,9 +75,9 @@ export function Process() {
             <Container className="flex flex-col gap-14 sm:gap-20">
                 <SectionHeading
                     index={2}
-                    label="Proses kerja"
+                    label={t.label}
                     ja="工程"
-                    title="Empat langkah, tanpa kejutan di tengah jalan."
+                    title={t.title}
                     tone="dark"
                 />
 
@@ -81,10 +115,10 @@ export function Process() {
                                         {step.romaji}
                                     </p>
                                     <h3 className="text-[20px] font-normal tracking-[-0.01em] sm:text-[22px]">
-                                        {step.title}
+                                        {t.steps[index].title}
                                     </h3>
                                     <p className="text-night-muted text-[14px] leading-[1.75] sm:text-[15px]">
-                                        {step.description}
+                                        {t.steps[index].description}
                                     </p>
                                 </div>
                             </Reveal>

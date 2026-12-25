@@ -3,6 +3,7 @@ import { ArrowRight, Menu } from 'lucide-react';
 import * as m from 'motion/react-m';
 import { useEffect, useRef, useState } from 'react';
 import { MiravaLogo } from '@/components/landing/brand';
+import { LanguageSwitch } from '@/components/landing/language-switch';
 import {
     buttonDark,
     buttonPrimary,
@@ -16,28 +17,47 @@ import {
     SheetTrigger,
 } from '@/components/ui/sheet';
 import { portfolio } from '@/data/portfolio';
+import { localRoutes, sectionHref, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import { CONSULT_MESSAGE } from '@/lib/whatsapp';
-import { home } from '@/routes';
 
 const navItems = [
-    { label: 'Layanan', href: '/#layanan' },
-    { label: 'Proses', href: '/#proses' },
-    { label: 'Paket', href: '/#paket' },
+    { id: 'layanan', label: { id: 'Layanan', en: 'Services' } },
+    { id: 'proses', label: { id: 'Proses', en: 'Process' } },
+    { id: 'paket', label: { id: 'Paket', en: 'Packages' } },
     ...(portfolio.length > 0
-        ? [{ label: 'Portofolio', href: '/#portofolio' }]
+        ? [{ id: 'portofolio', label: { id: 'Portofolio', en: 'Portfolio' } }]
         : []),
-    { label: 'Cek Status', href: '/#status' },
-    { label: 'FAQ', href: '/#faq' },
+    { id: 'status', label: { id: 'Cek Status', en: 'Project Status' } },
+    { id: 'faq', label: { id: 'FAQ', en: 'FAQ' } },
 ];
 
+const copy = {
+    id: {
+        home: 'Miravatech, ke beranda',
+        nav: 'Navigasi utama',
+        consult: 'Konsultasi',
+        consultWhatsapp: 'Konsultasi via WhatsApp',
+        openMenu: 'Buka menu',
+    },
+    en: {
+        home: 'Miravatech, to the home page',
+        nav: 'Main navigation',
+        consult: 'Consult us',
+        consultWhatsapp: 'Consult us on WhatsApp',
+        openMenu: 'Open menu',
+    },
+};
+
 export function BrandMark({ className }: { className?: string }) {
+    const locale = useLocale();
+
     return (
         <Link
-            href={home()}
+            href={localRoutes[locale].home()}
             viewTransition
             className={cn('flex items-center', className)}
-            aria-label="Miravatech, ke beranda"
+            aria-label={copy[locale].home}
         >
             <MiravaLogo className="w-[136px] sm:w-[156px]" />
         </Link>
@@ -49,9 +69,11 @@ export function BrandMark({ className }: { className?: string }) {
  */
 function DesktopNav() {
     const { component } = usePage();
+    const locale = useLocale();
+    const t = copy[locale];
     const ref = useRef<HTMLElement>(null);
     const [active, setActive] = useState<{
-        href: string;
+        id: string;
         x: number;
         width: number;
     } | null>(null);
@@ -60,19 +82,19 @@ function DesktopNav() {
         const observer = new IntersectionObserver(
             (entries) => {
                 for (const { target, isIntersecting } of entries) {
-                    const href = `/#${target.id}`;
+                    const { id } = target;
                     const link = ref.current?.querySelector<HTMLElement>(
-                        `[href="${href}"]`,
+                        `[href$="#${id}"]`,
                     );
 
                     if (isIntersecting && link) {
                         setActive({
-                            href,
+                            id,
                             x: link.offsetLeft,
                             width: link.offsetWidth,
                         });
                     } else {
-                        setActive((now) => (now?.href === href ? null : now));
+                        setActive((now) => (now?.id === id ? null : now));
                     }
                 }
             },
@@ -80,8 +102,8 @@ function DesktopNav() {
             { rootMargin: '-45% 0px -54% 0px' },
         );
 
-        for (const { href } of navItems) {
-            const section = document.getElementById(href.slice(2));
+        for (const { id } of navItems) {
+            const section = document.getElementById(id);
 
             if (section) {
                 observer.observe(section);
@@ -97,19 +119,19 @@ function DesktopNav() {
     return (
         <nav
             ref={ref}
-            aria-label="Navigasi utama"
-            className="relative hidden items-center gap-9 text-[14px] lg:flex"
+            aria-label={t.nav}
+            className="relative hidden items-center gap-6 text-[14px] whitespace-nowrap lg:flex xl:gap-9"
         >
             {navItems.map((item) => (
                 <a
-                    key={item.href}
-                    href={item.href}
+                    key={item.id}
+                    href={sectionHref(locale, item.id)}
                     aria-current={
-                        active?.href === item.href ? 'location' : undefined
+                        active?.id === item.id ? 'location' : undefined
                     }
                     className="text-ink-muted hover:text-ink aria-[current]:text-ink link-sweep py-1 transition-colors"
                 >
-                    {item.label}
+                    {item.label[locale]}
                 </a>
             ))}
             {active && (
@@ -127,6 +149,8 @@ function DesktopNav() {
 
 export function SiteHeader() {
     const [open, setOpen] = useState(false);
+    const locale = useLocale();
+    const t = copy[locale];
 
     return (
         <header className="border-line bg-paper/85 sticky top-0 z-40 border-b backdrop-blur-md">
@@ -135,53 +159,57 @@ export function SiteHeader() {
 
                 <DesktopNav />
 
-                <WhatsappLink
-                    message={CONSULT_MESSAGE}
-                    className={cn(
-                        buttonDark,
-                        'hidden h-10 px-5 text-[13px] lg:inline-flex',
-                    )}
-                >
-                    Konsultasi
-                    <ArrowRight className="size-3.5" />
-                </WhatsappLink>
+                <div className="flex items-center gap-3 lg:gap-4">
+                    <LanguageSwitch />
 
-                <Sheet open={open} onOpenChange={setOpen}>
-                    <SheetTrigger
-                        className="text-ink -mr-2 flex size-11 items-center justify-center lg:hidden"
-                        aria-label="Buka menu"
+                    <WhatsappLink
+                        message={CONSULT_MESSAGE[locale]}
+                        className={cn(
+                            buttonDark,
+                            'hidden h-10 px-5 text-[13px] lg:inline-flex',
+                        )}
                     >
-                        <Menu className="size-6" strokeWidth={1.5} />
-                    </SheetTrigger>
-                    <SheetContent
-                        side="right"
-                        className="border-line bg-paper text-ink w-[300px] p-6"
-                    >
-                        <SheetTitle className="sr-only">Menu</SheetTitle>
-                        <nav
-                            aria-label="Navigasi utama"
-                            className="mt-10 flex flex-col"
+                        {t.consult}
+                        <ArrowRight className="size-3.5" />
+                    </WhatsappLink>
+
+                    <Sheet open={open} onOpenChange={setOpen}>
+                        <SheetTrigger
+                            className="text-ink -mr-2 flex size-11 items-center justify-center lg:hidden"
+                            aria-label={t.openMenu}
                         >
-                            {navItems.map((item) => (
-                                <a
-                                    key={item.href}
-                                    href={item.href}
-                                    onClick={() => setOpen(false)}
-                                    className="border-line border-b py-4 text-[22px] font-light tracking-[-0.02em]"
-                                >
-                                    {item.label}
-                                </a>
-                            ))}
-                        </nav>
-                        <WhatsappLink
-                            message={CONSULT_MESSAGE}
-                            className={cn(buttonPrimary, 'mt-8 w-full')}
+                            <Menu className="size-6" strokeWidth={1.5} />
+                        </SheetTrigger>
+                        <SheetContent
+                            side="right"
+                            className="border-line bg-paper text-ink w-[300px] p-6"
                         >
-                            Konsultasi via WhatsApp
-                            <ArrowRight className="size-4" />
-                        </WhatsappLink>
-                    </SheetContent>
-                </Sheet>
+                            <SheetTitle className="sr-only">Menu</SheetTitle>
+                            <nav
+                                aria-label={t.nav}
+                                className="mt-10 flex flex-col"
+                            >
+                                {navItems.map((item) => (
+                                    <a
+                                        key={item.id}
+                                        href={sectionHref(locale, item.id)}
+                                        onClick={() => setOpen(false)}
+                                        className="border-line border-b py-4 text-[22px] font-light tracking-[-0.02em]"
+                                    >
+                                        {item.label[locale]}
+                                    </a>
+                                ))}
+                            </nav>
+                            <WhatsappLink
+                                message={CONSULT_MESSAGE[locale]}
+                                className={cn(buttonPrimary, 'mt-8 w-full')}
+                            >
+                                {t.consultWhatsapp}
+                                <ArrowRight className="size-4" />
+                            </WhatsappLink>
+                        </SheetContent>
+                    </Sheet>
+                </div>
             </Container>
         </header>
     );

@@ -31,6 +31,16 @@ class ContactMessageRequest extends FormRequest
      */
     public function messages(): array
     {
+        if (app()->getLocale() === 'en') {
+            return [
+                'name.*' => 'Enter your name, up to 100 characters.',
+                'email.*' => 'Enter a valid email address, for example name@example.com.',
+                'service.*' => 'Choose the service you need.',
+                'message.max' => 'Your message is too long. The limit is 5,000 characters.',
+                'message.*' => 'Tell us what you need, in at least 10 characters.',
+            ];
+        }
+
         return [
             'name.*' => 'Isi nama Anda, maksimal 100 karakter.',
             'email.*' => 'Isi alamat email yang benar, misalnya nama@contoh.com.',

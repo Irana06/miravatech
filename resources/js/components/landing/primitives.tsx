@@ -92,7 +92,10 @@ export function SectionHeading({
                 >
                     {number} / {label}
                 </p>
-                <h2 className="font-display max-w-[820px] text-[34px] leading-[1.08] font-light tracking-[-0.035em] text-balance sm:text-[48px] lg:text-[60px]">
+                <h2
+                    data-split=""
+                    className="font-display max-w-[820px] text-[34px] leading-[1.08] font-light tracking-[-0.035em] text-balance sm:text-[48px] lg:text-[60px]"
+                >
                     {title}
                 </h2>
                 {description && (

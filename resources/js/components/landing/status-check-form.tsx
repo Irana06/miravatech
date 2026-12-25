@@ -13,6 +13,7 @@ export function StatusCheckForm({ defaultCode, tone = 'dark' }: Props) {
     return (
         <Form
             {...projectStatus.form()}
+            options={{ viewTransition: true }}
             className="flex flex-col gap-2.5 sm:flex-row sm:gap-0"
         >
             {({ processing }) => (

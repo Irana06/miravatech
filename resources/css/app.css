@@ -252,6 +252,21 @@
     }
 }
 
+/* Room for descenders inside the masked headline lines. */
+.split-line-mask {
+    margin-bottom: -0.14em;
+    padding-bottom: 0.14em;
+}
+
+/* Page changes cross-fade, unless the visitor asks for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
+    }
+}
+
 .line-mask {
     display: block;
     overflow: hidden;

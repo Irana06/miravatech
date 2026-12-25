@@ -2,6 +2,7 @@ import { usePage } from '@inertiajs/react';
 import { MiravaLogo } from '@/components/landing/brand';
 import { Container } from '@/components/landing/primitives';
 import { portfolio } from '@/data/portfolio';
+import { privacy } from '@/routes';
 
 export function SiteFooter() {
     const { contact } = usePage().props;
@@ -39,6 +40,7 @@ export function SiteFooter() {
                         <a href="/#status">Cek Status Project</a>
                         <a href="/#tentang">Tentang</a>
                         <a href="/#faq">FAQ</a>
+                        <a href="/#kontak">Kontak</a>
                     </FooterColumn>
 
                     <FooterColumn title="KONTAK">
@@ -63,7 +65,15 @@ export function SiteFooter() {
                 </div>
 
                 <div className="border-night-line text-night-muted flex items-center justify-between gap-4 border-t pt-5 text-[13px] sm:pt-7 sm:text-sm">
-                    <p>© {new Date().getFullYear()} Miravatech</p>
+                    <p>
+                        © {new Date().getFullYear()} Miravatech
+                        <a
+                            href={privacy.url()}
+                            className="ml-5 transition-colors hover:text-white"
+                        >
+                            Kebijakan Privasi
+                        </a>
+                    </p>
                     <p lang="ja" className="font-mincho tracking-[0.3em]">
                         未来をつくる。
                     </p>

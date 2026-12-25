@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
+import { ContactForm } from '@/components/landing/contact-form';
 import { Reveal } from '@/components/landing/motion';
 import {
     buttonBase,
@@ -8,8 +9,9 @@ import {
 } from '@/components/landing/primitives';
 import { cn } from '@/lib/utils';
 import { CONSULT_MESSAGE } from '@/lib/whatsapp';
+import type { Option } from '@/types';
 
-export function CallToAction() {
+export function CallToAction({ services }: { services: Option[] }) {
     const { contact } = usePage().props;
 
     return (
@@ -40,29 +42,38 @@ export function CallToAction() {
                     </h2>
                 </Reveal>
 
-                <Reveal
-                    delay={150}
-                    className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8"
-                >
-                    <WhatsappLink
-                        message={CONSULT_MESSAGE}
-                        className={cn(
-                            buttonBase,
-                            'bg-paper text-ink hover:bg-ai focus-visible:outline-paper h-14 px-8 text-[15px] hover:text-white',
-                        )}
+                <div className="grid gap-14 lg:grid-cols-12 lg:gap-10">
+                    <Reveal delay={150} className="lg:col-span-7">
+                        <ContactForm services={services} />
+                    </Reveal>
+
+                    <Reveal
+                        delay={250}
+                        className="border-night-line flex flex-col items-start gap-5 border-t pt-8 lg:col-span-4 lg:col-start-9 lg:self-start"
                     >
-                        Chat via WhatsApp
-                        <ArrowRight className="size-4" />
-                    </WhatsappLink>
-                    {contact.business_hours && (
-                        <p className="text-night-muted text-[14px]">
-                            {/* A plain number means "replies within N hours". */}
-                            {/^\d+$/.test(contact.business_hours)
-                                ? `Dibalas dalam ${contact.business_hours} jam.`
-                                : `Balasan pada ${contact.business_hours}.`}
+                        <p className="text-[20px] leading-[1.3] font-light tracking-[-0.02em]">
+                            Lebih suka ngobrol langsung?
                         </p>
-                    )}
-                </Reveal>
+                        <WhatsappLink
+                            message={CONSULT_MESSAGE}
+                            className={cn(
+                                buttonBase,
+                                'border-night-muted text-night-text hover:bg-paper hover:text-ink focus-visible:outline-paper h-12 border',
+                            )}
+                        >
+                            Chat via WhatsApp
+                            <ArrowRight className="size-4" />
+                        </WhatsappLink>
+                        {contact.business_hours && (
+                            <p className="text-night-muted text-[14px]">
+                                {/* A plain number means "replies within N hours". */}
+                                {/^\d+$/.test(contact.business_hours)
+                                    ? `Dibalas dalam ${contact.business_hours} jam.`
+                                    : `Balasan pada ${contact.business_hours}.`}
+                            </p>
+                        )}
+                    </Reveal>
+                </div>
             </Container>
         </section>
     );

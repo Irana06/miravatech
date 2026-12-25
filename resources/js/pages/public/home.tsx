@@ -8,14 +8,15 @@ import { Pricing } from '@/components/landing/pricing';
 import { Process } from '@/components/landing/process';
 import { Services } from '@/components/landing/services';
 import { StatusCheck } from '@/components/landing/status-check';
-import type { PackageCategory } from '@/types';
+import type { Option, PackageCategory } from '@/types';
 
 type Props = {
     categories: PackageCategory[];
     showPrices: boolean;
+    services: Option[];
 };
 
-export default function Home({ categories, showPrices }: Props) {
+export default function Home({ categories, showPrices, services }: Props) {
     return (
         <>
             <Head title="Jasa Pembuatan Website & Aplikasi">
@@ -34,7 +35,7 @@ export default function Home({ categories, showPrices }: Props) {
             <Portfolio />
             <About />
             <Faq />
-            <CallToAction />
+            <CallToAction services={services} />
         </>
     );
 }

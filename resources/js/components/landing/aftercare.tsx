@@ -6,7 +6,7 @@ const options = [
         title: 'Dirawat Miravatech',
         badge: 'Paling banyak dipilih',
         description:
-            'Website atau aplikasi tetap online di server yang saya kelola. Update, backup, dan perbaikan sudah diurus lewat paket Maintenance bulanan, jadi Anda cukup fokus ke bisnis.',
+            'Website atau aplikasi tetap online di server yang kami kelola. Update, backup, dan perbaikan sudah diurus lewat paket Maintenance bulanan, jadi Anda cukup fokus ke bisnis.',
     },
     {
         kanji: '渡',

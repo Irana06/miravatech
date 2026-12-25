@@ -1,3 +1,4 @@
+import { usePage } from '@inertiajs/react';
 import { useEffect, useRef } from 'react';
 import type { ComponentProps, CSSProperties } from 'react';
 import { cn } from '@/lib/utils';
@@ -10,6 +11,32 @@ export function useMotionReady() {
     useEffect(() => {
         document.documentElement.classList.add('motion-ready');
     }, []);
+}
+
+/**
+ * Starts the smooth scroll and scroll-linked scenes, again on every page.
+ * They are extras, so a failed download just leaves the page still.
+ */
+export function useScrollMotion() {
+    const { component } = usePage();
+
+    useEffect(() => {
+        let stop: (() => void) | undefined;
+        let left = false;
+
+        import('@/components/landing/scroll-motion')
+            .then(({ startScrollMotion }) => {
+                if (!left) {
+                    stop = startScrollMotion();
+                }
+            })
+            .catch(() => {});
+
+        return () => {
+            left = true;
+            stop?.();
+        };
+    }, [component]);
 }
 
 /**

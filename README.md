@@ -1,15 +1,16 @@
 <p align="center">
-  <img src="docs/readme/banner.webp" alt="Miravatech: jasa website dan aplikasi oleh Yushika" width="100%">
+  <img src="public/images/og.jpg" alt="Miravatech: website, aplikasi mobile, dan server" width="100%">
 </p>
 
 <p align="center">
-  <b>鹿 Miravatech</b> · Website, mobile app, and server services by Yushika<br>
-  <sub>丁寧に、つくる。 · built carefully, with heart</sub>
+  <b>Miravatech</b> · Website, mobile app, and server services by a professional team<br>
+  <sub>未来をつくる。 · building the future</sub>
 </p>
 
 <p align="center">
-  <a href="https://founder.miravatech.dev"><img alt="Made by Yushika" src="https://img.shields.io/badge/by-Yushika-d53b3a?style=flat-square&labelColor=35231c"></a>
-  <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-d53b3a?style=flat-square&labelColor=35231c">
+  <a href="https://founder.miravatech.dev"><img alt="Founder: Yushika" src="https://img.shields.io/badge/founder-Yushika-2c3a8f?style=flat-square&labelColor=161616"></a>
+  <a href="https://cofounder.miravatech.dev"><img alt="Cofounder: Lumiva" src="https://img.shields.io/badge/cofounder-Lumiva-2c3a8f?style=flat-square&labelColor=161616"></a>
+  <img alt="Laravel 13" src="https://img.shields.io/badge/Laravel-13-2c3a8f?style=flat-square&labelColor=161616">
   <img alt="Inertia 3" src="https://img.shields.io/badge/Inertia-3-bb907c?style=flat-square&labelColor=35231c">
   <img alt="React 19" src="https://img.shields.io/badge/React-19-bb907c?style=flat-square&labelColor=35231c">
   <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind-4-bb907c?style=flat-square&labelColor=35231c">
@@ -19,10 +20,10 @@
 
 ## 一 · What it is
 
-The website for **Miravatech**, my small studio for websites (Laravel + React), mobile apps (Flutter), and server setup and maintenance. It has two sides:
+The website for **Miravatech**, a professional team building websites (Laravel + React), mobile apps (Flutter), and server setup and maintenance. It has two sides:
 
 - **Public site:** services, a four-step process, packages (梅 Ume, 竹 Take, 松 Matsu), a portfolio, FAQ, and WhatsApp buttons with the message already filled in.
-- **Project tracker:** every order gets a code like `SHC-7KQ2-M9XA`. Clients enter it on the site to see which stage their project is in and the latest note from me, without waiting for a chat reply.
+- **Project tracker:** every order gets a code like `MRV-7KQ2-M9XA`. Clients enter it on the site to see which stage their project is in and the latest note from the team, without waiting for a chat reply.
 
 <p align="center">
   <img src="docs/readme/home.webp" alt="Miravatech home page" width="100%">
@@ -58,6 +59,7 @@ The website for **Miravatech**, my small studio for websites (Laravel + React), 
 
 - **Backend:** PHP 8.3+, Laravel 13, Laravel Fortify, Wayfinder
 - **Frontend:** Inertia 3, React 19, TypeScript, Tailwind CSS 4, Radix UI
+- **Motion:** Lenis (smooth scroll), GSAP (scroll scenes), Motion (menu and FAQ), View Transitions between pages; all of it stays off for reduced motion
 - **Quality:** Pest, Larastan, Pint, and `vp check` (lint, format, types), all run by `composer ci:check`
 
 ## 四 · Run it locally
@@ -91,6 +93,6 @@ Anything left empty is simply hidden on the site.
 ---
 
 <p align="center">
-  <img src="public/images/brand/logo-icon.jpg" alt="" width="48"><br>
-  <sub>© 2026 Miravatech · <a href="https://founder.miravatech.dev">Yushika</a> · 丁寧に、つくる。</sub>
+  <img src="public/images/brand/logo-icon-black.svg" alt="" width="48"><br>
+  <sub>© 2026 Miravatech · <a href="https://founder.miravatech.dev">Yushika</a> &amp; <a href="https://cofounder.miravatech.dev">Lumiva</a> · 未来をつくる。</sub>
 </p>

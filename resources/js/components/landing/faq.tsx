@@ -1,6 +1,11 @@
 import { Plus } from 'lucide-react';
+import { useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
+import { useId, useState } from 'react';
 import { Container, SectionHeading } from '@/components/landing/primitives';
 import { faq } from '@/data/faq';
+import type { FaqItem } from '@/data/faq';
+import { cn } from '@/lib/utils';
 
 // Answers that still hold a [PLACEHOLDER] stay hidden until the real policy is filled in.
 const answered = faq.filter((item) => !/\[[^\]]+\]/.test(item.answer));
@@ -27,27 +32,62 @@ export function Faq() {
 
                 <div className="border-ink border-t lg:col-span-7">
                     {answered.map((item, index) => (
-                        <details
+                        <Entry
                             key={item.question}
-                            open={index === 0}
-                            className="group border-line border-b"
-                        >
-                            <summary className="hover:text-ai flex min-h-16 cursor-pointer list-none items-center justify-between gap-6 py-6 transition-colors duration-300 sm:py-8 [&::-webkit-details-marker]:hidden">
-                                <h3 className="text-[17px] leading-[1.4] font-normal tracking-[-0.01em] sm:text-[21px]">
-                                    {item.question}
-                                </h3>
-                                <Plus
-                                    className="ease-out-expo size-5 shrink-0 transition-transform duration-500 group-open:rotate-45"
-                                    strokeWidth={1.5}
-                                />
-                            </summary>
-                            <p className="text-ink-muted -mt-2 max-w-[640px] pb-7 text-[15px] leading-[1.8] sm:pb-9 sm:text-base">
-                                {item.answer}
-                            </p>
-                        </details>
+                            item={item}
+                            defaultOpen={index === 0}
+                        />
                     ))}
                 </div>
             </Container>
         </section>
+    );
+}
+
+function Entry({ item, defaultOpen }: { item: FaqItem; defaultOpen: boolean }) {
+    const id = useId();
+    const [open, setOpen] = useState(defaultOpen);
+    const still = useReducedMotion();
+
+    return (
+        <div className="border-line border-b">
+            <h3 className="text-[17px] leading-[1.4] font-normal tracking-[-0.01em] sm:text-[21px]">
+                <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={id}
+                    onClick={() => setOpen(!open)}
+                    className="hover:text-ai flex min-h-16 w-full cursor-pointer items-center justify-between gap-6 py-6 text-left transition-colors duration-300 sm:py-8"
+                >
+                    {item.question}
+                    <Plus
+                        className={cn(
+                            'ease-out-expo size-5 shrink-0 transition-transform duration-500',
+                            open && 'rotate-45',
+                        )}
+                        strokeWidth={1.5}
+                    />
+                </button>
+            </h3>
+            <m.div
+                id={id}
+                inert={!open}
+                initial={false}
+                animate={{
+                    height: open ? 'auto' : 0,
+                    marginTop: open ? -8 : 0,
+                    opacity: open ? 1 : 0,
+                }}
+                transition={{
+                    duration: still ? 0 : 0.5,
+                    ease: [0.16, 1, 0.3, 1],
+                }}
+                className="overflow-hidden"
+            >
+                <p className="text-ink-muted max-w-[640px] pb-7 text-[15px] leading-[1.8] sm:pb-9 sm:text-base">
+                    {item.answer}
+                </p>
+            </m.div>
+        </div>
     );
 }

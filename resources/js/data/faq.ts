@@ -15,7 +15,7 @@ export const faq: FaqItem[] = [
     },
     {
         question: 'Apakah harga sudah termasuk domain & hosting?',
-        answer: 'Rinciannya dibahas saat diskusi brief, karena tergantung kebutuhan. Saya bisa bantu memilih dan menyiapkan domain, hosting, atau server yang sesuai, termasuk SSL dan deploy.',
+        answer: 'Rinciannya dibahas saat diskusi brief, karena tergantung kebutuhan. Kami bisa bantu memilih dan menyiapkan domain, hosting, atau server yang sesuai, termasuk SSL dan deploy.',
     },
     {
         question: 'Berapa kali saya bisa minta revisi?',
@@ -23,7 +23,7 @@ export const faq: FaqItem[] = [
     },
     {
         question: 'Apakah source code diserahkan ke saya?',
-        answer: 'Bisa. Setelah project selesai ada dua pilihan: dirawat Miravatech lewat paket Maintenance (website tetap online di server saya, update dan backup diurus), atau serah terima penuh berupa source code, database, dan akses server beserta panduan singkat. Mulai dengan Maintenance pun tetap bisa minta serah terima kapan saja.',
+        answer: 'Bisa. Setelah project selesai ada dua pilihan: dirawat Miravatech lewat paket Maintenance (website tetap online di server kami, update dan backup diurus), atau serah terima penuh berupa source code, database, dan akses server beserta panduan singkat. Mulai dengan Maintenance pun tetap bisa minta serah terima kapan saja.',
     },
     {
         question: 'Apakah ada garansi?',

@@ -50,14 +50,21 @@ export function Process() {
                 <ol className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
                     {steps.map((step, index) => (
                         <li key={step.romaji} className="flex flex-col gap-7">
-                            <Rule
-                                delay={index * 120}
-                                className={
-                                    index === 0
-                                        ? 'bg-ai-light'
-                                        : 'bg-night-line'
-                                }
-                            />
+                            <div className="relative">
+                                <Rule
+                                    delay={index * 120}
+                                    className="bg-night-line"
+                                />
+                                {/* Without scroll motion only the first step is lit. */}
+                                <span
+                                    data-progress=""
+                                    aria-hidden="true"
+                                    className="bg-ai-light absolute inset-0 origin-left"
+                                    style={{
+                                        transform: `scaleX(${index === 0 ? 1 : 0})`,
+                                    }}
+                                />
+                            </div>
                             <Reveal
                                 delay={index * 120}
                                 className="flex gap-6 sm:gap-7"

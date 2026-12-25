@@ -14,7 +14,7 @@ return [
 
     'whatsapp' => env('MIRAVATECH_WHATSAPP', '6282233365018'),
 
-    'email' => env('MIRAVATECH_EMAIL'),
+    'email' => env('MIRAVATECH_EMAIL', 'services@miravatech.dev'),
 
     'instagram' => env('MIRAVATECH_INSTAGRAM'),
 

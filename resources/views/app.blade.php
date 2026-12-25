@@ -36,7 +36,7 @@
         <meta name="theme-color" content="#111111">
 
         {{-- Link previews (WhatsApp, Facebook, LinkedIn, X) read these without running JavaScript. --}}
-        <meta name="description" content="Miravatech oleh Yushika: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), maintenance, pemulihan website kena hack, dan integrasi sistem.">
+        <meta name="description" content="Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), maintenance, pemulihan website kena hack, dan integrasi sistem.">
         <link rel="canonical" href="{{ url()->current() }}">
         <meta property="og:type" content="website">
         <meta property="og:site_name" content="Miravatech">

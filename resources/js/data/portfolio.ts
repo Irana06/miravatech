@@ -7,6 +7,8 @@ export type PortfolioItem = {
     /** Path under /public, e.g. /images/portfolio/toko-kue.jpg */
     image: string;
     url?: string;
+    /** Address of a product that is not live yet: shown as text, never linked. */
+    comingSoon?: string;
     /** Optional short case-study points: what was built and why. */
     highlights?: string[];
 };
@@ -39,6 +41,19 @@ export const portfolio: PortfolioItem[] = [
         ],
     },
     {
+        title: 'FinSight',
+        category: 'Aplikasi Web',
+        summary:
+            'Produk Miravatech berikutnya: aplikasi untuk mengatur keuangan pribadi dan keluarga di satu tempat.',
+        image: '/images/portfolio/finsight.webp',
+        comingSoon: 'finsight.miravatech.dev',
+        highlights: [
+            'Dompet, anggaran, dan target tabungan dalam satu tampilan',
+            'Foto struk dibaca otomatis menjadi catatan belanja',
+            'Dompet keluarga yang dikelola bersama',
+        ],
+    },
+    {
         title: 'founder.miravatech.dev',
         category: 'Website · React',
         summary:
@@ -49,6 +64,19 @@ export const portfolio: PortfolioItem[] = [
             'Terminal yang benar-benar bisa diketik, diagram alur ala BPMN',
             'Satu file data untuk semua konten dan halaman CV',
             'Server di rumah, tanpa port terbuka, lewat Cloudflare Tunnel',
+        ],
+    },
+    {
+        title: 'cofounder.miravatech.dev',
+        category: 'Website · Next.js',
+        summary:
+            'Portofolio pribadi Lumiva, software engineer dan cofounder Miravatech, dengan nuansa Jepang di setiap bagiannya.',
+        image: '/images/portfolio/cofounder-portfolio.webp',
+        url: 'https://cofounder.miravatech.dev',
+        highlights: [
+            'Dibangun dengan Next.js 16 dan Tailwind CSS 4',
+            'Tema terang dan gelap, dengan CV yang bisa diunduh',
+            'Proyek pilihan di bidang kesehatan, keuangan, dan open source',
         ],
     },
 ];

@@ -99,7 +99,9 @@ function Sunrise({ className }: { className?: string }) {
             )}
         >
             <div className="absolute inset-x-0 top-0 bottom-[24%] flex items-end justify-center overflow-hidden">
-                <MiravaMark className="sunrise text-ink w-[80%]" />
+                <div data-sink="" className="w-[80%]">
+                    <MiravaMark className="sunrise text-ink w-full" />
+                </div>
             </div>
             <div className="horizon bg-ink absolute inset-x-0 bottom-[24%] h-px origin-left" />
             <div

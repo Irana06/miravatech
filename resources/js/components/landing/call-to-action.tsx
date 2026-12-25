@@ -22,7 +22,9 @@ export function CallToAction() {
                 aria-hidden="true"
                 className="tategaki pointer-events-none absolute top-1/2 right-[4%] hidden -translate-y-1/2 text-[200px] leading-none tracking-[0.05em] text-white/[0.05] lg:block"
             >
-                未来
+                <span data-drift="10" className="block">
+                    未来
+                </span>
             </span>
 
             <Container className="relative flex flex-col gap-12 py-24 sm:py-32 lg:py-44">
@@ -30,7 +32,10 @@ export function CallToAction() {
                     <p className="text-night-muted font-mono text-[11px] tracking-[0.14em] uppercase">
                         Mulai project
                     </p>
-                    <h2 className="font-display max-w-[900px] text-[40px] leading-[1.05] font-light tracking-[-0.04em] text-balance sm:text-[64px] lg:text-[84px]">
+                    <h2
+                        data-split=""
+                        className="font-display max-w-[900px] text-[40px] leading-[1.05] font-light tracking-[-0.04em] text-balance sm:text-[64px] lg:text-[84px]"
+                    >
                         Punya ide project? Ceritakan dulu, kita rancang bersama.
                     </h2>
                 </Reveal>

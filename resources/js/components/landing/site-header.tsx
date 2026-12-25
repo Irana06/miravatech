@@ -1,7 +1,8 @@
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 import { ArrowRight, Menu } from 'lucide-react';
+import * as m from 'motion/react-m';
+import { useEffect, useRef, useState } from 'react';
 import { MiravaLogo } from '@/components/landing/brand';
-import { useState } from 'react';
 import {
     buttonDark,
     buttonPrimary,
@@ -34,11 +35,93 @@ export function BrandMark({ className }: { className?: string }) {
     return (
         <Link
             href={home()}
+            viewTransition
             className={cn('flex items-center', className)}
             aria-label="Miravatech, ke beranda"
         >
             <MiravaLogo className="w-[136px] sm:w-[156px]" />
         </Link>
+    );
+}
+
+/**
+ * The main links, with a line that slides to the section being read.
+ */
+function DesktopNav() {
+    const { component } = usePage();
+    const ref = useRef<HTMLElement>(null);
+    const [active, setActive] = useState<{
+        href: string;
+        x: number;
+        width: number;
+    } | null>(null);
+
+    useEffect(() => {
+        const observer = new IntersectionObserver(
+            (entries) => {
+                for (const { target, isIntersecting } of entries) {
+                    const href = `/#${target.id}`;
+                    const link = ref.current?.querySelector<HTMLElement>(
+                        `[href="${href}"]`,
+                    );
+
+                    if (isIntersecting && link) {
+                        setActive({
+                            href,
+                            x: link.offsetLeft,
+                            width: link.offsetWidth,
+                        });
+                    } else {
+                        setActive((now) => (now?.href === href ? null : now));
+                    }
+                }
+            },
+            // Only a thin band in the middle of the screen counts as "reading".
+            { rootMargin: '-45% 0px -54% 0px' },
+        );
+
+        for (const { href } of navItems) {
+            const section = document.getElementById(href.slice(2));
+
+            if (section) {
+                observer.observe(section);
+            }
+        }
+
+        return () => {
+            observer.disconnect();
+            setActive(null);
+        };
+    }, [component]);
+
+    return (
+        <nav
+            ref={ref}
+            aria-label="Navigasi utama"
+            className="relative hidden items-center gap-9 text-[14px] lg:flex"
+        >
+            {navItems.map((item) => (
+                <a
+                    key={item.href}
+                    href={item.href}
+                    aria-current={
+                        active?.href === item.href ? 'location' : undefined
+                    }
+                    className="text-ink-muted hover:text-ink aria-[current]:text-ink link-sweep py-1 transition-colors"
+                >
+                    {item.label}
+                </a>
+            ))}
+            {active && (
+                <m.span
+                    aria-hidden="true"
+                    className="bg-ai absolute bottom-0 left-0 h-px w-px origin-left"
+                    initial={{ x: active.x, scaleX: 0 }}
+                    animate={{ x: active.x, scaleX: active.width }}
+                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+                />
+            )}
+        </nav>
     );
 }
 
@@ -50,20 +133,7 @@ export function SiteHeader() {
             <Container className="flex h-16 items-center justify-between gap-6 sm:h-20">
                 <BrandMark />
 
-                <nav
-                    aria-label="Navigasi utama"
-                    className="hidden items-center gap-9 text-[14px] lg:flex"
-                >
-                    {navItems.map((item) => (
-                        <a
-                            key={item.href}
-                            href={item.href}
-                            className="text-ink-muted hover:text-ink link-sweep py-1 transition-colors"
-                        >
-                            {item.label}
-                        </a>
-                    ))}
-                </nav>
+                <DesktopNav />
 
                 <WhatsappLink
                     message={CONSULT_MESSAGE}

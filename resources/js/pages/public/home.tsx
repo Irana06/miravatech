@@ -22,7 +22,7 @@ export default function Home({ categories, showPrices }: Props) {
                 <meta
                     head-key="description"
                     name="description"
-                    content="Miravatech oleh Yushika: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), deploy dan maintenance server, pemulihan website kena hack, dan integrasi sistem untuk UMKM, startup, instansi, dan personal."
+                    content="Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), deploy dan maintenance server, pemulihan website kena hack, dan integrasi sistem untuk UMKM, startup, instansi, dan personal."
                 />
             </Head>
 

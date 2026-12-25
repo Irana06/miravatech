@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { Reveal, Rule } from '@/components/landing/motion';
 import { Container, SectionHeading } from '@/components/landing/primitives';
 
@@ -5,6 +6,19 @@ const roots = [
     { root: 'Mira', ja: '未来', meaning: 'dari mirai, masa depan' },
     { root: 'Vate', ja: '革新', meaning: 'dari innovate, inovasi' },
     { root: 'Tech', ja: '技術', meaning: 'teknologi' },
+];
+
+const team = [
+    {
+        name: 'Yushika',
+        role: 'Founder',
+        url: 'https://founder.miravatech.dev',
+    },
+    {
+        name: 'Lumiva',
+        role: 'Cofounder',
+        url: 'https://cofounder.miravatech.dev',
+    },
 ];
 
 const expertise = [
@@ -25,23 +39,48 @@ export function About() {
                         index={6}
                         label="Tentang"
                         ja="紹介"
-                        title="Halo, saya Yushika."
+                        title="Kami tim di balik Miravatech."
                     />
                     <Reveal
                         delay={100}
                         className="text-ink-soft flex max-w-[560px] flex-col gap-5 text-[16px] leading-[1.8] sm:pl-[calc(1.5rem+2rem)] sm:text-[17px] lg:pl-[calc(1.5rem+3rem)]"
                     >
                         <p>
-                            Developer fullstack di balik Miravatech. Sehari-hari
-                            saya membangun website dengan Laravel dan React,
-                            aplikasi mobile dengan Flutter, dan mengurus server
-                            sampai semuanya benar-benar online.
+                            Tim developer profesional yang membangun website
+                            dengan Laravel dan React, aplikasi mobile dengan
+                            Flutter, dan mengurus server sampai semuanya
+                            benar-benar online.
                         </p>
                         <p>
                             Nama Miravatech artinya kurang lebih teknologi yang
                             menciptakan inovasi untuk masa depan.
                         </p>
-                        <dl className="border-line mt-3 flex flex-wrap gap-x-10 gap-y-4 border-t pt-6">
+                        <ul className="border-line mt-3 grid gap-x-10 gap-y-5 border-t pt-6 sm:grid-cols-2">
+                            {team.map((person) => (
+                                <li
+                                    key={person.name}
+                                    className="flex flex-col gap-1"
+                                >
+                                    <span className="text-ink-subtle font-mono text-[11px] tracking-[0.1em] uppercase">
+                                        {person.role}
+                                    </span>
+                                    <a
+                                        href={person.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="link-sweep text-ink inline-flex items-center gap-1.5 self-start text-[22px] leading-[1.3] font-light tracking-[-0.02em]"
+                                    >
+                                        {person.name}
+                                        <ArrowUpRight
+                                            aria-hidden="true"
+                                            className="size-4"
+                                            strokeWidth={1.5}
+                                        />
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                        <dl className="border-line flex flex-wrap gap-x-10 gap-y-4 border-t pt-6">
                             {expertise.map((item) => (
                                 <div
                                     key={item.area}

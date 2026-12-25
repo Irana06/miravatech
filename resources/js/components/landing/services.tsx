@@ -61,7 +61,7 @@ export function Services() {
                     >
                         Tidak perlu mencari developer dan admin server terpisah.
                         Dari desain sampai online, dikerjakan dan dijaga oleh
-                        orang yang sama.
+                        tim yang sama.
                     </Reveal>
                 </div>
 

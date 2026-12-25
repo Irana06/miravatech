@@ -15,21 +15,21 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 export function startScrollMotion() {
     const media = gsap.matchMedia();
 
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-        const lenis = new Lenis({ anchors: true });
-        const raf = (time: number) => lenis.raf(time * 1000);
+    media.add('(prefers-reduced-motion: no-preference)', (context) => {
+        // autoRaf sleeps between scrolls. Driving Lenis from the GSAP ticker
+        // would keep both running on every frame.
+        const lenis = new Lenis({ anchors: true, autoRaf: true });
 
         lenis.on('scroll', () => ScrollTrigger.update());
-        gsap.ticker.add(raf);
-        gsap.ticker.lagSmoothing(0);
 
-        splitHeadlines();
+        const headlines = splitHeadlines(context);
+
         sinkMark();
         drawSteps();
         driftLayers();
 
         return () => {
-            gsap.ticker.remove(raf);
+            headlines.disconnect();
             lenis.destroy();
         };
     });
@@ -37,28 +37,55 @@ export function startScrollMotion() {
     return () => media.revert();
 }
 
-/** Headlines rise line by line from behind a mask. */
-function splitHeadlines() {
-    gsap.utils
-        .toArray<HTMLElement>('[data-split]')
-        // One that is already on screen would blink out and rise again.
-        .filter((el) => el.getBoundingClientRect().top > window.innerHeight)
-        .forEach((el) => {
-            SplitText.create(el, {
-                type: 'lines',
-                mask: 'lines',
-                linesClass: 'split-line',
-                autoSplit: true,
-                onSplit: (split) =>
-                    gsap.from(split.lines, {
-                        yPercent: 110,
-                        duration: 1.3,
-                        ease: 'expo.out',
-                        stagger: 0.12,
-                        scrollTrigger: { trigger: el, start: 'top 92%' },
-                    }),
-            });
-        });
+/**
+ * Headlines rise line by line from behind a mask. Splitting forces a layout,
+ * so each one is split only as it comes near, not all at once on load.
+ */
+function splitHeadlines(context: gsap.Context) {
+    const observer = new IntersectionObserver(
+        (entries) => {
+            for (const {
+                target,
+                isIntersecting,
+                boundingClientRect,
+            } of entries) {
+                if (!isIntersecting) {
+                    continue;
+                }
+
+                observer.unobserve(target);
+
+                // One that is already on screen would blink out and rise again.
+                if (boundingClientRect.top > window.innerHeight) {
+                    context.add(() => splitHeadline(target));
+                }
+            }
+        },
+        { rootMargin: '0px 0px 60% 0px' },
+    );
+
+    document
+        .querySelectorAll('[data-split]')
+        .forEach((el) => observer.observe(el));
+
+    return observer;
+}
+
+function splitHeadline(el: Element) {
+    SplitText.create(el, {
+        type: 'lines',
+        mask: 'lines',
+        linesClass: 'split-line',
+        autoSplit: true,
+        onSplit: (split) =>
+            gsap.from(split.lines, {
+                yPercent: 110,
+                duration: 1.3,
+                ease: 'expo.out',
+                stagger: 0.12,
+                scrollTrigger: { trigger: el, start: 'top 92%' },
+            }),
+    });
 }
 
 /** The hero mark sets behind the horizon as the page scrolls away. */

@@ -11,6 +11,8 @@ type PortfolioText = {
 
 export type PortfolioItem = Record<Locale, PortfolioText> & {
     title: string;
+    /** Set when data/case-studies.ts has a longer story for this item. */
+    slug?: string;
     /** Path under /public, e.g. /images/portfolio/toko-kue.jpg */
     image: string;
     url?: string;
@@ -22,6 +24,7 @@ export type PortfolioItem = Record<Locale, PortfolioText> & {
 export const portfolio: PortfolioItem[] = [
     {
         title: 'Monshika',
+        slug: 'monshika',
         image: '/images/portfolio/monshika.webp',
         url: 'https://github.com/Irana06/monshika',
         id: {
@@ -47,6 +50,7 @@ export const portfolio: PortfolioItem[] = [
     },
     {
         title: 'Otosora',
+        slug: 'otosora',
         image: '/images/portfolio/otosora.webp',
         id: {
             category: 'Aplikasi Mobile · Flutter',
@@ -96,6 +100,7 @@ export const portfolio: PortfolioItem[] = [
     },
     {
         title: 'founder.miravatech.dev',
+        slug: 'founder-portfolio',
         image: '/images/portfolio/founder-portfolio.webp',
         url: 'https://founder.miravatech.dev',
         id: {
@@ -121,6 +126,7 @@ export const portfolio: PortfolioItem[] = [
     },
     {
         title: 'cofounder.miravatech.dev',
+        slug: 'cofounder-portfolio',
         image: '/images/portfolio/cofounder-portfolio.webp',
         url: 'https://cofounder.miravatech.dev',
         id: {

@@ -1,9 +1,10 @@
+import { Link } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/landing/motion';
 import { Container, SectionHeading } from '@/components/landing/primitives';
 import { portfolio } from '@/data/portfolio';
 import type { PortfolioItem } from '@/data/portfolio';
-import { useLocale } from '@/lib/locale';
+import { localRoutes, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import type { ClientReview } from '@/types';
 
@@ -14,6 +15,7 @@ const copy = {
         clients: 'Kata klien',
         soon: 'Segera hadir',
         alt: 'Tampilan',
+        story: 'Baca studi kasus',
     },
     en: {
         label: 'Portfolio',
@@ -21,6 +23,7 @@ const copy = {
         clients: 'What clients say',
         soon: 'Coming soon',
         alt: 'Cover of',
+        story: 'Read the case study',
     },
 };
 
@@ -182,6 +185,15 @@ function Work({ item }: { item: PortfolioItem }) {
                             </li>
                         ))}
                     </ul>
+                )}
+                {item.slug && (
+                    <Link
+                        href={localRoutes[locale].caseStudy(item.slug)}
+                        className="inline-flex min-h-11 items-center self-start text-[14px] underline underline-offset-[6px]"
+                    >
+                        {t.story}
+                        <span className="sr-only">: {item.title}</span>
+                    </Link>
                 )}
             </div>
         </article>

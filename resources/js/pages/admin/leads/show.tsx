@@ -12,6 +12,7 @@ import {
 } from '@/components/admin/data';
 import { FormField, NativeSelect } from '@/components/admin/form';
 import { AdminPage, PageHeader } from '@/components/admin/layout';
+import { LeadQuotations } from '@/components/admin/lead-quotations';
 import { Button } from '@/components/ui/button';
 import {
     Card,
@@ -73,7 +74,7 @@ export default function ShowLead({
                             <ConfirmDeleteDialog
                                 form={LeadController.destroy.form(lead.id)}
                                 title={`Hapus prospek ${lead.name}?`}
-                                description="Kontak dan seluruh catatannya akan dihapus permanen. Project yang sudah dibuat tidak ikut terhapus."
+                                description="Kontak, catatan, dan penawarannya akan dihapus permanen. Project yang sudah dibuat tidak ikut terhapus."
                             />
                             {lead.project ? (
                                 <Button asChild>
@@ -137,6 +138,12 @@ export default function ShowLead({
                                 />
                             </CardContent>
                         </Card>
+
+                        <LeadQuotations
+                            leadId={lead.id}
+                            email={lead.email}
+                            quotations={lead.quotations}
+                        />
 
                         <Card>
                             <CardHeader>

@@ -62,6 +62,17 @@ const projectStatusStyles: Record<string, string> = {
     cancelled: 'bg-muted text-muted-foreground',
 };
 
+const leadStageStyles: Record<string, string> = {
+    new: 'bg-ai-soft text-ai-deep dark:bg-ai/20 dark:text-ai-light',
+    contacted: 'bg-secondary text-secondary-foreground',
+    discovery: 'bg-secondary text-secondary-foreground',
+    quoted: 'bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200',
+    negotiation:
+        'bg-amber-100 text-amber-900 dark:bg-amber-400/15 dark:text-amber-200',
+    won: 'bg-emerald-100 text-emerald-900 dark:bg-emerald-400/15 dark:text-emerald-200',
+    lost: 'bg-muted text-muted-foreground',
+};
+
 const paymentStatusStyles: Record<string, string> = {
     unpaid: 'bg-muted text-muted-foreground',
     down_payment:
@@ -94,6 +105,21 @@ export function ProjectStatusBadge({
     );
 }
 
+export function LeadStageBadge({ status, label, className }: StatusBadgeProps) {
+    return (
+        <Badge
+            variant="outline"
+            className={cn(
+                'border-transparent',
+                leadStageStyles[status],
+                className,
+            )}
+        >
+            {label}
+        </Badge>
+    );
+}
+
 export function PaymentStatusBadge({
     status,
     label,
@@ -110,6 +136,23 @@ export function PaymentStatusBadge({
         >
             {label}
         </Badge>
+    );
+}
+
+export function DetailRow({
+    label,
+    value,
+}: {
+    label: string;
+    value: string | null;
+}) {
+    return (
+        <div className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="min-w-0 text-right font-medium break-words">
+                {value ?? '—'}
+            </dd>
+        </div>
     );
 }
 

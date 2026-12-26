@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\StatusEnum;
-use App\Models\ContactMessage;
+use App\Models\Lead;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Project;
@@ -89,7 +89,7 @@ class EnglishPagesTest extends TestCase
             'message' => 'I need a website for my shop.',
         ])->assertSessionHasNoErrors();
 
-        $this->assertSame('Jane', ContactMessage::sole()->name);
+        $this->assertSame('Jane', Lead::sole()->name);
     }
 
     public function test_admins_can_edit_the_english_text()

@@ -2,14 +2,15 @@
 
 namespace Database\Factories;
 
+use App\Enums\LeadSourceEnum;
 use App\Enums\ServiceEnum;
-use App\Models\ContactMessage;
+use App\Models\Lead;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * @extends Factory<ContactMessage>
+ * @extends Factory<Lead>
  */
-class ContactMessageFactory extends Factory
+class LeadFactory extends Factory
 {
     /**
      * @return array<string, mixed>
@@ -19,9 +20,10 @@ class ContactMessageFactory extends Factory
         return [
             'name' => fake()->name(),
             'email' => fake()->safeEmail(),
+            'phone' => fake()->numerify('08##########'),
             'service' => fake()->randomElement(ServiceEnum::cases()),
-            'message' => fake()->paragraph(),
-            'emailed_at' => now(),
+            'need' => fake()->paragraph(),
+            'source' => LeadSourceEnum::WhatsApp,
         ];
     }
 }

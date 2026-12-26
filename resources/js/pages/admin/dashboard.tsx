@@ -9,9 +9,10 @@ import {
     Plus,
     SquareCheckBig,
 } from 'lucide-react';
+import LeadController from '@/actions/App/Http/Controllers/Admin/LeadController';
 import ProductController from '@/actions/App/Http/Controllers/Admin/ProductController';
 import ProjectController from '@/actions/App/Http/Controllers/Admin/ProjectController';
-import { ProjectStatusBadge } from '@/components/admin/data';
+import { LeadStageBadge, ProjectStatusBadge } from '@/components/admin/data';
 import { AdminPage, EmptyState, PageHeader } from '@/components/admin/layout';
 import { Button } from '@/components/ui/button';
 import {
@@ -21,15 +22,17 @@ import {
     CardHeader,
     CardTitle,
 } from '@/components/ui/card';
+import { formatRupiah } from '@/lib/format';
 import { dashboard, home } from '@/routes';
-import type { DashboardStats, RecentUpdate } from '@/types';
+import type { DashboardLeads, DashboardStats, RecentUpdate } from '@/types';
 
 type Props = {
     stats: DashboardStats;
+    leads: DashboardLeads;
     recentUpdates: RecentUpdate[];
 };
 
-export default function Dashboard({ stats, recentUpdates }: Props) {
+export default function Dashboard({ stats, leads, recentUpdates }: Props) {
     const { auth } = usePage().props;
 
     const cards: {
@@ -71,7 +74,7 @@ export default function Dashboard({ stats, recentUpdates }: Props) {
             <AdminPage>
                 <PageHeader
                     title={`Halo, ${auth.user.name.split(' ')[0]}`}
-                    description="Ringkasan project Miravatech hari ini."
+                    description="Ringkasan prospek dan project Miravatech hari ini."
                     actions={
                         <>
                             <Button variant="outline" asChild>
@@ -111,6 +114,127 @@ export default function Dashboard({ stats, recentUpdates }: Props) {
                             </CardContent>
                         </Card>
                     ))}
+                </div>
+
+                <div className="grid items-start gap-6 lg:grid-cols-3">
+                    <Card className="lg:col-span-2">
+                        <CardHeader className="flex flex-row items-start justify-between gap-4">
+                            <div className="space-y-1.5">
+                                <CardTitle>
+                                    Perlu dihubungi ({leads.due_count})
+                                </CardTitle>
+                                <CardDescription>
+                                    Prospek yang jadwal follow-up-nya hari ini
+                                    atau sudah lewat.
+                                </CardDescription>
+                            </div>
+                            <Button variant="ghost" size="sm" asChild>
+                                <Link
+                                    href={LeadController.index({
+                                        query: { due: 1 },
+                                    })}
+                                >
+                                    Lihat semua
+                                </Link>
+                            </Button>
+                        </CardHeader>
+                        <CardContent>
+                            {leads.due.length === 0 ? (
+                                <p className="text-muted-foreground text-sm">
+                                    Tidak ada yang menunggu hari ini.
+                                </p>
+                            ) : (
+                                <ul className="divide-y">
+                                    {leads.due.map((lead) => (
+                                        <li key={lead.id}>
+                                            <Link
+                                                href={LeadController.show(
+                                                    lead.id,
+                                                )}
+                                                className="hover:bg-muted/60 -mx-2 flex flex-col gap-1.5 rounded-lg px-2 py-3 transition-colors sm:flex-row sm:items-center sm:gap-4"
+                                            >
+                                                <div className="min-w-0 flex-1">
+                                                    <p className="truncate font-medium">
+                                                        {lead.name}
+                                                    </p>
+                                                    <p className="text-muted-foreground truncate text-sm">
+                                                        {lead.service}
+                                                    </p>
+                                                </div>
+                                                <div className="flex items-center gap-3">
+                                                    <LeadStageBadge
+                                                        status={lead.stage}
+                                                        label={lead.stage_label}
+                                                    />
+                                                    <span className="text-muted-foreground text-xs whitespace-nowrap">
+                                                        {lead.follow_up}
+                                                    </span>
+                                                </div>
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </CardContent>
+                    </Card>
+
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Nilai dan sumber prospek</CardTitle>
+                        </CardHeader>
+                        <CardContent className="grid gap-5 text-sm">
+                            <dl className="grid gap-3">
+                                <div className="flex justify-between gap-4">
+                                    <dt className="text-muted-foreground">
+                                        Masih berjalan
+                                    </dt>
+                                    <dd className="font-medium tabular-nums">
+                                        {formatRupiah(leads.open_value)}
+                                    </dd>
+                                </div>
+                                <div className="flex justify-between gap-4">
+                                    <dt className="text-muted-foreground">
+                                        Menang bulan ini
+                                    </dt>
+                                    <dd className="font-medium tabular-nums">
+                                        {formatRupiah(leads.won_value)}
+                                    </dd>
+                                </div>
+                            </dl>
+                            {leads.sources.length > 0 && (
+                                <table className="w-full border-t">
+                                    <thead>
+                                        <tr className="text-muted-foreground text-left">
+                                            <th className="pt-4 font-normal">
+                                                Sumber
+                                            </th>
+                                            <th className="pt-4 text-right font-normal">
+                                                Prospek
+                                            </th>
+                                            <th className="pt-4 text-right font-normal">
+                                                Menang
+                                            </th>
+                                        </tr>
+                                    </thead>
+                                    <tbody className="tabular-nums">
+                                        {leads.sources.map((source) => (
+                                            <tr key={source.label}>
+                                                <td className="pt-2">
+                                                    {source.label}
+                                                </td>
+                                                <td className="pt-2 text-right">
+                                                    {source.total}
+                                                </td>
+                                                <td className="pt-2 text-right">
+                                                    {source.won}
+                                                </td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            )}
+                        </CardContent>
+                    </Card>
                 </div>
 
                 <Card>

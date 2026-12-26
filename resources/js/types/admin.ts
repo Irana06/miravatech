@@ -1,3 +1,5 @@
+import type { Locale } from '@/lib/locale';
+
 export type Option = {
     value: string;
     label: string;
@@ -142,12 +144,83 @@ export type AdminProjectDetail = {
     logs: AdminProjectLog[];
 };
 
-export type AdminContactMessage = {
+export type AdminLeadListItem = {
     id: string;
     name: string;
-    email: string;
+    contact: string | null;
     service: string;
-    message: string;
-    emailed: boolean;
+    source: string;
+    stage: string;
+    stage_label: string;
+    value: string | null;
+    owner: string | null;
+    follow_up: string | null;
+    is_due: boolean;
+    email_failed: boolean;
+};
+
+export type LeadStageTotal = Option & {
+    count: number;
+    total: number;
+};
+
+export type AdminLead = {
+    id: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
+    service: string;
+    need: string | null;
+    source: string;
+    locale: Locale;
+    value: string | null;
+    follow_up_on: string | null;
+    owner_id: string | null;
+};
+
+export type AdminLeadActivity = {
+    id: string;
+    stage: string | null;
+    stage_label: string | null;
+    note: string | null;
+    user: string | null;
     created_at: string | null;
+};
+
+export type AdminLeadDetail = {
+    id: string;
+    name: string;
+    email: string | null;
+    phone: string | null;
+    service: string;
+    need: string | null;
+    source: string;
+    locale: Locale;
+    stage: string;
+    stage_label: string;
+    lost_reason: string | null;
+    value: string | null;
+    owner: string | null;
+    follow_up_on: string | null;
+    follow_up: string | null;
+    is_due: boolean;
+    email_failed: boolean;
+    created_at: string | null;
+    project: { id: string; code: string } | null;
+    activities: AdminLeadActivity[];
+};
+
+export type DashboardLeads = {
+    due_count: number;
+    open_value: number;
+    won_value: number;
+    due: {
+        id: string;
+        name: string;
+        service: string;
+        stage: string;
+        stage_label: string;
+        follow_up: string | null;
+    }[];
+    sources: { label: string; total: number; won: number }[];
 };

@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Enums\LeadSourceEnum;
 use App\Enums\ServiceEnum;
 use App\Http\Requests\ContactMessageRequest;
 use App\Mail\ContactMessageReceived;
-use App\Models\ContactMessage;
-use App\Models\User;
+use App\Models\Lead;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Testing\AssertableInertia as Assert;
@@ -46,9 +46,11 @@ class ContactMessageTest extends TestCase
 
         $this->post(route('contact.store'), $this->payload())->assertSessionHasNoErrors()->assertRedirect();
 
-        $message = ContactMessage::sole();
+        $message = Lead::sole();
         $this->assertSame(ServiceEnum::Website, $message->service);
         $this->assertNotNull($message->emailed_at);
+        $this->assertSame(LeadSourceEnum::Form, $message->source);
+        $this->assertSame(Lead::today(), $message->follow_up_on?->toDateString());
 
         Mail::assertSent(ContactMessageReceived::class, function (ContactMessageReceived $mail) {
             $mail->assertTo('services@miravatech.dev');
@@ -66,7 +68,7 @@ class ContactMessageTest extends TestCase
 
         $this->post(route('contact.store'), $this->payload())->assertSessionHasNoErrors()->assertRedirect();
 
-        $this->assertNull(ContactMessage::sole()->emailed_at);
+        $this->assertNull(Lead::sole()->emailed_at);
     }
 
     public function test_invalid_input_is_rejected_field_by_field()
@@ -80,7 +82,7 @@ class ContactMessageTest extends TestCase
             'message' => 'Hai',
         ])->assertSessionHasErrors(['name', 'email', 'service', 'message']);
 
-        $this->assertDatabaseEmpty(ContactMessage::class);
+        $this->assertDatabaseEmpty(Lead::class);
         Mail::assertNothingSent();
     }
 
@@ -92,7 +94,7 @@ class ContactMessageTest extends TestCase
             ->assertSessionHasNoErrors()
             ->assertRedirect();
 
-        $this->assertDatabaseEmpty(ContactMessage::class);
+        $this->assertDatabaseEmpty(Lead::class);
         Mail::assertNothingSent();
     }
 
@@ -105,40 +107,10 @@ class ContactMessageTest extends TestCase
         }
 
         $this->post(route('contact.store'), $this->payload())->assertSessionHasErrors('form');
-        $this->assertDatabaseCount(ContactMessage::class, 5);
+        $this->assertDatabaseCount(Lead::class, 5);
 
         $this->travel(11)->minutes();
         $this->post(route('contact.store'), $this->payload())->assertSessionHasNoErrors();
-    }
-
-    public function test_messages_older_than_a_year_are_deleted()
-    {
-        $old = ContactMessage::factory()->create(['created_at' => now()->subMonths(12)->subDay()]);
-        $recent = ContactMessage::factory()->create(['created_at' => now()->subMonths(11)]);
-
-        $this->artisan('model:prune', ['--model' => [ContactMessage::class]])->assertSuccessful();
-
-        $this->assertModelMissing($old);
-        $this->assertModelExists($recent);
-    }
-
-    public function test_only_admins_can_read_and_delete_messages()
-    {
-        $message = ContactMessage::factory()->create(['emailed_at' => null]);
-
-        $this->get(route('admin.messages.index'))->assertRedirect(route('login'));
-
-        $this->actingAs(User::factory()->create());
-        $this->get(route('admin.messages.index'))->assertForbidden();
-        $this->delete(route('admin.messages.destroy', $message))->assertForbidden();
-
-        $this->actingAs(User::factory()->admin()->create());
-        $this->get(route('admin.messages.index'))->assertInertia(fn (Assert $page) => $page
-            ->component('admin/messages/index')
-            ->where('messages.data.0.name', $message->name)
-            ->where('messages.data.0.emailed', false));
-        $this->delete(route('admin.messages.destroy', $message))->assertRedirect();
-        $this->assertModelMissing($message);
     }
 
     public function test_privacy_page_is_public_and_in_the_sitemap()

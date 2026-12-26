@@ -10,7 +10,7 @@ const copy = {
         sections: [
             {
                 heading: 'Data yang kami simpan',
-                text: 'Saat Anda mengirim formulir kontak, kami menyimpan nama, alamat email, layanan yang dipilih, dan isi pesan Anda. Alamat IP dan jenis browser tercatat sementara di sesi dan log server, untuk keamanan dan membatasi spam.',
+                text: 'Saat Anda mengirim formulir kontak, kami menyimpan nama, alamat email, layanan yang dipilih, dan isi pesan Anda. Jika Anda menghubungi kami lewat WhatsApp atau media sosial, kami bisa mencatat nama, nomor atau email, dan kebutuhan Anda. Kami juga menyimpan catatan pembicaraan agar bisa menindaklanjutinya. Alamat IP dan jenis browser tercatat sementara di sesi dan log server, untuk keamanan dan membatasi spam.',
             },
             {
                 heading: 'Untuk apa',
@@ -22,7 +22,7 @@ const copy = {
             },
             {
                 heading: 'Berapa lama',
-                text: 'Pesan di website terhapus otomatis setelah 12 bulan. Salinan di email kami simpan selama masih diperlukan untuk membahas project Anda.',
+                text: 'Data di website terhapus otomatis 12 bulan setelah kontak terakhir dengan Anda. Jika Anda menjadi klien, data itu kami simpan bersama riwayat project. Salinan di email kami simpan selama masih diperlukan untuk membahas project Anda.',
             },
             {
                 heading: 'Cookie',
@@ -34,7 +34,7 @@ const copy = {
         viaWhatsapp: 'Kirim permintaan lewat WhatsApp',
         outcome:
             'Kami akan mengirim salinan data Anda atau menghapusnya dari website dan email.',
-        since: 'Berlaku sejak 26 Desember 2026.',
+        since: 'Berlaku sejak 27 Desember 2026.',
     },
     en: {
         title: 'Privacy policy',
@@ -43,7 +43,7 @@ const copy = {
         sections: [
             {
                 heading: 'What we store',
-                text: 'When you send the contact form, we store your name, email address, the service you chose and your message. Your IP address and browser type are recorded for a limited time in the session and server logs, for security and to limit spam.',
+                text: 'When you send the contact form, we store your name, email address, the service you chose and your message. If you contact us on WhatsApp or social media, we may record your name, number or email, and what you need. We also keep notes of our conversations so we can follow up. Your IP address and browser type are recorded for a limited time in the session and server logs, for security and to limit spam.',
             },
             {
                 heading: 'What we use it for',
@@ -55,7 +55,7 @@ const copy = {
             },
             {
                 heading: 'How long we keep it',
-                text: 'Messages on the website are deleted automatically after 12 months. We keep email copies for as long as we need them to discuss your project.',
+                text: 'Data on the website is deleted automatically 12 months after our last contact with you. If you become a client, we keep it with the project history. We keep email copies for as long as we need them to discuss your project.',
             },
             {
                 heading: 'Cookies',
@@ -67,7 +67,7 @@ const copy = {
         viaWhatsapp: 'Send your request on WhatsApp',
         outcome:
             'We will send you a copy of your data or delete it from the website and our email.',
-        since: 'In effect since 26 December 2026.',
+        since: 'In effect since 27 December 2026.',
     },
 };
 

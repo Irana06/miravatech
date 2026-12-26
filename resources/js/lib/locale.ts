@@ -1,7 +1,8 @@
 import { usePage } from '@inertiajs/react';
-import { home, privacy, projectStatus } from '@/routes';
+import { caseStudy, home, privacy, projectStatus } from '@/routes';
 import { store as sendMessage } from '@/routes/contact';
 import {
+    caseStudy as caseStudyEn,
     home as homeEn,
     privacy as privacyEn,
     projectStatus as projectStatusEn,
@@ -18,8 +19,9 @@ export function useLocale(): Locale {
 }
 
 export const localRoutes = {
-    id: { home, privacy, projectStatus, sendMessage, sendReview },
+    id: { caseStudy, home, privacy, projectStatus, sendMessage, sendReview },
     en: {
+        caseStudy: caseStudyEn,
         home: homeEn,
         privacy: privacyEn,
         projectStatus: projectStatusEn,

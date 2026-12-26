@@ -64,11 +64,11 @@ class HandleInertiaRequests extends Middleware
     {
         $name = Str::after((string) $request->route()?->getName(), 'en.');
 
-        if (! in_array($name, ['home', 'project-status', 'privacy'], true)) {
+        if (! in_array($name, ['home', 'project-status', 'privacy', 'case-study'], true)) {
             return null;
         }
 
-        $query = $request->only('kode');
+        $query = array_filter([...$request->only('kode'), 'slug' => $request->route('slug')]);
 
         return ['id' => route($name, $query), 'en' => route("en.{$name}", $query)];
     }

@@ -32,4 +32,16 @@ return [
 
     'show_prices' => (bool) env('MIRAVATECH_SHOW_PRICES', false),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Case Studies
+    |--------------------------------------------------------------------------
+    |
+    | Portfolio items with their own page. The texts are in
+    | resources/js/data/case-studies.ts, under the same names.
+    |
+    */
+
+    'case_studies' => ['monshika', 'otosora', 'founder-portfolio', 'cofounder-portfolio'],
+
 ];

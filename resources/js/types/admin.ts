@@ -207,7 +207,29 @@ export type AdminLeadDetail = {
     email_failed: boolean;
     created_at: string | null;
     project: { id: string; code: string } | null;
+    quotations: AdminLeadQuotation[];
     activities: AdminLeadActivity[];
+};
+
+export type AdminLeadQuotation = {
+    id: string;
+    number: string;
+    total: number;
+    valid_until: string | null;
+    sent_at: string | null;
+};
+
+/** `id`, `number` and `sent` are missing while the quotation is being created. */
+export type AdminQuotation = {
+    id?: string;
+    number?: string;
+    sent?: boolean;
+    locale: Locale;
+    items: { description: string; quantity: number; price: number }[];
+    discount: number;
+    tax_rate: string;
+    terms: string | null;
+    valid_until: string;
 };
 
 export type DashboardLeads = {

@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\LeadRequest;
 use App\Models\Lead;
 use App\Models\LeadActivity;
+use App\Models\Quotation;
 use App\Models\User;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\RedirectResponse;
@@ -126,6 +127,16 @@ class LeadController extends Controller
                 'project' => $lead->project !== null
                     ? ['id' => $lead->project->id, 'code' => $lead->project->project_code]
                     : null,
+                'quotations' => $lead->quotations()
+                    ->latest()
+                    ->get()
+                    ->map(fn (Quotation $quotation) => [
+                        'id' => $quotation->id,
+                        'number' => $quotation->number,
+                        'total' => $quotation->total(),
+                        'valid_until' => $this->formatDate($quotation->valid_until),
+                        'sent_at' => $this->formatDateTime($quotation->sent_at),
+                    ]),
                 'activities' => $lead->activities()
                     ->with('user')
                     ->latest()

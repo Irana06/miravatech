@@ -180,4 +180,12 @@ class Lead extends Model
     {
         return $this->hasMany(LeadActivity::class);
     }
+
+    /**
+     * @return HasMany<Quotation, $this>
+     */
+    public function quotations(): HasMany
+    {
+        return $this->hasMany(Quotation::class);
+    }
 }

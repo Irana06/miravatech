@@ -41,6 +41,7 @@ The website for **Miravatech**, a professional team building websites (Laravel +
 | 🌐 **Two languages**         | Indonesian at `/`, English at `/en`, with a switch in the header                                                                         |
 | ✉️ **Contact form**          | Saves each message, emails it to the team with the visitor as reply-to, and adds it to Prospek as a new lead                             |
 | 📇 **Leads (Prospek)**       | Seven stages, notes, follow-up dates, owners, value and source per lead, WhatsApp templates, and one click to turn a lead into a project |
+| 🧾 **Quotations**            | PDF offers from a lead in Indonesian or English, with discount, PPN and payment terms; download or email them                            |
 | 💬 **WhatsApp ordering**     | Each package button opens WhatsApp with a message naming the package                                                                     |
 
 <table>

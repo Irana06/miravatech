@@ -5,6 +5,7 @@ import ProjectStatusUpdateController from '@/actions/App/Http/Controllers/Admin/
 import {
     ConfirmDeleteDialog,
     CopyButton,
+    DetailRow,
     PaymentStatusBadge,
     ProjectStatusBadge,
 } from '@/components/admin/data';
@@ -293,17 +294,6 @@ export default function ShowProject({ project, statusOptions }: Props) {
                 </div>
             </AdminPage>
         </>
-    );
-}
-
-function DetailRow({ label, value }: { label: string; value: string | null }) {
-    return (
-        <div className="flex justify-between gap-4">
-            <dt className="text-muted-foreground">{label}</dt>
-            <dd className="min-w-0 text-right font-medium break-words">
-                {value ?? '—'}
-            </dd>
-        </div>
     );
 }
 

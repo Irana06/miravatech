@@ -31,16 +31,17 @@ The website for **Miravatech**, a professional team building websites (Laravel +
 
 ## 二 · Features
 
-|                              |                                                                                                                |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| 🦌 **Landing page**          | Hero, services, process (聞く · 設計 · 作る · 届ける), packages, portfolio, about, FAQ, and a call to action   |
-| 🔎 **Project status lookup** | Public `/cek-status` page by project code, throttled to 30 requests a minute so codes can't be guessed         |
-| 🗂️ **Admin panel**           | Manage service categories, packages, and projects; post status updates that build each project's timeline      |
-| 💳 **Payment status**        | Unpaid, down payment, or paid, tracked per project                                                             |
-| 🔐 **Accounts**              | Laravel Fortify login with two-factor authentication and passkeys                                              |
-| 🌐 **Two languages**         | Indonesian at `/`, English at `/en`, with a switch in the header                                               |
-| ✉️ **Contact form**          | Saves each message, emails it to the team with the visitor as reply-to, and lists it under Pesan for 12 months |
-| 💬 **WhatsApp ordering**     | Each package button opens WhatsApp with a message naming the package                                           |
+|                              |                                                                                                                                          |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| 🦌 **Landing page**          | Hero, services, process (聞く · 設計 · 作る · 届ける), packages, portfolio, about, FAQ, and a call to action                             |
+| 🔎 **Project status lookup** | Public `/cek-status` page by project code, throttled to 30 requests a minute so codes can't be guessed                                   |
+| 🗂️ **Admin panel**           | Manage service categories, packages, and projects; post status updates that build each project's timeline                                |
+| 💳 **Payment status**        | Unpaid, down payment, or paid, tracked per project                                                                                       |
+| 🔐 **Accounts**              | Laravel Fortify login with two-factor authentication and passkeys                                                                        |
+| 🌐 **Two languages**         | Indonesian at `/`, English at `/en`, with a switch in the header                                                                         |
+| ✉️ **Contact form**          | Saves each message, emails it to the team with the visitor as reply-to, and adds it to Prospek as a new lead                             |
+| 📇 **Leads (Prospek)**       | Seven stages, notes, follow-up dates, owners, value and source per lead, WhatsApp templates, and one click to turn a lead into a project |
+| 💬 **WhatsApp ordering**     | Each package button opens WhatsApp with a message naming the package                                                                     |
 
 <table>
   <tr>
@@ -93,7 +94,7 @@ php artisan inertia:start-ssr     # keep running with systemd or Supervisor, res
 ```
 
 - **Server rendering:** gives search engines and AI tools the full page. If the process stops, the site keeps working and renders in the browser.
-- **Scheduler:** run `php artisan schedule:run` every minute from cron. It deletes contact messages after 12 months, as the privacy page promises.
+- **Scheduler:** run `php artisan schedule:run` every minute from cron. It deletes leads 12 months after their last activity, as the privacy page promises, and emails each owner their due leads at 08:00 WIB (`leads:remind`).
 - **Mail:** fill in the Lark settings listed in `.env.example`. A message whose email failed is still saved and marked in the admin panel.
 - **Caching:** files under `/build/assets` have a hash in their name, so nginx can cache them for a year.
 

@@ -3,6 +3,7 @@ import {
     FolderKanban,
     Globe,
     LayoutGrid,
+    MessageSquareQuote,
     Package,
     Tags,
     UserRoundSearch,
@@ -11,6 +12,7 @@ import LeadController from '@/actions/App/Http/Controllers/Admin/LeadController'
 import ProductCategoryController from '@/actions/App/Http/Controllers/Admin/ProductCategoryController';
 import ProductController from '@/actions/App/Http/Controllers/Admin/ProductController';
 import ProjectController from '@/actions/App/Http/Controllers/Admin/ProjectController';
+import ReviewController from '@/actions/App/Http/Controllers/Admin/ReviewController';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -44,6 +46,11 @@ const mainNavItems: NavItem[] = [
         href: ProjectController.index(),
         icon: FolderKanban,
         activeWhenNested: true,
+    },
+    {
+        title: 'Ulasan',
+        href: ReviewController.index(),
+        icon: MessageSquareQuote,
     },
     {
         title: 'Paket',

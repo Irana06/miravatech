@@ -178,6 +178,21 @@ export function ProjectForm({ project, products, paymentOptions }: Props) {
                                         }
                                     />
                                 </FormField>
+                                <FormField
+                                    label="Bahasa"
+                                    htmlFor="locale"
+                                    error={errors.locale}
+                                    hint="Bahasa email update untuk klien."
+                                >
+                                    <NativeSelect
+                                        id="locale"
+                                        name="locale"
+                                        defaultValue={project?.locale}
+                                    >
+                                        <option value="id">Indonesia</option>
+                                        <option value="en">Inggris</option>
+                                    </NativeSelect>
+                                </FormField>
                             </CardContent>
                         </Card>
 

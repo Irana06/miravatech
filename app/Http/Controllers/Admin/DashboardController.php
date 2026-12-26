@@ -10,6 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Lead;
 use App\Models\Project;
 use App\Models\ProjectStatusLog;
+use App\Models\Review;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -31,6 +32,7 @@ class DashboardController extends Controller
                     ->where('payment_status', '!=', PaymentStatusEnum::Paid)
                     ->count(),
             ],
+            'pendingReviews' => Review::whereNull('approved_at')->count(),
             'leads' => $this->leadSummary(),
             'recentUpdates' => ProjectStatusLog::query()
                 ->with('project')

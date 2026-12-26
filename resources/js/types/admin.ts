@@ -111,6 +111,7 @@ export type AdminProject = {
     guest_name: string | null;
     guest_email: string | null;
     guest_phone: string | null;
+    locale: Locale;
     has_account: boolean;
 };
 
@@ -230,6 +231,16 @@ export type AdminQuotation = {
     tax_rate: string;
     terms: string | null;
     valid_until: string;
+};
+
+export type AdminReview = {
+    id: string;
+    name: string;
+    role: string | null;
+    quote: string;
+    locale: Locale;
+    approved: boolean;
+    project: { id: string; title: string };
 };
 
 export type DashboardLeads = {

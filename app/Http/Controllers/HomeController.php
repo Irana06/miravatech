@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ServiceEnum;
 use App\Models\Product;
 use App\Models\ProductCategory;
+use App\Models\Review;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -24,6 +25,11 @@ class HomeController extends Controller
         return Inertia::render('public/home', [
             'categories' => $categories->map(fn (ProductCategory $category) => $this->presentCategory($category)),
             'showPrices' => config('miravatech.show_prices'),
+            'reviews' => Review::query()
+                ->whereNotNull('approved_at')
+                ->latest('approved_at')
+                ->limit(6)
+                ->get(['id', 'name', 'role', 'quote', 'locale']),
             'services' => ServiceEnum::options(app()->getLocale()),
         ]);
     }

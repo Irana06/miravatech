@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ProjectStatusUpdateController;
 use App\Http\Controllers\Admin\QuotationController;
 use App\Http\Controllers\Admin\QuotationSendController;
+use App\Http\Controllers\Admin\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'verified', 'admin'])->group(function () {
@@ -25,6 +26,7 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::resource('leads.quotations', QuotationController::class)->shallow()->except('index', 'show');
         Route::get('quotations/{quotation}/pdf', [QuotationController::class, 'download'])->name('quotations.download');
         Route::post('quotations/{quotation}/send', QuotationSendController::class)->name('quotations.send');
+        Route::resource('reviews', ReviewController::class)->only('index', 'update', 'destroy');
         Route::post('projects/{project}/status', ProjectStatusUpdateController::class)->name('projects.status');
     });
 });

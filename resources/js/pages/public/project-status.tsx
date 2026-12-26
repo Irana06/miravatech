@@ -7,6 +7,7 @@ import {
     WhatsappLink,
 } from '@/components/landing/primitives';
 import { ProjectStatusCard } from '@/components/landing/project-status-card';
+import { ReviewForm } from '@/components/landing/review-form';
 import { StatusCheckForm } from '@/components/landing/status-check-form';
 import { useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
@@ -75,6 +76,13 @@ export default function ProjectStatusPage({ code, project }: Props) {
                         <ProjectStatusCard
                             project={project}
                             className="border-line bg-surface border"
+                        />
+                    )}
+
+                    {project?.review && (
+                        <ReviewForm
+                            code={project.code}
+                            state={project.review}
                         />
                     )}
 

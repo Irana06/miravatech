@@ -12,6 +12,7 @@ import {
 import LeadController from '@/actions/App/Http/Controllers/Admin/LeadController';
 import ProductController from '@/actions/App/Http/Controllers/Admin/ProductController';
 import ProjectController from '@/actions/App/Http/Controllers/Admin/ProjectController';
+import ReviewController from '@/actions/App/Http/Controllers/Admin/ReviewController';
 import { LeadStageBadge, ProjectStatusBadge } from '@/components/admin/data';
 import { AdminPage, EmptyState, PageHeader } from '@/components/admin/layout';
 import { Button } from '@/components/ui/button';
@@ -29,10 +30,16 @@ import type { DashboardLeads, DashboardStats, RecentUpdate } from '@/types';
 type Props = {
     stats: DashboardStats;
     leads: DashboardLeads;
+    pendingReviews: number;
     recentUpdates: RecentUpdate[];
 };
 
-export default function Dashboard({ stats, leads, recentUpdates }: Props) {
+export default function Dashboard({
+    stats,
+    leads,
+    pendingReviews,
+    recentUpdates,
+}: Props) {
     const { auth } = usePage().props;
 
     const cards: {
@@ -96,6 +103,15 @@ export default function Dashboard({ stats, leads, recentUpdates }: Props) {
                         </>
                     }
                 />
+
+                {pendingReviews > 0 && (
+                    <Link
+                        href={ReviewController.index()}
+                        className="bg-secondary hover:bg-muted rounded-lg px-4 py-3 text-sm underline underline-offset-4 transition-colors"
+                    >
+                        {pendingReviews} ulasan klien menunggu persetujuan Anda
+                    </Link>
+                )}
 
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                     {cards.map(({ label, value, icon: Icon, hint }) => (

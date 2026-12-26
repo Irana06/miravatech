@@ -24,7 +24,7 @@ class ProjectStatusController extends Controller
         $project = $code === ''
             ? null
             : Project::query()
-                ->with(['product.category', 'statusLogs'])
+                ->with(['product.category', 'statusLogs', 'review'])
                 ->where('project_code', $code)
                 ->first();
 
@@ -70,6 +70,11 @@ class ProjectStatusController extends Controller
             'status' => $project->status->value,
             'status_label' => $project->status->label($locale),
             'timeline' => $timeline,
+            'review' => match (true) {
+                $project->review !== null => 'sent',
+                $project->status === StatusEnum::Completed => 'open',
+                default => null,
+            },
             'latest_note' => $note ? [
                 'comment' => $note->comment,
                 'date' => $this->formatDate($note->created_at),

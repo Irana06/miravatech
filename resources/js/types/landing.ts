@@ -1,3 +1,5 @@
+import type { Locale } from '@/lib/locale';
+
 export type Contact = {
     whatsapp: string | null;
     email: string | null;
@@ -24,6 +26,15 @@ export type PackageCategory = {
     products: PackageProduct[];
 };
 
+export type ClientReview = {
+    id: string;
+    name: string;
+    role: string | null;
+    /** The client's own words, in the language they wrote them. */
+    quote: string;
+    locale: Locale;
+};
+
 export type ProjectTimelineStep = {
     status: string;
     label: string;
@@ -37,5 +48,7 @@ export type ProjectStatus = {
     status: string;
     status_label: string;
     timeline: ProjectTimelineStep[];
+    /** Whether the client can leave a review, or already did. */
+    review?: 'open' | 'sent' | null;
     latest_note: { comment: string; date: string | null } | null;
 };

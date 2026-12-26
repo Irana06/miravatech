@@ -12,6 +12,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -27,10 +28,11 @@ use Illuminate\Support\Facades\DB;
  * @property string|null $guest_name
  * @property string|null $guest_email
  * @property string|null $guest_phone
+ * @property string $locale
  * @property CarbonImmutable|null $created_at
  * @property CarbonImmutable|null $updated_at
  */
-#[Fillable(['title', 'brief', 'budget', 'status', 'payment_status', 'user_id', 'product_id', 'guest_name', 'guest_email', 'guest_phone'])]
+#[Fillable(['title', 'brief', 'budget', 'status', 'payment_status', 'user_id', 'product_id', 'guest_name', 'guest_email', 'guest_phone', 'locale'])]
 class Project extends Model
 {
     /** @use HasFactory<ProjectFactory> */
@@ -47,6 +49,7 @@ class Project extends Model
     protected $attributes = [
         'status' => 'pending',
         'payment_status' => 'unpaid',
+        'locale' => 'id',
     ];
 
     protected static function booted(): void
@@ -128,5 +131,24 @@ class Project extends Model
     public function statusLogs(): HasMany
     {
         return $this->hasMany(ProjectStatusLog::class);
+    }
+
+    /**
+     * @return HasOne<Review, $this>
+     */
+    public function review(): HasOne
+    {
+        return $this->hasOne(Review::class);
+    }
+
+    /** Clients without an account have their contact on the project itself. */
+    public function clientName(): ?string
+    {
+        return $this->user !== null ? $this->user->name : $this->guest_name;
+    }
+
+    public function clientEmail(): ?string
+    {
+        return $this->user !== null ? $this->user->email : $this->guest_email;
     }
 }

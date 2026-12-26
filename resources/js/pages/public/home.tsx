@@ -9,12 +9,13 @@ import { Process } from '@/components/landing/process';
 import { Services } from '@/components/landing/services';
 import { StatusCheck } from '@/components/landing/status-check';
 import { useLocale } from '@/lib/locale';
-import type { Option, PackageCategory } from '@/types';
+import type { ClientReview, Option, PackageCategory } from '@/types';
 
 type Props = {
     categories: PackageCategory[];
     showPrices: boolean;
     services: Option[];
+    reviews: ClientReview[];
 };
 
 const copy = {
@@ -30,7 +31,12 @@ const copy = {
     },
 };
 
-export default function Home({ categories, showPrices, services }: Props) {
+export default function Home({
+    categories,
+    showPrices,
+    services,
+    reviews,
+}: Props) {
     const t = copy[useLocale()];
 
     return (
@@ -48,7 +54,7 @@ export default function Home({ categories, showPrices, services }: Props) {
             <Process />
             <Pricing categories={categories} showPrices={showPrices} />
             <StatusCheck />
-            <Portfolio />
+            <Portfolio reviews={reviews} />
             <About />
             <Faq />
             <CallToAction services={services} />

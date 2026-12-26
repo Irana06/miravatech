@@ -3,9 +3,9 @@ import { Reveal } from '@/components/landing/motion';
 import { Container, SectionHeading } from '@/components/landing/primitives';
 import { portfolio } from '@/data/portfolio';
 import type { PortfolioItem } from '@/data/portfolio';
-import { testimonials } from '@/data/testimonials';
 import { useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
+import type { ClientReview } from '@/types';
 
 const copy = {
     id: {
@@ -24,7 +24,7 @@ const copy = {
     },
 };
 
-export function Portfolio() {
+export function Portfolio({ reviews }: { reviews: ClientReview[] }) {
     const t = copy[useLocale()];
 
     if (portfolio.length === 0) {
@@ -65,27 +65,29 @@ export function Portfolio() {
                     ))}
                 </ul>
 
-                {testimonials.length > 0 && (
+                {reviews.length > 0 && (
                     <div className="border-ink flex flex-col gap-10 border-t pt-10">
                         <h3 className="text-ink-subtle font-mono text-[11px] tracking-[0.14em] uppercase">
                             {t.clients}
                         </h3>
                         <ul className="grid gap-12 md:grid-cols-2 md:gap-10">
-                            {testimonials.map((item) => (
+                            {reviews.map((item) => (
                                 <li
-                                    key={item.name}
+                                    key={item.id}
                                     className="flex flex-col gap-5"
                                 >
-                                    <blockquote className="text-[20px] leading-[1.5] font-light tracking-[-0.01em] sm:text-[24px]">
+                                    <blockquote
+                                        lang={item.locale}
+                                        className="text-[20px] leading-[1.5] font-light tracking-[-0.01em] break-words sm:text-[24px]"
+                                    >
                                         “{item.quote}”
                                     </blockquote>
                                     <p className="text-[14px]">
                                         {item.name}
+                                        {item.role && ','}
                                         <span className="text-ink-subtle">
                                             {' '}
-                                            · {item.role}
-                                            {item.project &&
-                                                ` · ${item.project}`}
+                                            {item.role}
                                         </span>
                                     </p>
                                 </li>

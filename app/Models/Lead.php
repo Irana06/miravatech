@@ -148,6 +148,7 @@ class Lead extends Model
                 'guest_name' => $lead->name,
                 'guest_email' => $lead->email,
                 'guest_phone' => $lead->phone,
+                'locale' => $lead->locale,
             ]);
 
             $lead->project()->associate($project);

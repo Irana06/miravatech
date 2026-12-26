@@ -9,7 +9,11 @@ import {
     PaymentStatusBadge,
     ProjectStatusBadge,
 } from '@/components/admin/data';
-import { FormField, NativeSelect } from '@/components/admin/form';
+import {
+    CheckboxField,
+    FormField,
+    NativeSelect,
+} from '@/components/admin/form';
 import { AdminPage, PageHeader } from '@/components/admin/layout';
 import { Button } from '@/components/ui/button';
 import {
@@ -69,7 +73,7 @@ export default function ShowProject({ project, statusOptions }: Props) {
                                     project.id,
                                 )}
                                 title={`Hapus project ${project.project_code}?`}
-                                description="Project dan seluruh riwayat statusnya akan dihapus permanen. Klien tidak bisa lagi mengecek kode ini."
+                                description="Project, riwayat status, dan ulasan kliennya akan dihapus permanen. Klien tidak bisa lagi mengecek kode ini."
                             />
                         </>
                     }
@@ -139,6 +143,14 @@ export default function ShowProject({ project, statusOptions }: Props) {
                                                     rows={3}
                                                 />
                                             </FormField>
+                                            {client.email && (
+                                                <CheckboxField
+                                                    id="notify"
+                                                    label="Email klien"
+                                                    description={`Status dan catatan dikirim ke ${client.email}.`}
+                                                    defaultChecked
+                                                />
+                                            )}
                                             <div className="flex justify-end">
                                                 <Button
                                                     type="submit"

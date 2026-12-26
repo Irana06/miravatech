@@ -25,6 +25,7 @@ class ProjectRequest extends FormRequest
             'budget' => ['nullable', 'numeric', 'min:0', 'max:9999999999999'],
             'product_id' => ['nullable', 'uuid', Rule::exists(Product::class, 'id')],
             'payment_status' => ['required', Rule::enum(PaymentStatusEnum::class)],
+            'locale' => ['sometimes', Rule::in(['id', 'en'])],
             // Projects created from WhatsApp orders have no account: the contact lives on the project.
             'guest_name' => [Rule::requiredIf(! $hasAccount), 'nullable', 'string', 'max:255'],
             'guest_email' => ['nullable', 'email', 'max:255'],
@@ -40,6 +41,7 @@ class ProjectRequest extends FormRequest
         return [
             'title' => 'judul',
             'budget' => 'budget',
+            'locale' => 'bahasa',
             'product_id' => 'paket',
             'payment_status' => 'status pembayaran',
             'guest_name' => 'nama klien',

@@ -7,6 +7,8 @@ import {
     projectStatus as projectStatusEn,
 } from '@/routes/en';
 import { store as sendMessageEn } from '@/routes/en/contact';
+import { store as sendReviewEn } from '@/routes/en/review';
+import { store as sendReview } from '@/routes/review';
 
 export type Locale = 'id' | 'en';
 
@@ -16,12 +18,13 @@ export function useLocale(): Locale {
 }
 
 export const localRoutes = {
-    id: { home, privacy, projectStatus, sendMessage },
+    id: { home, privacy, projectStatus, sendMessage, sendReview },
     en: {
         home: homeEn,
         privacy: privacyEn,
         projectStatus: projectStatusEn,
         sendMessage: sendMessageEn,
+        sendReview: sendReviewEn,
     },
 };
 

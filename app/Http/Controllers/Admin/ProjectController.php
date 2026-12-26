@@ -83,8 +83,8 @@ class ProjectController extends Controller
                     ? "{$project->product->name} · {$project->product->category->name}"
                     : null,
                 'client' => [
-                    'name' => $client !== null ? $client->name : $project->guest_name,
-                    'email' => $client !== null ? $client->email : $project->guest_email,
+                    'name' => $project->clientName(),
+                    'email' => $project->clientEmail(),
                     'phone' => $client !== null ? $client->phone : $project->guest_phone,
                     'has_account' => $client !== null,
                 ],
@@ -119,6 +119,7 @@ class ProjectController extends Controller
                 'guest_name' => $project->guest_name,
                 'guest_email' => $project->guest_email,
                 'guest_phone' => $project->guest_phone,
+                'locale' => $project->locale,
                 'has_account' => $project->user_id !== null,
             ],
             ...$this->formOptions(),
@@ -155,7 +156,7 @@ class ProjectController extends Controller
             'id' => $project->id,
             'project_code' => $project->project_code,
             'title' => $project->title,
-            'client' => $project->user !== null ? $project->user->name : $project->guest_name,
+            'client' => $project->clientName(),
             'package' => $project->product?->name,
             'status' => $project->status->value,
             'status_label' => $project->status->label(),

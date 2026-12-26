@@ -10,7 +10,7 @@ const copy = {
         sections: [
             {
                 heading: 'Data yang kami simpan',
-                text: 'Saat Anda mengirim formulir kontak, kami menyimpan nama, alamat email, layanan yang dipilih, dan isi pesan Anda. Jika Anda menghubungi kami lewat WhatsApp atau media sosial, kami bisa mencatat nama, nomor atau email, dan kebutuhan Anda. Kami juga menyimpan catatan pembicaraan agar bisa menindaklanjutinya. Alamat IP dan jenis browser tercatat sementara di sesi dan log server, untuk keamanan dan membatasi spam.',
+                text: 'Saat Anda mengirim formulir kontak, kami menyimpan nama, alamat email, layanan yang dipilih, dan isi pesan Anda. Jika Anda menghubungi kami lewat WhatsApp atau media sosial, kami bisa mencatat nama, nomor atau email, dan kebutuhan Anda. Kami juga menyimpan catatan pembicaraan agar bisa menindaklanjutinya. Ulasan yang Anda tulis setelah project selesai hanya kami tampilkan dengan izin Anda. Alamat IP dan jenis browser tercatat sementara di sesi dan log server, untuk keamanan dan membatasi spam.',
             },
             {
                 heading: 'Untuk apa',
@@ -43,7 +43,7 @@ const copy = {
         sections: [
             {
                 heading: 'What we store',
-                text: 'When you send the contact form, we store your name, email address, the service you chose and your message. If you contact us on WhatsApp or social media, we may record your name, number or email, and what you need. We also keep notes of our conversations so we can follow up. Your IP address and browser type are recorded for a limited time in the session and server logs, for security and to limit spam.',
+                text: 'When you send the contact form, we store your name, email address, the service you chose and your message. If you contact us on WhatsApp or social media, we may record your name, number or email, and what you need. We also keep notes of our conversations so we can follow up. A review you write after your project is finished is only published with your permission. Your IP address and browser type are recorded for a limited time in the session and server logs, for security and to limit spam.',
             },
             {
                 heading: 'What we use it for',

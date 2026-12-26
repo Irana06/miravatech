@@ -3,6 +3,7 @@
 use App\Http\Controllers\ContactMessageController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProjectStatusController;
+use App\Http\Controllers\ReviewController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('locale:id')->group(function () {
@@ -12,6 +13,10 @@ Route::middleware('locale:id')->group(function () {
     Route::get('cek-status', ProjectStatusController::class)
         ->middleware('throttle:30,1')
         ->name('project-status');
+
+    Route::post('cek-status/ulasan', ReviewController::class)
+        ->middleware('throttle:10,1')
+        ->name('review.store');
 
     Route::post('kontak', ContactMessageController::class)->name('contact.store');
 
@@ -24,6 +29,10 @@ Route::middleware('locale:en')->prefix('en')->name('en.')->group(function () {
     Route::get('status', ProjectStatusController::class)
         ->middleware('throttle:30,1')
         ->name('project-status');
+
+    Route::post('status/review', ReviewController::class)
+        ->middleware('throttle:10,1')
+        ->name('review.store');
 
     Route::post('contact', ContactMessageController::class)->name('contact.store');
 

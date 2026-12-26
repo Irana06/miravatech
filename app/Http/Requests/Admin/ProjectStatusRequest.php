@@ -30,6 +30,12 @@ class ProjectStatusRequest extends FormRequest
         ];
     }
 
+    /** The client only gets an email when the box is ticked. */
+    public function shouldNotify(): bool
+    {
+        return $this->boolean('notify');
+    }
+
     public function status(): StatusEnum
     {
         return StatusEnum::from($this->string('status')->toString());

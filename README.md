@@ -42,7 +42,8 @@ The website for **Miravatech**, a professional team building websites (Laravel +
 | ✉️ **Contact form**          | Saves each message, emails it to the team with the visitor as reply-to, and adds it to Prospek as a new lead                             |
 | 📇 **Leads (Prospek)**       | Seven stages, notes, follow-up dates, owners, value and source per lead, WhatsApp templates, and one click to turn a lead into a project |
 | 🧾 **Quotations**            | PDF offers from a lead in Indonesian or English, with discount, PPN and payment terms; download or email them                            |
-| 📖 **Case studies**          | One page per portfolio project in both languages, written in `resources/js/data/case-studies.ts`                                         |
+| 📖 **Case studies**          | One page per portfolio project in both languages, with optional results and extra images                                                 |
+| ✏️ **Content (Konten)**      | Every public text and image is edited in the admin, in both languages, with preview, history and restore                                 |
 | 📨 **Client emails**         | Each project update can be emailed to the client with the status, the note and the status link                                           |
 | ⭐ **Client reviews**        | Clients review a finished project on its status page; approved reviews appear on the home page                                           |
 | 💬 **WhatsApp ordering**     | Each package button opens WhatsApp with a message naming the package                                                                     |
@@ -78,7 +79,7 @@ composer dev     # server, queue, and Vite together
 
 Seed the Ume / Take / Matsu packages with `php artisan db:seed --class=ProductSeeder`, then set prices from the admin panel.
 
-Contact details shown on the site come from `.env`:
+Contact details come from `.env` until they are saved in the admin under Konten, Info perusahaan. After that, the saved ones are used everywhere:
 
 ```dotenv
 MIRAVATECH_WHATSAPP=          # 08xx or 628xx
@@ -87,29 +88,33 @@ MIRAVATECH_INSTAGRAM=
 MIRAVATECH_BUSINESS_HOURS=    # e.g. "Senin–Jumat, 09.00–17.00 WIB"
 ```
 
-Anything left empty is simply hidden on the site. Keep `MIRAVATECH_EMAIL` filled: contact form messages go there.
+Anything left empty is simply hidden on the site. Keep the email filled: contact form messages go there.
 
 ## 五 · Production
 
 ```bash
 npm run build:ssr                 # browser and server builds
 php artisan migrate --force
+php artisan storage:link          # once, so uploaded images can be seen
 php artisan inertia:start-ssr     # keep running with systemd or Supervisor, restart after each deploy
 ```
 
 - **Server rendering:** gives search engines and AI tools the full page. If the process stops, the site keeps working and renders in the browser.
-- **Scheduler:** run `php artisan schedule:run` every minute from cron. It deletes leads 12 months after their last activity, as the privacy page promises, and emails each owner their due leads at 08:00 WIB (`leads:remind`).
+- **Scheduler:** run `php artisan schedule:run` every minute from cron. It deletes leads 12 months after their last activity, as the privacy page promises, and emails each owner their due leads at 08:00 WIB (`leads:remind`). It also deletes uploaded images that no saved version uses.
 - **Mail:** fill in the Lark settings listed in `.env.example`. A message whose email failed is still saved and marked in the admin panel.
+- **Uploads:** images need the PHP extensions `gd` (with WebP) and `exif`, and upload limits of at least 6 MB in PHP (`upload_max_filesize`, `post_max_size`) and nginx (`client_max_body_size`). Include `storage/app/public` in the backups, together with the database.
 - **Caching:** files under `/build/assets` have a hash in their name, so nginx can cache them for a year.
 
 ## 六 · Editing content
 
-| Change              | File                                                                                       |
-| ------------------- | ------------------------------------------------------------------------------------------ |
-| Portfolio items     | `resources/js/data/portfolio.ts` (covers in `public/images/portfolio/`)                    |
-| FAQ                 | `resources/js/data/faq.ts` (answers with a `[BRACKETED]` part stay hidden until filled in) |
-| Page text           | The `copy` object at the top of each component, Indonesian and English side by side        |
-| Packages and prices | Admin panel → Products, with optional English fields                                       |
+| Change                                       | Where                                                                                                                    |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Page texts, team, FAQ, privacy, contact info | Admin, Konten                                                                                                            |
+| Portfolio and case studies                   | Admin, Konten, Daftar project                                                                                            |
+| Packages and prices                          | Admin, Paket                                                                                                             |
+| A new editable field                         | `app/Content/Schema.php`, with its first text in `database/data/content` and its type in `resources/js/types/content.ts` |
+
+A save is live at once. The last 10 versions of each section are kept under Riwayat and can be restored.
 
 ---
 

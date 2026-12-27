@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Content\SiteContent;
 use App\Enums\LeadSourceEnum;
 use App\Http\Requests\ContactMessageRequest;
 use App\Mail\ContactMessageReceived;
@@ -19,7 +20,7 @@ class ContactMessageController extends Controller
     /**
      * Save a message from the contact form as a new lead, then email it to the team.
      */
-    public function __invoke(ContactMessageRequest $request): RedirectResponse
+    public function __invoke(ContactMessageRequest $request, SiteContent $content): RedirectResponse
     {
         // Bots get the same answer as people, so they learn nothing.
         if ($request->isSpam()) {
@@ -28,9 +29,7 @@ class ContactMessageController extends Controller
 
         if (! RateLimiter::attempt("contact:{$request->ip()}", 5, fn () => true, 600)) {
             throw ValidationException::withMessages([
-                'form' => app()->getLocale() === 'en'
-                    ? 'Too many messages in a short time. Try again in 10 minutes, or reach us on WhatsApp.'
-                    : 'Terlalu banyak pesan dalam waktu singkat. Coba lagi dalam 10 menit, atau hubungi kami lewat WhatsApp.',
+                'form' => (string) $content->text('contact', 'errors.throttled'),
             ]);
         }
 
@@ -44,7 +43,7 @@ class ContactMessageController extends Controller
         ]);
 
         // Runs after the response, so a slow mail server never holds up the visitor.
-        defer(fn () => $this->notifyTeam($lead));
+        defer(fn () => $this->notifyTeam($lead, (string) $content->text('company', 'email')));
 
         return back();
     }
@@ -53,10 +52,10 @@ class ContactMessageController extends Controller
      * The lead is already saved, so a mail failure is logged and shown in
      * the admin list instead of reaching the visitor.
      */
-    private function notifyTeam(Lead $lead): void
+    private function notifyTeam(Lead $lead, string $email): void
     {
         try {
-            Mail::to(config('miravatech.email'))->send(new ContactMessageReceived($lead));
+            Mail::to($email)->send(new ContactMessageReceived($lead));
 
             $lead->update(['emailed_at' => now()]);
         } catch (Throwable $exception) {

@@ -2,6 +2,7 @@
 @php
     $en = $project->locale === 'en';
     $url = route($en ? 'en.project-status' : 'project-status', ['kode' => $project->project_code]);
+    $status = app(\App\Content\SiteContent::class)->text('statusPage', "statuses.{$project->status->value}", $project->locale);
     $done = $project->status === \App\Enums\StatusEnum::Completed;
 @endphp
 @if ($en)
@@ -9,13 +10,13 @@ Hello {!! $project->clientName() !!},
 
 There is an update on your project "{!! $project->title !!}".
 
-Status: {!! $project->status->label('en') !!}
+Status: {!! $status !!}
 @else
 Halo {!! $project->clientName() !!},
 
 Ada kabar terbaru untuk project "{!! $project->title !!}".
 
-Status: {!! $project->status->label() !!}
+Status: {!! $status !!}
 @endif
 @if ($comment)
 

@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class SeoTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_sitemap_lists_the_public_pages()
     {
         $this->get('/sitemap.xml')

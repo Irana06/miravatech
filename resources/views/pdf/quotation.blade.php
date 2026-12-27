@@ -1,7 +1,8 @@
 @php
     $en = $quotation->locale === 'en';
     $date = fn ($value) => $value?->settings(['locale' => $quotation->locale])->translatedFormat('j F Y');
-    $phone = config('miravatech.whatsapp');
+    $company = app(\App\Content\SiteContent::class)->get('company', $quotation->locale);
+    $phone = $company['whatsapp'];
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $quotation->locale }}">
@@ -40,7 +41,7 @@
                 <strong>Miravatech</strong><br>
                 <span class="soft">
                     miravatech.dev<br>
-                    {{ config('miravatech.email') }}
+                    {{ $company['email'] }}
                     @if ($phone)<br>WhatsApp +{{ $phone }}@endif</span>
             </td>
         </tr>

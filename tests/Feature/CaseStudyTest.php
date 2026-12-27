@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Content\SiteContent;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -14,11 +15,11 @@ class CaseStudyTest extends TestCase
     {
         $sitemap = (string) $this->get('/sitemap.xml')->getContent();
 
-        foreach (config('miravatech.case_studies') as $slug) {
+        foreach (app(SiteContent::class)->caseStudies() as $slug) {
             foreach (['case-study', 'en.case-study'] as $route) {
                 $this->get(route($route, $slug))->assertInertia(fn (Assert $page) => $page
                     ->component('public/case-study')
-                    ->where('slug', $slug)
+                    ->where('project.slug', $slug)
                     ->where('languages.en', route('en.case-study', $slug)));
                 $this->assertStringContainsString('<loc>'.route($route, $slug).'</loc>', $sitemap);
             }
@@ -29,17 +30,5 @@ class CaseStudyTest extends TestCase
     {
         $this->get('/portofolio/tidak-ada')->assertNotFound();
         $this->get('/en/portfolio/finsight')->assertNotFound();
-    }
-
-    public function test_the_routes_and_the_texts_list_the_same_projects()
-    {
-        $studies = (string) file_get_contents(resource_path('js/data/case-studies.ts'));
-        $portfolio = (string) file_get_contents(resource_path('js/data/portfolio.ts'));
-
-        preg_match_all("/^    '?([a-z-]+)'?: \{\$/m", $studies, $written);
-        preg_match_all("/slug: '([a-z-]+)'/", $portfolio, $linked);
-
-        $this->assertSame(config('miravatech.case_studies'), $written[1]);
-        $this->assertSame(config('miravatech.case_studies'), $linked[1]);
     }
 }

@@ -2,10 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Content\SiteContent;
 use App\Enums\ServiceEnum;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\Review;
+use Illuminate\Support\Arr;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -14,8 +16,10 @@ class HomeController extends Controller
     /**
      * Show the public landing page with the published packages.
      */
-    public function __invoke(): Response
+    public function __invoke(SiteContent $content): Response
     {
+        $sections = ['hero', ...$content->visibleSections(), 'contact', 'seo'];
+
         $categories = ProductCategory::query()
             ->whereHas('products', fn ($query) => $query->where('published', true))
             ->with(['products' => fn ($query) => $query->where('published', true)->orderBy('sort_order')])
@@ -25,13 +29,33 @@ class HomeController extends Controller
         return Inertia::render('public/home', [
             'categories' => $categories->map(fn (ProductCategory $category) => $this->presentCategory($category)),
             'showPrices' => config('miravatech.show_prices'),
+            'projects' => $content->visible('portfolio') ? array_map($this->presentProject(...), $content->projects()) : [],
             'reviews' => Review::query()
                 ->whereNotNull('approved_at')
                 ->latest('approved_at')
                 ->limit(6)
                 ->get(['id', 'name', 'role', 'quote', 'locale']),
-            'services' => ServiceEnum::options(app()->getLocale()),
+            // Hidden sections are left out of the page entirely, not just visually.
+            'content' => [
+                ...collect($sections)->mapWithKeys(fn (string $key) => [$key => $content->get($key)]),
+                'statusPage' => Arr::only($content->get('statusPage'), ['statuses', 'codeLabel', 'check', 'current', 'note', 'cancelled']),
+            ],
+            'services' => array_map(fn (ServiceEnum $service) => [
+                'value' => $service->value,
+                'label' => $content->text('contact', "serviceNames.{$service->value}"),
+            ], ServiceEnum::cases()),
         ]);
+    }
+
+    /**
+     * Only what the card shows: the case study itself has its own page.
+     *
+     * @param  array<string, mixed>  $project
+     * @return array<string, mixed>
+     */
+    private function presentProject(array $project): array
+    {
+        return Arr::only($project, ['slug', 'hasPage', 'title', 'category', 'summary', 'highlights', 'image', 'alt', 'url', 'comingSoon']);
     }
 
     /**

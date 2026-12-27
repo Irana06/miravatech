@@ -1,111 +1,21 @@
 import { Container, SectionHeading } from '@/components/landing/primitives';
 import { ProjectStatusCard } from '@/components/landing/project-status-card';
 import { StatusCheckForm } from '@/components/landing/status-check-form';
-import { useLocale } from '@/lib/locale';
-import type { Locale } from '@/lib/locale';
-import type { ProjectStatus } from '@/types';
+import { useContent, useSections } from '@/lib/content';
 
-type Copy = {
-    label: string;
-    title: string;
-    intro: string;
-    badge: string;
-    example: ProjectStatus;
-};
-
-const copy: Record<Locale, Copy> = {
-    id: {
-        label: 'Cek status project',
-        title: 'Pantau progres project Anda, kapan saja.',
-        intro: 'Setiap order mendapat kode project. Masukkan kodenya untuk melihat tahap pengerjaan terbaru beserta catatan dari developer, tanpa perlu menunggu balasan chat.',
-        badge: 'Contoh tampilan',
-        example: {
-            code: 'MRV-XXXX-XXXX',
-            title: 'Website Company Profile',
-            package: 'Paket Take · Website',
-            status: 'development',
-            status_label: 'Development',
-            timeline: [
-                {
-                    status: 'pending',
-                    label: 'Brief diterima',
-                    reached_at: '2 Sep',
-                },
-                {
-                    status: 'design',
-                    label: 'Desain',
-                    reached_at: '9 Sep',
-                },
-                {
-                    status: 'development',
-                    label: 'Development',
-                    reached_at: null,
-                },
-                {
-                    status: 'review',
-                    label: 'Review & revisi',
-                    reached_at: null,
-                },
-                {
-                    status: 'completed',
-                    label: 'Online & serah terima',
-                    reached_at: null,
-                },
-            ],
-            latest_note: {
-                comment: 'Halaman beranda dan katalog sudah bisa dicoba.',
-                date: null,
-            },
-        },
-    },
-    en: {
-        label: 'Project status',
-        title: 'Follow your project at any time.',
-        intro: 'Every order gets a project code. Enter it to see the current stage and the latest note from the developers, without waiting for a chat reply.',
-        badge: 'Example',
-        example: {
-            code: 'MRV-XXXX-XXXX',
-            title: 'Company Profile Website',
-            package: 'Take package · Website',
-            status: 'development',
-            status_label: 'Development',
-            timeline: [
-                {
-                    status: 'pending',
-                    label: 'Brief received',
-                    reached_at: '2 Sep',
-                },
-                {
-                    status: 'design',
-                    label: 'Design',
-                    reached_at: '9 Sep',
-                },
-                {
-                    status: 'development',
-                    label: 'Development',
-                    reached_at: null,
-                },
-                {
-                    status: 'review',
-                    label: 'Review & revisions',
-                    reached_at: null,
-                },
-                {
-                    status: 'completed',
-                    label: 'Online & handover',
-                    reached_at: null,
-                },
-            ],
-            latest_note: {
-                comment: 'The home page and catalog are ready to try.',
-                date: null,
-            },
-        },
-    },
-};
+const exampleSteps = [
+    'pending',
+    'design',
+    'development',
+    'review',
+    'completed',
+] as const;
 
 export function StatusCheck() {
-    const t = copy[useLocale()];
+    const t = useContent('status');
+    const { numberOf } = useSections();
+    const { statuses } = useContent('statusPage');
+    const reached = [t.exampleBrief, t.exampleDesign];
 
     return (
         <section
@@ -115,7 +25,7 @@ export function StatusCheck() {
             <Container className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
                 <div className="flex flex-col gap-10 lg:col-span-6">
                     <SectionHeading
-                        index={4}
+                        index={numberOf('status')}
                         label={t.label}
                         ja="進捗"
                         title={t.title}
@@ -125,7 +35,19 @@ export function StatusCheck() {
                 </div>
 
                 <ProjectStatusCard
-                    project={t.example}
+                    project={{
+                        code: 'MRV-XXXX-XXXX',
+                        title: t.exampleTitle,
+                        package: t.examplePackage,
+                        status: 'development',
+                        status_label: statuses.development,
+                        timeline: exampleSteps.map((status, index) => ({
+                            status,
+                            label: statuses[status],
+                            reached_at: reached[index] ?? null,
+                        })),
+                        latest_note: { comment: t.exampleNote, date: null },
+                    }}
                     badge={t.badge}
                     className="border-line bg-surface border lg:col-span-5 lg:col-start-8"
                 />

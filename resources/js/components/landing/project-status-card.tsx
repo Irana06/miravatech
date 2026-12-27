@@ -1,22 +1,7 @@
 import { Check } from 'lucide-react';
-import { useLocale } from '@/lib/locale';
+import { useContent } from '@/lib/content';
 import { cn } from '@/lib/utils';
 import type { ProjectStatus } from '@/types';
-
-const copy = {
-    id: {
-        cancelled:
-            'Project ini dibatalkan. Hubungi kami lewat WhatsApp jika ada pertanyaan.',
-        current: 'Sedang dikerjakan',
-        note: 'Catatan terbaru',
-    },
-    en: {
-        cancelled:
-            'This project was cancelled. Contact us on WhatsApp if you have questions.',
-        current: 'In progress',
-        note: 'Latest note',
-    },
-};
 
 type StepState = 'done' | 'current' | 'upcoming';
 
@@ -50,7 +35,7 @@ type Props = {
 };
 
 export function ProjectStatusCard({ project, badge, className }: Props) {
-    const t = copy[useLocale()];
+    const t = useContent('statusPage');
     const states = stepStates(project);
     const isOpen =
         project.status !== 'completed' && project.status !== 'cancelled';
@@ -176,7 +161,7 @@ function Note({ note }: { note: NonNullable<ProjectStatus['latest_note']> }) {
     return (
         <p className="bg-paper-deep text-ink-muted px-3.5 py-3 text-[13px] leading-[1.6] sm:text-sm">
             <span className="text-ink-soft font-medium">
-                {copy[useLocale()].note}
+                {useContent('statusPage').note}
             </span>
             {note.date && <span> · {note.date}</span>}
             <br />

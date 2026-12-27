@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Content\SiteContent;
 use App\Models\Project;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -16,10 +17,10 @@ class ProjectUpdated extends Mailable
     {
         // A title pasted with a line break must not break the subject line.
         $title = str($this->project->title)->squish();
-        $status = $this->project->status->label($this->project->locale);
+        $status = app(SiteContent::class)->text('statusPage', "statuses.{$this->project->status->value}", $this->project->locale);
 
         return new Envelope(
-            replyTo: [new Address((string) config('miravatech.email'), 'Miravatech')],
+            replyTo: [new Address((string) app(SiteContent::class)->text('company', 'email'), 'Miravatech')],
             subject: "{$title}: {$status}",
         );
     }

@@ -16,38 +16,19 @@ import {
     SheetTitle,
     SheetTrigger,
 } from '@/components/ui/sheet';
-import { portfolio } from '@/data/portfolio';
+import { useContent, useSections } from '@/lib/content';
 import { localRoutes, sectionHref, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
-import { CONSULT_MESSAGE } from '@/lib/whatsapp';
 
+/** The anchor of each menu link and the section it needs. */
 const navItems = [
-    { id: 'layanan', label: { id: 'Layanan', en: 'Services' } },
-    { id: 'proses', label: { id: 'Proses', en: 'Process' } },
-    { id: 'paket', label: { id: 'Paket', en: 'Packages' } },
-    ...(portfolio.length > 0
-        ? [{ id: 'portofolio', label: { id: 'Portofolio', en: 'Portfolio' } }]
-        : []),
-    { id: 'status', label: { id: 'Cek Status', en: 'Project Status' } },
-    { id: 'faq', label: { id: 'FAQ', en: 'FAQ' } },
-];
-
-const copy = {
-    id: {
-        home: 'Miravatech, ke beranda',
-        nav: 'Navigasi utama',
-        consult: 'Konsultasi',
-        consultWhatsapp: 'Konsultasi via WhatsApp',
-        openMenu: 'Buka menu',
-    },
-    en: {
-        home: 'Miravatech, to the home page',
-        nav: 'Main navigation',
-        consult: 'Consult us',
-        consultWhatsapp: 'Consult us on WhatsApp',
-        openMenu: 'Open menu',
-    },
-};
+    { id: 'layanan', section: 'services' },
+    { id: 'proses', section: 'process' },
+    { id: 'paket', section: 'pricing' },
+    { id: 'portofolio', section: 'portfolio' },
+    { id: 'status', section: 'status' },
+    { id: 'faq', section: 'faq' },
+] as const;
 
 export function BrandMark({ className }: { className?: string }) {
     const locale = useLocale();
@@ -57,7 +38,7 @@ export function BrandMark({ className }: { className?: string }) {
             href={localRoutes[locale].home()}
             viewTransition
             className={cn('flex items-center', className)}
-            aria-label={copy[locale].home}
+            aria-label={useContent('navigation').home}
         >
             <MiravaLogo className="w-[136px] sm:w-[156px]" />
         </Link>
@@ -70,7 +51,9 @@ export function BrandMark({ className }: { className?: string }) {
 function DesktopNav() {
     const { component } = usePage();
     const locale = useLocale();
-    const t = copy[locale];
+    const t = useContent('navigation');
+    const { isVisible } = useSections();
+    const links = navItems.filter(({ section }) => isVisible(section));
     const ref = useRef<HTMLElement>(null);
     const [active, setActive] = useState<{
         id: string;
@@ -122,7 +105,7 @@ function DesktopNav() {
             aria-label={t.nav}
             className="relative hidden items-center gap-6 text-[14px] whitespace-nowrap lg:flex xl:gap-9"
         >
-            {navItems.map((item) => (
+            {links.map((item) => (
                 <a
                     key={item.id}
                     href={sectionHref(locale, item.id)}
@@ -131,7 +114,7 @@ function DesktopNav() {
                     }
                     className="text-ink-muted hover:text-ink aria-[current]:text-ink link-sweep py-1 transition-colors"
                 >
-                    {item.label[locale]}
+                    {t.menu[item.id]}
                 </a>
             ))}
             {active && (
@@ -150,7 +133,9 @@ function DesktopNav() {
 export function SiteHeader() {
     const [open, setOpen] = useState(false);
     const locale = useLocale();
-    const t = copy[locale];
+    const t = useContent('navigation');
+    const { isVisible } = useSections();
+    const links = navItems.filter(({ section }) => isVisible(section));
 
     return (
         <header className="border-line bg-paper/85 sticky top-0 z-40 border-b backdrop-blur-md">
@@ -163,7 +148,7 @@ export function SiteHeader() {
                     <LanguageSwitch />
 
                     <WhatsappLink
-                        message={CONSULT_MESSAGE[locale]}
+                        message={useContent('whatsapp').consult}
                         className={cn(
                             buttonDark,
                             'hidden h-10 px-5 text-[13px] lg:inline-flex',
@@ -189,19 +174,19 @@ export function SiteHeader() {
                                 aria-label={t.nav}
                                 className="mt-10 flex flex-col"
                             >
-                                {navItems.map((item) => (
+                                {links.map((item) => (
                                     <a
                                         key={item.id}
                                         href={sectionHref(locale, item.id)}
                                         onClick={() => setOpen(false)}
                                         className="border-line border-b py-4 text-[22px] font-light tracking-[-0.02em]"
                                     >
-                                        {item.label[locale]}
+                                        {t.menu[item.id]}
                                     </a>
                                 ))}
                             </nav>
                             <WhatsappLink
-                                message={CONSULT_MESSAGE[locale]}
+                                message={useContent('whatsapp').consult}
                                 className={cn(buttonPrimary, 'mt-8 w-full')}
                             >
                                 {t.consultWhatsapp}

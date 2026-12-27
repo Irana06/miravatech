@@ -18,7 +18,6 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { PACKAGE_MESSAGE } from '@/lib/whatsapp';
 import type { AdminProduct, SelectItem } from '@/types';
 
 type Props = {
@@ -269,7 +268,7 @@ export function ProductForm({ product, categories }: Props) {
                                     htmlFor="wa_template"
                                     optional
                                     error={errors.wa_template}
-                                    hint="Kosongkan untuk memakai pesan bawaan."
+                                    hint="Kosongkan untuk memakai pesan bawaan dari Konten."
                                 >
                                     <Textarea
                                         id="wa_template"
@@ -278,7 +277,6 @@ export function ProductForm({ product, categories }: Props) {
                                         defaultValue={
                                             product?.wa_template ?? ''
                                         }
-                                        placeholder={PACKAGE_MESSAGE.id}
                                     />
                                 </FormField>
                             </CardContent>

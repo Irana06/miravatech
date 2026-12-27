@@ -1,12 +1,5 @@
 import type { Locale } from '@/lib/locale';
 
-export type Contact = {
-    whatsapp: string | null;
-    email: string | null;
-    instagram: string | null;
-    business_hours: string | null;
-};
-
 export type PackageProduct = {
     id: string;
     name: string;

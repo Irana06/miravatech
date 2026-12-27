@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Content\SiteContent;
 use App\Models\Quotation;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Address;
@@ -16,7 +17,7 @@ class QuotationSent extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            replyTo: [new Address((string) config('miravatech.email'), 'Miravatech')],
+            replyTo: [new Address((string) app(SiteContent::class)->text('company', 'email'), 'Miravatech')],
             subject: $this->quotation->locale === 'en'
                 ? "Quotation {$this->quotation->number} from Miravatech"
                 : "Penawaran {$this->quotation->number} dari Miravatech",

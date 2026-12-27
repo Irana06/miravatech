@@ -9,7 +9,7 @@ import {
 import { ProjectStatusCard } from '@/components/landing/project-status-card';
 import { ReviewForm } from '@/components/landing/review-form';
 import { StatusCheckForm } from '@/components/landing/status-check-form';
-import { useLocale } from '@/lib/locale';
+import { useContent } from '@/lib/content';
 import { cn } from '@/lib/utils';
 import type { ProjectStatus } from '@/types';
 
@@ -18,33 +18,9 @@ type Props = {
     project: ProjectStatus | null;
 };
 
-const copy = {
-    id: {
-        pageTitle: 'Cek Status Project',
-        label: 'Cek status project',
-        title: 'Pantau progres project Anda.',
-        intro: 'Masukkan kode project yang Anda terima saat order. Formatnya',
-        notFound: ['Kode', 'tidak ditemukan'],
-        help: 'Periksa kembali penulisan kodenya. Jika masih tidak ditemukan, tanyakan langsung lewat WhatsApp.',
-        ask: 'Tanya via WhatsApp',
-        message:
-            'Halo Miravatech, saya ingin menanyakan status project dengan kode',
-    },
-    en: {
-        pageTitle: 'Project Status',
-        label: 'Project status',
-        title: 'Follow your project.',
-        intro: 'Enter the project code you received with your order. It looks like',
-        notFound: ['Code', 'was not found'],
-        help: 'Check the spelling of the code. If it still cannot be found, ask us on WhatsApp.',
-        ask: 'Ask on WhatsApp',
-        message:
-            'Hello Miravatech, I would like to ask about the project with code',
-    },
-};
-
 export default function ProjectStatusPage({ code, project }: Props) {
-    const t = copy[useLocale()];
+    const t = useContent('statusPage');
+    const [beforeCode, afterCode] = t.notFound.split('{kode}');
 
     return (
         <>
@@ -94,11 +70,11 @@ export default function ProjectStatusPage({ code, project }: Props) {
                             />
                             <div className="flex flex-col gap-2">
                                 <h2 className="text-lg font-medium sm:text-xl">
-                                    {t.notFound[0]}{' '}
+                                    {beforeCode}
                                     <span className="font-mono tracking-[0.04em]">
                                         {code}
-                                    </span>{' '}
-                                    {t.notFound[1]}
+                                    </span>
+                                    {afterCode}
                                 </h2>
                                 <p className="text-ink-muted text-[15px] leading-[1.7]">
                                     {t.help}

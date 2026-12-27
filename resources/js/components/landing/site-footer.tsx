@@ -1,48 +1,15 @@
 import { usePage } from '@inertiajs/react';
 import { MiravaLogo } from '@/components/landing/brand';
 import { Container } from '@/components/landing/primitives';
-import { portfolio } from '@/data/portfolio';
+import { useContent, useSections } from '@/lib/content';
 import { localRoutes, sectionHref, useLocale } from '@/lib/locale';
 
-const copy = {
-    id: {
-        about: 'Jasa pembuatan website, aplikasi mobile, dan deploy server. Untuk UMKM, industri, dan klien internasional.',
-        services: 'LAYANAN',
-        serviceNames: [
-            'Pembuatan Website',
-            'Aplikasi Mobile',
-            'Deploy & Maintenance',
-            'Pemulihan Website Kena Hack',
-            'Integrasi Sistem',
-        ],
-        portfolio: 'Portofolio',
-        status: 'Cek Status Project',
-        team: 'Tentang',
-        contact: 'Kontak',
-        privacy: 'Kebijakan Privasi',
-    },
-    en: {
-        about: 'Website and mobile app development, and server deployment. For small businesses, industry and international clients.',
-        services: 'SERVICES',
-        serviceNames: [
-            'Website Development',
-            'Mobile Apps',
-            'Deployment & Maintenance',
-            'Hacked Website Recovery',
-            'System Integration',
-        ],
-        portfolio: 'Portfolio',
-        status: 'Project Status',
-        team: 'About',
-        contact: 'Contact',
-        privacy: 'Privacy Policy',
-    },
-};
-
 export function SiteFooter() {
-    const { contact } = usePage().props;
+    const { site } = usePage().props;
+    const contact = useContent('company');
     const locale = useLocale();
-    const t = copy[locale];
+    const t = useContent('navigation').footer;
+    const { isVisible } = useSections();
 
     const instagram = contact.instagram?.replace(/^@/, '');
 
@@ -60,23 +27,38 @@ export function SiteFooter() {
                         </p>
                     </div>
 
-                    <FooterColumn title={t.services}>
-                        {t.serviceNames.map((name) => (
-                            <a key={name} href={sectionHref(locale, 'layanan')}>
-                                {name}
-                            </a>
-                        ))}
-                    </FooterColumn>
+                    {isVisible('services') && (
+                        <FooterColumn title={t.services}>
+                            {site?.services.map((name) => (
+                                <a
+                                    key={name}
+                                    href={sectionHref(locale, 'layanan')}
+                                >
+                                    {name}
+                                </a>
+                            ))}
+                        </FooterColumn>
+                    )}
 
                     <FooterColumn title="MIRAVATECH">
-                        {portfolio.length > 0 && (
+                        {isVisible('portfolio') && (
                             <a href={sectionHref(locale, 'portofolio')}>
                                 {t.portfolio}
                             </a>
                         )}
-                        <a href={sectionHref(locale, 'status')}>{t.status}</a>
-                        <a href={sectionHref(locale, 'tentang')}>{t.team}</a>
-                        <a href={sectionHref(locale, 'faq')}>FAQ</a>
+                        {isVisible('status') && (
+                            <a href={sectionHref(locale, 'status')}>
+                                {t.status}
+                            </a>
+                        )}
+                        {isVisible('about') && (
+                            <a href={sectionHref(locale, 'tentang')}>
+                                {t.team}
+                            </a>
+                        )}
+                        {isVisible('faq') && (
+                            <a href={sectionHref(locale, 'faq')}>{t.faq}</a>
+                        )}
                         <a href={sectionHref(locale, 'kontak')}>{t.contact}</a>
                     </FooterColumn>
 

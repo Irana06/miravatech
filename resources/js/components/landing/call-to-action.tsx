@@ -1,4 +1,3 @@
-import { usePage } from '@inertiajs/react';
 import { ArrowRight } from 'lucide-react';
 import { ContactForm } from '@/components/landing/contact-form';
 import { Reveal } from '@/components/landing/motion';
@@ -7,30 +6,18 @@ import {
     Container,
     WhatsappLink,
 } from '@/components/landing/primitives';
-import { replyTime, useLocale } from '@/lib/locale';
+import { useContent } from '@/lib/content';
 import { cn } from '@/lib/utils';
-import { CONSULT_MESSAGE } from '@/lib/whatsapp';
+import { fillTemplate } from '@/lib/whatsapp';
 import type { Option } from '@/types';
 
-const copy = {
-    id: {
-        label: 'Mulai project',
-        title: 'Punya ide project? Ceritakan dulu, kita rancang bersama.',
-        chat: 'Lebih suka ngobrol langsung?',
-        whatsapp: 'Chat via WhatsApp',
-    },
-    en: {
-        label: 'Start a project',
-        title: 'Have a project in mind? Tell us, and we will plan it together.',
-        chat: 'Prefer to talk directly?',
-        whatsapp: 'Chat on WhatsApp',
-    },
-};
-
 export function CallToAction({ services }: { services: Option[] }) {
-    const { contact } = usePage().props;
-    const locale = useLocale();
-    const t = copy[locale];
+    const t = useContent('contact');
+    const { hours } = useContent('company');
+    const messages = useContent('whatsapp');
+    // A plain number means "replies within N hours".
+    const replyTime =
+        hours && /^\d+$/.test(hours) ? t.replyWithin : t.replyHours;
 
     return (
         <section
@@ -73,7 +60,7 @@ export function CallToAction({ services }: { services: Option[] }) {
                             {t.chat}
                         </p>
                         <WhatsappLink
-                            message={CONSULT_MESSAGE[locale]}
+                            message={messages.consult}
                             className={cn(
                                 buttonBase,
                                 'border-night-muted text-night-text hover:bg-paper hover:text-ink focus-visible:outline-paper h-12 border',
@@ -82,9 +69,9 @@ export function CallToAction({ services }: { services: Option[] }) {
                             {t.whatsapp}
                             <ArrowRight className="size-4" />
                         </WhatsappLink>
-                        {contact.business_hours && (
+                        {hours && (
                             <p className="text-night-muted text-[14px]">
-                                {replyTime(contact.business_hours, locale)}
+                                {fillTemplate(replyTime, { jam: hours })}
                             </p>
                         )}
                     </Reveal>

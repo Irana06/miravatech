@@ -8,27 +8,20 @@ import { Pricing } from '@/components/landing/pricing';
 import { Process } from '@/components/landing/process';
 import { Services } from '@/components/landing/services';
 import { StatusCheck } from '@/components/landing/status-check';
-import { useLocale } from '@/lib/locale';
-import type { ClientReview, Option, PackageCategory } from '@/types';
+import { useContent, useSections } from '@/lib/content';
+import type {
+    ClientReview,
+    Option,
+    PackageCategory,
+    PortfolioCard,
+} from '@/types';
 
 type Props = {
     categories: PackageCategory[];
     showPrices: boolean;
     services: Option[];
     reviews: ClientReview[];
-};
-
-const copy = {
-    id: {
-        title: 'Jasa Pembuatan Website & Aplikasi',
-        description:
-            'Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), deploy dan maintenance server, pemulihan website kena hack, dan integrasi sistem untuk UMKM, startup, instansi, dan personal.',
-    },
-    en: {
-        title: 'Website & App Development',
-        description:
-            'Miravatech, a professional developer team in Indonesia: websites (Laravel & React), mobile apps (Flutter), server deployment and maintenance, hacked website recovery and system integration.',
-    },
+    projects: PortfolioCard[];
 };
 
 export default function Home({
@@ -36,8 +29,10 @@ export default function Home({
     showPrices,
     services,
     reviews,
+    projects,
 }: Props) {
-    const t = copy[useLocale()];
+    const t = useContent('seo');
+    const { isVisible } = useSections();
 
     return (
         <>
@@ -50,13 +45,17 @@ export default function Home({
             </Head>
 
             <Hero />
-            <Services />
-            <Process />
-            <Pricing categories={categories} showPrices={showPrices} />
-            <StatusCheck />
-            <Portfolio reviews={reviews} />
-            <About />
-            <Faq />
+            {isVisible('services') && <Services />}
+            {isVisible('process') && <Process />}
+            {isVisible('pricing') && (
+                <Pricing categories={categories} showPrices={showPrices} />
+            )}
+            {isVisible('status') && <StatusCheck />}
+            {isVisible('portfolio') && (
+                <Portfolio projects={projects} reviews={reviews} />
+            )}
+            {isVisible('about') && <About />}
+            {isVisible('faq') && <Faq />}
             <CallToAction services={services} />
         </>
     );

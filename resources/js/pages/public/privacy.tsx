@@ -1,79 +1,10 @@
-import { Head, usePage } from '@inertiajs/react';
+import { Head } from '@inertiajs/react';
 import { Container } from '@/components/landing/primitives';
-import { useLocale } from '@/lib/locale';
-
-const copy = {
-    id: {
-        title: 'Kebijakan privasi',
-        description:
-            'Data apa yang disimpan website Miravatech, untuk apa, berapa lama, dan cara meminta penghapusannya.',
-        sections: [
-            {
-                heading: 'Data yang kami simpan',
-                text: 'Saat Anda mengirim formulir kontak, kami menyimpan nama, alamat email, layanan yang dipilih, dan isi pesan Anda. Jika Anda menghubungi kami lewat WhatsApp atau media sosial, kami bisa mencatat nama, nomor atau email, dan kebutuhan Anda. Kami juga menyimpan catatan pembicaraan agar bisa menindaklanjutinya. Ulasan yang Anda tulis setelah project selesai hanya kami tampilkan dengan izin Anda. Alamat IP dan jenis browser tercatat sementara di sesi dan log server, untuk keamanan dan membatasi spam.',
-            },
-            {
-                heading: 'Untuk apa',
-                text: 'Hanya untuk menjawab pesan Anda dan membahas project yang Anda ajukan. Data tidak dijual dan tidak dipakai untuk iklan.',
-            },
-            {
-                heading: 'Siapa yang menerimanya',
-                text: 'Tim Miravatech. Pesan juga dikirim ke kotak surat kami di Lark Mail, dan website ini dilayani lewat Cloudflare, yang mengukur jumlah kunjungan. Tombol WhatsApp membuka WhatsApp, dengan kebijakan privasinya sendiri.',
-            },
-            {
-                heading: 'Berapa lama',
-                text: 'Data di website terhapus otomatis 12 bulan setelah kontak terakhir dengan Anda. Jika Anda menjadi klien, data itu kami simpan bersama riwayat project. Salinan di email kami simpan selama masih diperlukan untuk membahas project Anda.',
-            },
-            {
-                heading: 'Cookie',
-                text: 'Website ini memakai cookie yang diperlukan agar halaman berjalan, tanpa cookie iklan.',
-            },
-        ],
-        rights: 'Melihat atau menghapus data Anda',
-        request: 'Kirim permintaan ke',
-        viaWhatsapp: 'Kirim permintaan lewat WhatsApp',
-        outcome:
-            'Kami akan mengirim salinan data Anda atau menghapusnya dari website dan email.',
-        since: 'Berlaku sejak 27 Desember 2026.',
-    },
-    en: {
-        title: 'Privacy policy',
-        description:
-            'What the Miravatech website stores, why, for how long, and how to have it deleted.',
-        sections: [
-            {
-                heading: 'What we store',
-                text: 'When you send the contact form, we store your name, email address, the service you chose and your message. If you contact us on WhatsApp or social media, we may record your name, number or email, and what you need. We also keep notes of our conversations so we can follow up. A review you write after your project is finished is only published with your permission. Your IP address and browser type are recorded for a limited time in the session and server logs, for security and to limit spam.',
-            },
-            {
-                heading: 'What we use it for',
-                text: 'Only to answer your message and discuss the project you asked about. We do not sell your data or use it for advertising.',
-            },
-            {
-                heading: 'Who receives it',
-                text: 'The Miravatech team. Messages are also sent to our Lark Mail mailbox, and this website is delivered through Cloudflare, which counts visits. The WhatsApp buttons open WhatsApp, which has its own privacy policy.',
-            },
-            {
-                heading: 'How long we keep it',
-                text: 'Data on the website is deleted automatically 12 months after our last contact with you. If you become a client, we keep it with the project history. We keep email copies for as long as we need them to discuss your project.',
-            },
-            {
-                heading: 'Cookies',
-                text: 'This website uses the cookies it needs to work, and no advertising cookies.',
-            },
-        ],
-        rights: 'See or delete your data',
-        request: 'Send your request to',
-        viaWhatsapp: 'Send your request on WhatsApp',
-        outcome:
-            'We will send you a copy of your data or delete it from the website and our email.',
-        since: 'In effect since 27 December 2026.',
-    },
-};
+import { paragraphs, useContent } from '@/lib/content';
 
 export default function Privacy() {
-    const { contact } = usePage().props;
-    const t = copy[useLocale()];
+    const contact = useContent('company');
+    const t = useContent('privacy');
 
     return (
         <>
@@ -94,7 +25,14 @@ export default function Privacy() {
                     {t.sections.map(({ heading, text }) => (
                         <section key={heading}>
                             <h2>{heading}</h2>
-                            <p>{text}</p>
+                            {paragraphs(text).map((part, index) => (
+                                <p
+                                    key={part}
+                                    className={index > 0 ? 'pt-4' : undefined}
+                                >
+                                    {part}
+                                </p>
+                            ))}
                         </section>
                     ))}
                     <section>

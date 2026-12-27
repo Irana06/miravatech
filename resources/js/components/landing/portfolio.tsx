@@ -2,37 +2,20 @@ import { Link } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/landing/motion';
 import { Container, SectionHeading } from '@/components/landing/primitives';
-import { portfolio } from '@/data/portfolio';
-import type { PortfolioItem } from '@/data/portfolio';
+import { useContent, useSections } from '@/lib/content';
 import { localRoutes, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
-import type { ClientReview } from '@/types';
+import type { ClientReview, PortfolioCard } from '@/types';
 
-const copy = {
-    id: {
-        label: 'Portofolio',
-        title: 'Karya terpilih.',
-        clients: 'Kata klien',
-        soon: 'Segera hadir',
-        alt: 'Tampilan',
-        story: 'Baca studi kasus',
-    },
-    en: {
-        label: 'Portfolio',
-        title: 'Selected work.',
-        clients: 'What clients say',
-        soon: 'Coming soon',
-        alt: 'Cover of',
-        story: 'Read the case study',
-    },
-};
-
-export function Portfolio({ reviews }: { reviews: ClientReview[] }) {
-    const t = copy[useLocale()];
-
-    if (portfolio.length === 0) {
-        return null;
-    }
+export function Portfolio({
+    projects,
+    reviews,
+}: {
+    projects: PortfolioCard[];
+    reviews: ClientReview[];
+}) {
+    const t = useContent('portfolio');
+    const { numberOf } = useSections();
 
     return (
         <section
@@ -41,7 +24,7 @@ export function Portfolio({ reviews }: { reviews: ClientReview[] }) {
         >
             <Container className="flex flex-col gap-12 sm:gap-20">
                 <SectionHeading
-                    index={5}
+                    index={numberOf('portfolio')}
                     label={t.label}
                     ja="実績"
                     title={t.title}
@@ -50,14 +33,14 @@ export function Portfolio({ reviews }: { reviews: ClientReview[] }) {
                 <ul
                     className={cn(
                         'grid gap-x-10 gap-y-16',
-                        portfolio.length % 3 === 0
+                        projects.length % 3 === 0
                             ? 'md:grid-cols-3'
                             : 'md:grid-cols-2',
                     )}
                 >
-                    {portfolio.map((item, index) => (
+                    {projects.map((item, index) => (
                         <li
-                            key={item.title}
+                            key={item.slug}
                             // Every second item sits lower, for an unhurried, staggered rhythm.
                             className={cn(index % 2 === 1 && 'md:mt-24')}
                         >
@@ -103,16 +86,16 @@ export function Portfolio({ reviews }: { reviews: ClientReview[] }) {
     );
 }
 
-function Work({ item }: { item: PortfolioItem }) {
+function Work({ item }: { item: PortfolioCard }) {
     const locale = useLocale();
-    const t = copy[locale];
-    const { category, summary, highlights } = item[locale];
+    const t = useContent('portfolio');
+    const { category, summary, highlights } = item;
     const image = (
         <div className="bg-paper-deep overflow-hidden">
             <div data-drift="3">
                 <img
                     src={item.image}
-                    alt={`${t.alt} ${item.title}`}
+                    alt={item.alt}
                     loading="lazy"
                     className="ease-out-expo aspect-[4/3] w-full object-cover transition-transform duration-[1.4s] group-hover:scale-[1.03]"
                 />
@@ -173,7 +156,7 @@ function Work({ item }: { item: PortfolioItem }) {
                 <p className="text-ink-muted max-w-[520px] text-[15px] leading-[1.75]">
                     {summary}
                 </p>
-                {highlights && highlights.length > 0 && (
+                {highlights.length > 0 && (
                     <ul className="border-line flex flex-col gap-2.5 border-t pt-4 text-[14px] leading-[1.6]">
                         {highlights.map((point) => (
                             <li key={point} className="flex gap-3.5">
@@ -186,7 +169,7 @@ function Work({ item }: { item: PortfolioItem }) {
                         ))}
                     </ul>
                 )}
-                {item.slug && (
+                {item.hasPage && (
                     <Link
                         href={localRoutes[locale].caseStudy(item.slug)}
                         className="inline-flex min-h-11 items-center self-start text-[14px] underline underline-offset-[6px]"

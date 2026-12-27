@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Content\SiteContent;
 use App\Enums\StatusEnum;
 use App\Models\Product;
 use App\Models\Project;
@@ -14,6 +15,8 @@ use Inertia\Response;
 
 class ProjectStatusController extends Controller
 {
+    public function __construct(private SiteContent $content) {}
+
     /**
      * Let a client look up the progress of their project by its code.
      */
@@ -29,6 +32,7 @@ class ProjectStatusController extends Controller
                 ->first();
 
         return Inertia::render('public/project-status', [
+            'content' => ['statusPage' => $this->content->get('statusPage')],
             'code' => $code === '' ? null : $code,
             'project' => $project ? $this->present($project) : null,
         ]);
@@ -48,7 +52,7 @@ class ProjectStatusController extends Controller
             ->reject(fn (StatusEnum $status) => $status === StatusEnum::Cancelled)
             ->map(fn (StatusEnum $status) => [
                 'status' => $status->value,
-                'label' => $status->label($locale),
+                'label' => $this->content->text('statusPage', "statuses.{$status->value}"),
                 'reached_at' => $this->formatDate(
                     $logs->filter(fn (ProjectStatusLog $log) => $log->status === $status)
                         ->sortBy('created_at')
@@ -68,7 +72,7 @@ class ProjectStatusController extends Controller
                 ? $this->presentPackage($project->product, $locale)
                 : null,
             'status' => $project->status->value,
-            'status_label' => $project->status->label($locale),
+            'status_label' => $this->content->text('statusPage', "statuses.{$project->status->value}"),
             'timeline' => $timeline,
             'review' => match (true) {
                 $project->review !== null => 'sent',

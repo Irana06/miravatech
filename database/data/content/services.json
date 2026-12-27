@@ -1,0 +1,91 @@
+{
+    "label": {
+        "id": "Layanan",
+        "en": "Services"
+    },
+    "title": {
+        "id": "Satu tempat untuk web, aplikasi, dan servernya.",
+        "en": "One place for your website, app and server."
+    },
+    "intro": {
+        "id": "Tidak perlu mencari developer dan admin server terpisah. Dari desain sampai online, dikerjakan dan dijaga oleh tim yang sama.",
+        "en": "No need to find a developer and a server admin separately. The same team builds and looks after your project, from design to launch."
+    },
+    "services": [
+        {
+            "title": {
+                "id": "Pembuatan Website",
+                "en": "Website Development"
+            },
+            "description": {
+                "id": "Company profile, toko online, hingga sistem dan dashboard custom. Dibangun dengan Laravel & React supaya cepat, aman, dan mudah dikembangkan.",
+                "en": "Company profiles, online stores, custom systems and dashboards. Built with Laravel & React to be fast, secure and easy to extend."
+            },
+            "tags": {
+                "id": ["Laravel", "React"],
+                "en": ["Laravel", "React"]
+            },
+            "kanji": "網"
+        },
+        {
+            "title": {
+                "id": "Aplikasi Mobile",
+                "en": "Mobile Apps"
+            },
+            "description": {
+                "id": "Aplikasi Android & iOS dari satu kode dengan Flutter. Cocok untuk aplikasi kasir, booking, member, atau pendamping website bisnis Anda.",
+                "en": "Android & iOS apps from one codebase with Flutter. A good fit for point of sale, booking, membership, or a companion to your website."
+            },
+            "tags": {
+                "id": ["Flutter", "Android & iOS"],
+                "en": ["Flutter", "Android & iOS"]
+            },
+            "kanji": "携"
+        },
+        {
+            "title": {
+                "id": "Deploy & Maintenance",
+                "en": "Deployment & Maintenance"
+            },
+            "description": {
+                "id": "Setup server, domain, SSL, dan deploy otomatis (CI/CD). Setelah online, website dan aplikasi Anda tetap dipantau, di-backup, dan diperbarui.",
+                "en": "Server, domain, SSL and automatic deployment (CI/CD) setup. After launch, we keep your website and app monitored, backed up and updated."
+            },
+            "tags": {
+                "id": ["VPS & Docker", "CI/CD"],
+                "en": ["VPS & Docker", "CI/CD"]
+            },
+            "kanji": "運"
+        },
+        {
+            "title": {
+                "id": "Pemulihan Website Kena Hack",
+                "en": "Hacked Website Recovery"
+            },
+            "description": {
+                "id": "Malware, backdoor, atau redirect aneh? Website dibersihkan, celahnya ditutup, lalu dipulihkan supaya kembali aman dan bisa diakses pengunjung.",
+                "en": "Malware, a backdoor or strange redirects? We clean the website, close the hole and restore it, so visitors can use it safely again."
+            },
+            "tags": {
+                "id": ["Hapus malware", "Tutup celah"],
+                "en": ["Malware removal", "Security fixes"]
+            },
+            "kanji": "復"
+        },
+        {
+            "title": {
+                "id": "Integrasi Sistem",
+                "en": "System Integration"
+            },
+            "description": {
+                "id": "Hubungkan website dengan payment gateway, API pihak ketiga, atau sistem yang sudah Anda pakai, supaya pembayaran dan data berjalan otomatis.",
+                "en": "Connect your website to a payment gateway, third-party APIs or the systems you already use, so payments and data run automatically."
+            },
+            "tags": {
+                "id": ["Payment gateway", "REST API"],
+                "en": ["Payment gateway", "REST API"]
+            },
+            "kanji": "繋"
+        }
+    ]
+}

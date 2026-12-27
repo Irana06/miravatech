@@ -1,0 +1,82 @@
+{
+    "home": {
+        "id": "Miravatech, ke beranda",
+        "en": "Miravatech, to the home page"
+    },
+    "nav": {
+        "id": "Navigasi utama",
+        "en": "Main navigation"
+    },
+    "consult": {
+        "id": "Konsultasi",
+        "en": "Consult us"
+    },
+    "consultWhatsapp": {
+        "id": "Konsultasi via WhatsApp",
+        "en": "Consult us on WhatsApp"
+    },
+    "openMenu": {
+        "id": "Buka menu",
+        "en": "Open menu"
+    },
+    "menu": {
+        "layanan": {
+            "id": "Layanan",
+            "en": "Services"
+        },
+        "proses": {
+            "id": "Proses",
+            "en": "Process"
+        },
+        "paket": {
+            "id": "Paket",
+            "en": "Packages"
+        },
+        "portofolio": {
+            "id": "Portofolio",
+            "en": "Portfolio"
+        },
+        "status": {
+            "id": "Cek Status",
+            "en": "Project Status"
+        },
+        "faq": {
+            "id": "FAQ",
+            "en": "FAQ"
+        }
+    },
+    "footer": {
+        "about": {
+            "id": "Jasa pembuatan website, aplikasi mobile, dan deploy server. Untuk UMKM, industri, dan klien internasional.",
+            "en": "Website and mobile app development, and server deployment. For small businesses, industry and international clients."
+        },
+        "services": {
+            "id": "LAYANAN",
+            "en": "SERVICES"
+        },
+        "portfolio": {
+            "id": "Portofolio",
+            "en": "Portfolio"
+        },
+        "status": {
+            "id": "Cek Status Project",
+            "en": "Project Status"
+        },
+        "team": {
+            "id": "Tentang",
+            "en": "About"
+        },
+        "contact": {
+            "id": "Kontak",
+            "en": "Contact"
+        },
+        "privacy": {
+            "id": "Kebijakan Privasi",
+            "en": "Privacy Policy"
+        },
+        "faq": {
+            "id": "FAQ",
+            "en": "FAQ"
+        }
+    }
+}

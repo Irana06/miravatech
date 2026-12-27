@@ -1,0 +1,35 @@
+{
+    "title": "FinSight",
+    "category": {
+        "id": "Aplikasi Web",
+        "en": "Web App"
+    },
+    "summary": {
+        "id": "Produk Miravatech berikutnya: aplikasi untuk mengatur keuangan pribadi dan keluarga di satu tempat.",
+        "en": "The next Miravatech product: an app to manage personal and family finances in one place."
+    },
+    "highlights": {
+        "id": [
+            "Dompet, anggaran, dan target tabungan dalam satu tampilan",
+            "Foto struk dibaca otomatis menjadi catatan belanja",
+            "Dompet keluarga yang dikelola bersama"
+        ],
+        "en": [
+            "Wallets, budgets and savings goals in one view",
+            "Receipt photos read automatically into expense records",
+            "Family wallets managed together"
+        ]
+    },
+    "image": "/images/portfolio/finsight.webp",
+    "imageEn": null,
+    "alt": {
+        "id": "Tampilan FinSight",
+        "en": "Cover of FinSight"
+    },
+    "url": null,
+    "comingSoon": "finsight.miravatech.dev",
+    "sections": [],
+    "tools": null,
+    "results": [],
+    "gallery": []
+}

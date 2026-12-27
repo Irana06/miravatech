@@ -1,0 +1,66 @@
+{
+    "title": "Monshika",
+    "category": {
+        "id": "Aplikasi Mobile · Flutter",
+        "en": "Mobile App · Flutter"
+    },
+    "summary": {
+        "id": "Produk Miravatech: aplikasi keuangan pribadi yang datanya tetap di HP, bisa dipakai offline, dengan backup terenkripsi ke Google Drive.",
+        "en": "A Miravatech product: a personal finance app that keeps its data on the phone, works offline, and backs up encrypted to Google Drive."
+    },
+    "highlights": {
+        "id": [
+            "Data di SQLite dalam HP, tetap jalan tanpa internet",
+            "Backup terenkripsi AES-256 ke Google Drive milik pengguna",
+            "Kurs 200+ mata uang, emas, dan kripto; 8 widget Android"
+        ],
+        "en": [
+            "Data in SQLite on the phone, works without internet",
+            "AES-256 encrypted backup to the user's own Google Drive",
+            "Rates for 200+ currencies, gold and crypto; 8 Android widgets"
+        ]
+    },
+    "image": "/images/portfolio/monshika.webp",
+    "imageEn": null,
+    "alt": {
+        "id": "Tampilan Monshika",
+        "en": "Cover of Monshika"
+    },
+    "url": "https://github.com/Irana06/monshika",
+    "comingSoon": null,
+    "sections": [
+        {
+            "heading": {
+                "id": "Mencatat dalam hitungan detik",
+                "en": "Recording takes seconds"
+            },
+            "text": {
+                "id": "Transaksi bisa ditulis sebagai teks biasa, misalnya “kopi 25rb” atau “gojek 18.500 ovo”. Nominal, kategori, dan dompetnya dikenali otomatis. Dengan 8 widget Android, pengeluaran juga bisa dicatat dari layar utama tanpa membuka aplikasi.",
+                "en": "You can type a transaction as plain text, such as “kopi 25rb” (coffee, 25 thousand Rupiah). The amount, category and wallet are recognised automatically. With 8 Android widgets, you can also record spending from the home screen without opening the app."
+            }
+        },
+        {
+            "heading": {
+                "id": "Rencana, bukan hanya catatan",
+                "en": "Planning as well as recording"
+            },
+            "text": {
+                "id": "Budget per kategori, target tabungan, utang dan piutang, langganan, dan cicilan ada di satu aplikasi. Setiap hari pengguna bisa melihat berapa yang masih aman dibelanjakan.",
+                "en": "Budgets per category, savings goals, debts and loans, subscriptions and instalments are in one app. Every day it shows how much is still safe to spend."
+            }
+        },
+        {
+            "heading": {
+                "id": "Data tetap milik pengguna",
+                "en": "The data stays with the user"
+            },
+            "text": {
+                "id": "Semua data disimpan di dalam HP, jadi aplikasi tetap jalan tanpa internet. Backup bersifat opsional: dienkripsi AES-256 dengan sandi, lalu disimpan ke Google Drive milik pengguna sendiri. Aplikasi bisa dikunci dengan PIN, sidik jari, atau wajah.",
+                "en": "All data is stored on the phone, so the app works without internet. Backup is optional: it is encrypted with AES-256 and a password, then saved to the user's own Google Drive. The app can be locked with a PIN, fingerprint or face."
+            }
+        }
+    ],
+    "tools": ["Flutter", "Riverpod", "Drift (SQLite)", "Google Drive API"],
+    "results": [],
+    "gallery": []
+}

@@ -1,0 +1,38 @@
+{
+    "lines": {
+        "id": ["Teknologi yang", "membawa bisnis", "ke masa depan"],
+        "en": ["Technology that", "takes business", "to the future"]
+    },
+    "intro": {
+        "id": "Miravatech membangun website, aplikasi mobile, dan server yang rapi dan mudah dikembangkan. Harga bersahabat untuk bisnis yang baru mulai, dengan standar kerja yang siap untuk skala lebih besar.",
+        "en": "Miravatech builds websites, mobile apps and servers that are clean and easy to extend. Friendly prices for businesses just starting out, with working standards ready for a larger scale."
+    },
+    "audienceLabel": {
+        "id": "Untuk",
+        "en": "For"
+    },
+    "audience": {
+        "id": "UMKM, industri, klien internasional",
+        "en": "Small businesses, industry, international clients"
+    },
+    "consult": {
+        "id": "Konsultasi gratis",
+        "en": "Free consultation"
+    },
+    "packages": {
+        "id": "Lihat paket",
+        "en": "See packages"
+    },
+    "meaning": {
+        "id": "mirai · masa depan",
+        "en": "mirai · the future"
+    },
+    "stackLabel": {
+        "id": "Stack",
+        "en": "Stack"
+    },
+    "stack": {
+        "id": "Laravel, React, Flutter, server",
+        "en": "Laravel, React, Flutter, server"
+    }
+}

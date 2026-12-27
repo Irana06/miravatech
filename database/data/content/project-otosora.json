@@ -1,0 +1,66 @@
+{
+    "title": "Otosora",
+    "category": {
+        "id": "Aplikasi Mobile · Flutter",
+        "en": "Mobile App · Flutter"
+    },
+    "summary": {
+        "id": "Produk Miravatech: pemutar musik Android tanpa iklan yang menggabungkan lagu di HP, streaming, dan unduhan dalam satu aplikasi.",
+        "en": "A Miravatech product: an ad-free Android music player that brings songs on the phone, streaming and downloads into one app."
+    },
+    "highlights": {
+        "id": [
+            "Streaming YouTube Music, radio dari lagu, impor playlist YouTube & Spotify",
+            "Unduh dari banyak situs lewat menu Bagikan, lengkap dengan metadata dan cover",
+            "Equalizer, sleep timer, lirik, smart playlist, dan statistik dengar"
+        ],
+        "en": [
+            "YouTube Music streaming, song radio, YouTube & Spotify playlist import",
+            "Downloads from many sites through the Share menu, with metadata and cover art",
+            "Equalizer, sleep timer, lyrics, smart playlists and listening stats"
+        ]
+    },
+    "image": "/images/portfolio/otosora.webp",
+    "imageEn": null,
+    "alt": {
+        "id": "Tampilan Otosora",
+        "en": "Cover of Otosora"
+    },
+    "url": null,
+    "comingSoon": null,
+    "sections": [
+        {
+            "heading": {
+                "id": "Semua lagu di satu tempat",
+                "en": "All your songs in one place"
+            },
+            "text": {
+                "id": "Otosora memutar lagu yang tersimpan di HP dan streaming dari YouTube Music dalam aplikasi yang sama. Radio bisa dimulai dari satu lagu, dan playlist YouTube atau Spotify bisa diimpor.",
+                "en": "Otosora plays songs stored on the phone and streams from YouTube Music in the same app. You can start a radio from one song, and import YouTube or Spotify playlists."
+            }
+        },
+        {
+            "heading": {
+                "id": "Unduhan yang langsung rapi",
+                "en": "Downloads that arrive tidy"
+            },
+            "text": {
+                "id": "Unduhan dimulai lewat menu Bagikan di Android. Metadata dan cover diisi otomatis, jadi lagu baru langsung tertata di koleksi.",
+                "en": "Downloads start from the Share menu on Android. Metadata and cover art are filled in automatically, so new songs are sorted in the library right away."
+            }
+        },
+        {
+            "heading": {
+                "id": "Untuk didengarkan setiap hari",
+                "en": "Made for daily listening"
+            },
+            "text": {
+                "id": "Ada equalizer, sleep timer, lirik, smart playlist, dan statistik dengar, tanpa iklan. Aplikasinya dirilis sebagai APK untuk tiga jenis prosesor Android.",
+                "en": "It has an equalizer, sleep timer, lyrics, smart playlists and listening stats, without ads. The app is released as an APK for three types of Android processor."
+            }
+        }
+    ],
+    "tools": ["Flutter", "Android"],
+    "results": [],
+    "gallery": []
+}

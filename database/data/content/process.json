@@ -1,0 +1,60 @@
+{
+    "label": {
+        "id": "Proses kerja",
+        "en": "How we work"
+    },
+    "title": {
+        "id": "Empat langkah, tanpa kejutan di tengah jalan.",
+        "en": "Four steps, no surprises along the way."
+    },
+    "steps": [
+        {
+            "title": {
+                "id": "Dengar Kebutuhan",
+                "en": "Listen"
+            },
+            "description": {
+                "id": "Ngobrol soal tujuan, target pengguna, fitur, dan budget. Belum yakin butuh apa? Justru di sini kita cari tahu bersama.",
+                "en": "We talk about your goals, users, features and budget. Not sure what you need yet? This is where we work it out together."
+            },
+            "kanji": "聞く",
+            "romaji": "KIKU"
+        },
+        {
+            "title": {
+                "id": "Rancang",
+                "en": "Design"
+            },
+            "description": {
+                "id": "Alur, desain tampilan, estimasi waktu, dan penawaran harga yang jelas sebelum pengerjaan dimulai.",
+                "en": "User flow, visual design, a time estimate and a clear quote before any work starts."
+            },
+            "kanji": "設計",
+            "romaji": "SEKKEI"
+        },
+        {
+            "title": {
+                "id": "Bangun",
+                "en": "Build"
+            },
+            "description": {
+                "id": "Pengerjaan bertahap. Progres bisa Anda pantau kapan saja lewat kode project di halaman Cek Status.",
+                "en": "We build in stages. Follow the progress at any time with your project code on the Project Status page."
+            },
+            "kanji": "作る",
+            "romaji": "TSUKURU"
+        },
+        {
+            "title": {
+                "id": "Serahkan",
+                "en": "Deliver"
+            },
+            "description": {
+                "id": "Deploy ke server, serah terima akses, dan pendampingan agar Anda nyaman memakainya sendiri.",
+                "en": "Deployment, handover of all access, and guidance until you are comfortable using it yourself."
+            },
+            "kanji": "届ける",
+            "romaji": "TODOKERU"
+        }
+    ]
+}

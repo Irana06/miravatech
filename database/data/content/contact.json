@@ -1,0 +1,126 @@
+{
+    "label": {
+        "id": "Mulai project",
+        "en": "Start a project"
+    },
+    "title": {
+        "id": "Punya ide project? Ceritakan dulu, kita rancang bersama.",
+        "en": "Have a project in mind? Tell us, and we will plan it together."
+    },
+    "chat": {
+        "id": "Lebih suka ngobrol langsung?",
+        "en": "Prefer to talk directly?"
+    },
+    "whatsapp": {
+        "id": "Chat via WhatsApp",
+        "en": "Chat on WhatsApp"
+    },
+    "sent": {
+        "id": "Pesan Anda sudah kami terima.",
+        "en": "We have received your message."
+    },
+    "reply": {
+        "id": "Kami membalas ke alamat email yang Anda isi.",
+        "en": "We will reply to the email address you entered."
+    },
+    "another": {
+        "id": "Kirim pesan lain",
+        "en": "Send another message"
+    },
+    "name": {
+        "id": "Nama",
+        "en": "Name"
+    },
+    "service": {
+        "id": "Layanan yang dibutuhkan",
+        "en": "Service you need"
+    },
+    "choose": {
+        "id": "Pilih layanan",
+        "en": "Choose a service"
+    },
+    "message": {
+        "id": "Pesan",
+        "en": "Message"
+    },
+    "hint": {
+        "id": "Ceritakan kebutuhan, target waktu, atau contoh yang Anda suka…",
+        "en": "Tell us what you need, your timing, or examples you like…"
+    },
+    "failed": {
+        "id": "Pesan belum terkirim. Tulisan Anda masih ada di sini: coba lagi, atau hubungi kami lewat WhatsApp.",
+        "en": "Your message was not sent. Your text is still here: try again, or reach us on WhatsApp."
+    },
+    "submit": {
+        "id": "Kirim pesan",
+        "en": "Send message"
+    },
+    "use": {
+        "id": "Data Anda hanya dipakai untuk menjawab pesan ini.",
+        "en": "We only use your details to answer this message."
+    },
+    "privacy": {
+        "id": "Kebijakan privasi",
+        "en": "Privacy policy"
+    },
+    "serviceNames": {
+        "website": {
+            "id": "Pembuatan Website",
+            "en": "Website Development"
+        },
+        "mobile": {
+            "id": "Aplikasi Mobile",
+            "en": "Mobile App"
+        },
+        "server": {
+            "id": "Deploy & Maintenance",
+            "en": "Deployment & Maintenance"
+        },
+        "recovery": {
+            "id": "Pemulihan Website Kena Hack",
+            "en": "Hacked Website Recovery"
+        },
+        "integration": {
+            "id": "Integrasi Sistem",
+            "en": "System Integration"
+        },
+        "other": {
+            "id": "Lainnya",
+            "en": "Something else"
+        }
+    },
+    "replyHours": {
+        "id": "Balasan pada {jam}.",
+        "en": "We reply {jam}."
+    },
+    "replyWithin": {
+        "id": "Dibalas dalam {jam} jam.",
+        "en": "We reply within {jam} hours."
+    },
+    "errors": {
+        "name": {
+            "id": "Isi nama Anda, maksimal 100 karakter.",
+            "en": "Enter your name, up to 100 characters."
+        },
+        "email": {
+            "id": "Isi alamat email yang benar, misalnya nama@contoh.com.",
+            "en": "Enter a valid email address, for example name@example.com."
+        },
+        "service": {
+            "id": "Pilih layanan yang Anda butuhkan.",
+            "en": "Choose the service you need."
+        },
+        "messageLong": {
+            "id": "Pesan terlalu panjang. Maksimal 5.000 karakter.",
+            "en": "Your message is too long. The limit is 5,000 characters."
+        },
+        "message": {
+            "id": "Ceritakan kebutuhan Anda, minimal 10 karakter.",
+            "en": "Tell us what you need, in at least 10 characters."
+        },
+        "throttled": {
+            "id": "Terlalu banyak pesan dalam waktu singkat. Coba lagi dalam 10 menit, atau hubungi kami lewat WhatsApp.",
+            "en": "Too many messages in a short time. Try again in 10 minutes, or reach us on WhatsApp."
+        }
+    }
+}

@@ -1,0 +1,26 @@
+{
+    "title": {
+        "id": "Jasa Pembuatan Website & Aplikasi",
+        "en": "Website & App Development"
+    },
+    "description": {
+        "id": "Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), deploy dan maintenance server, pemulihan website kena hack, dan integrasi sistem untuk UMKM, startup, instansi, dan personal.",
+        "en": "Miravatech, a professional developer team in Indonesia: websites (Laravel & React), mobile apps (Flutter), server deployment and maintenance, hacked website recovery and system integration."
+    },
+    "shareTitle": {
+        "id": "Miravatech · Jasa Pembuatan Website & Aplikasi",
+        "en": "Miravatech · Website & App Development"
+    },
+    "shareDescription": {
+        "id": "Website, aplikasi mobile, dan server untuk UMKM, industri, dan klien internasional.",
+        "en": "Websites, mobile apps and servers for small businesses, industry and international clients."
+    },
+    "business": {
+        "id": "Tim developer profesional untuk website, aplikasi mobile, dan server.",
+        "en": "Professional developer team for websites, mobile apps and servers."
+    },
+    "fallback": {
+        "id": "Miravatech, tim developer profesional: jasa pembuatan website (Laravel & React), aplikasi mobile (Flutter), maintenance, pemulihan website kena hack, dan integrasi sistem.",
+        "en": "Miravatech, a professional developer team: websites (Laravel & React), mobile apps (Flutter), maintenance, hacked website recovery and system integration."
+    }
+}

@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\ContentController;
+use App\Http\Controllers\Admin\ContentImageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\LeadActivityController;
 use App\Http\Controllers\Admin\LeadController;
 use App\Http\Controllers\Admin\LeadProjectController;
+use App\Http\Controllers\Admin\PortfolioController;
 use App\Http\Controllers\Admin\ProductCategoryController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\ProjectController;
@@ -27,6 +30,18 @@ Route::middleware(['auth', 'verified', 'admin'])->group(function () {
         Route::get('quotations/{quotation}/pdf', [QuotationController::class, 'download'])->name('quotations.download');
         Route::post('quotations/{quotation}/send', QuotationSendController::class)->name('quotations.send');
         Route::resource('reviews', ReviewController::class)->only('index', 'update', 'destroy');
+
+        Route::resource('portfolio', PortfolioController::class)->only('index', 'store', 'update', 'destroy');
+        Route::post('portfolio/{portfolio}/move', [PortfolioController::class, 'move'])->name('portfolio.move');
+
+        Route::controller(ContentController::class)->prefix('content')->name('content.')->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('images', ContentImageController::class)->middleware('throttle:60,1')->name('images');
+            Route::get('{key}', 'edit')->name('edit');
+            Route::put('{key}', 'update')->name('update');
+            Route::post('{key}/preview', 'preview')->name('preview');
+            Route::post('{key}/restore/{version}', 'restore')->whereNumber('version')->name('restore');
+        });
         Route::post('projects/{project}/status', ProjectStatusUpdateController::class)->name('projects.status');
     });
 });

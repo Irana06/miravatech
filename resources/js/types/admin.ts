@@ -257,3 +257,54 @@ export type DashboardLeads = {
     }[];
     sources: { label: string; total: number; won: number }[];
 };
+
+/** A field definition from App\Content\Schema, drawn by ContentForm. */
+export type ContentField = {
+    type: 'text' | 'area' | 'lines' | 'url' | 'image' | 'group' | 'rows';
+    label: string;
+    localized?: boolean;
+    optional?: boolean;
+    small?: boolean;
+    email?: boolean;
+    hint?: string;
+    min?: number;
+    max?: number;
+    /** What one row of a list is called. */
+    item?: string;
+    fields?: Record<string, ContentField>;
+};
+
+export type ContentSection = {
+    key: string;
+    title: string;
+    description: string;
+    notice: string | null;
+    fields: Record<string, ContentField>;
+    /** The address of a portfolio project, or null for any other section. */
+    project: string | null;
+};
+
+export type ContentChange = {
+    by: string | null;
+    at: string | null;
+};
+
+export type ContentVersion = ContentChange & { id: number };
+
+export type ContentListItem = {
+    key: string;
+    title: string;
+    description: string;
+    hidden: boolean;
+    changed: ContentChange | null;
+};
+
+export type AdminPortfolioItem = {
+    slug: string;
+    key: string;
+    published: boolean;
+    title: string | null;
+    category: string | null;
+    image: string | null;
+    has_page: boolean;
+};

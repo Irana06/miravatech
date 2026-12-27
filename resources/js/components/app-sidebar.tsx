@@ -1,5 +1,6 @@
 import { Link } from '@inertiajs/react';
 import {
+    FileText,
     FolderKanban,
     Globe,
     LayoutGrid,
@@ -8,6 +9,7 @@ import {
     Tags,
     UserRoundSearch,
 } from 'lucide-react';
+import ContentController from '@/actions/App/Http/Controllers/Admin/ContentController';
 import LeadController from '@/actions/App/Http/Controllers/Admin/LeadController';
 import ProductCategoryController from '@/actions/App/Http/Controllers/Admin/ProductCategoryController';
 import ProductController from '@/actions/App/Http/Controllers/Admin/ProductController';
@@ -51,6 +53,12 @@ const mainNavItems: NavItem[] = [
         title: 'Ulasan',
         href: ReviewController.index(),
         icon: MessageSquareQuote,
+    },
+    {
+        title: 'Konten',
+        href: ContentController.index(),
+        icon: FileText,
+        activeWhenNested: true,
     },
     {
         title: 'Paket',

@@ -13,3 +13,5 @@ Artisan::command('inspire', function () {
 Schedule::command('model:prune', ['--model' => [Lead::class]])->daily();
 
 Schedule::command('leads:remind')->dailyAt('08:00')->timezone('Asia/Jakarta');
+
+Schedule::command('content:prune-images')->daily();

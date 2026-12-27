@@ -1,0 +1,132 @@
+{
+    "pageTitle": {
+        "id": "Cek Status Project",
+        "en": "Project Status"
+    },
+    "label": {
+        "id": "Cek status project",
+        "en": "Project status"
+    },
+    "title": {
+        "id": "Pantau progres project Anda.",
+        "en": "Follow your project."
+    },
+    "intro": {
+        "id": "Masukkan kode project yang Anda terima saat order. Formatnya",
+        "en": "Enter the project code you received with your order. It looks like"
+    },
+    "help": {
+        "id": "Periksa kembali penulisan kodenya. Jika masih tidak ditemukan, tanyakan langsung lewat WhatsApp.",
+        "en": "Check the spelling of the code. If it still cannot be found, ask us on WhatsApp."
+    },
+    "ask": {
+        "id": "Tanya via WhatsApp",
+        "en": "Ask on WhatsApp"
+    },
+    "message": {
+        "id": "Halo Miravatech, saya ingin menanyakan status project dengan kode",
+        "en": "Hello Miravatech, I would like to ask about the project with code"
+    },
+    "cancelled": {
+        "id": "Project ini dibatalkan. Hubungi kami lewat WhatsApp jika ada pertanyaan.",
+        "en": "This project was cancelled. Contact us on WhatsApp if you have questions."
+    },
+    "current": {
+        "id": "Sedang dikerjakan",
+        "en": "In progress"
+    },
+    "note": {
+        "id": "Catatan terbaru",
+        "en": "Latest note"
+    },
+    "notFound": {
+        "id": "Kode {kode} tidak ditemukan",
+        "en": "Code {kode} was not found"
+    },
+    "codeLabel": {
+        "id": "Kode project",
+        "en": "Project code"
+    },
+    "check": {
+        "id": "Cek Status",
+        "en": "Check status"
+    },
+    "statuses": {
+        "pending": {
+            "id": "Brief diterima",
+            "en": "Brief received"
+        },
+        "design": {
+            "id": "Desain",
+            "en": "Design"
+        },
+        "development": {
+            "id": "Development",
+            "en": "Development"
+        },
+        "review": {
+            "id": "Review & revisi",
+            "en": "Review & revisions"
+        },
+        "completed": {
+            "id": "Online & serah terima",
+            "en": "Online & handover"
+        },
+        "cancelled": {
+            "id": "Dibatalkan",
+            "en": "Cancelled"
+        }
+    },
+    "review": {
+        "title": {
+            "id": "Bagaimana pengalaman Anda?",
+            "en": "How was it?"
+        },
+        "intro": {
+            "id": "Project Anda sudah selesai. Ulasan Anda membantu calon klien lain mengenal cara kerja kami.",
+            "en": "Your project is finished. Your review helps other clients get to know how we work."
+        },
+        "quote": {
+            "id": "Ulasan",
+            "en": "Review"
+        },
+        "name": {
+            "id": "Nama yang ditampilkan",
+            "en": "Name to show"
+        },
+        "role": {
+            "id": "Peran atau nama usaha (opsional)",
+            "en": "Role or business name (optional)"
+        },
+        "consent": {
+            "id": "Miravatech boleh menampilkan ulasan, nama, dan peran ini di website.",
+            "en": "Miravatech may show this review, name and role on the website."
+        },
+        "submit": {
+            "id": "Kirim ulasan",
+            "en": "Send review"
+        },
+        "thanks": {
+            "id": "Terima kasih, ulasan Anda sudah kami terima. Ulasan akan tampil di website setelah kami periksa.",
+            "en": "Thank you, we have received your review. It will appear on the website after we check it."
+        }
+    },
+    "errors": {
+        "quote": {
+            "id": "Tulis antara 20 dan 600 karakter.",
+            "en": "Write between 20 and 600 characters."
+        },
+        "name": {
+            "id": "Isi nama yang ditampilkan, maksimal 100 karakter.",
+            "en": "Enter the name to show, up to 100 characters."
+        },
+        "role": {
+            "id": "Maksimal 100 karakter.",
+            "en": "Use up to 100 characters."
+        },
+        "consent": {
+            "id": "Centang kotak ini agar ulasan Anda boleh kami tampilkan.",
+            "en": "Tick this box so we may publish your review."
+        }
+    }
+}

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { buttonBase } from '@/components/landing/primitives';
 import { Spinner } from '@/components/ui/spinner';
+import { useContent } from '@/lib/content';
 import { localRoutes, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 import type { Option } from '@/types';
@@ -11,43 +12,12 @@ import type { Option } from '@/types';
 const control =
     'border-night-muted text-night-text placeholder:text-night-muted focus-visible:border-white focus-visible:outline-ai-light aria-invalid:border-red-400 w-full rounded-none border-b bg-transparent py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-4';
 
-const copy = {
-    id: {
-        sent: 'Pesan Anda sudah kami terima.',
-        reply: 'Kami membalas ke alamat email yang Anda isi.',
-        another: 'Kirim pesan lain',
-        name: 'Nama',
-        service: 'Layanan yang dibutuhkan',
-        choose: 'Pilih layanan',
-        message: 'Pesan',
-        hint: 'Ceritakan kebutuhan, target waktu, atau contoh yang Anda suka…',
-        failed: 'Pesan belum terkirim. Tulisan Anda masih ada di sini: coba lagi, atau hubungi kami lewat WhatsApp.',
-        submit: 'Kirim pesan',
-        use: 'Data Anda hanya dipakai untuk menjawab pesan ini.',
-        privacy: 'Kebijakan privasi',
-    },
-    en: {
-        sent: 'We have received your message.',
-        reply: 'We will reply to the email address you entered.',
-        another: 'Send another message',
-        name: 'Name',
-        service: 'Service you need',
-        choose: 'Choose a service',
-        message: 'Message',
-        hint: 'Tell us what you need, your timing, or examples you like…',
-        failed: 'Your message was not sent. Your text is still here: try again, or reach us on WhatsApp.',
-        submit: 'Send message',
-        use: 'We only use your details to answer this message.',
-        privacy: 'Privacy policy',
-    },
-};
-
 /** In the order they appear, so focus goes to the first mistake. */
 const fields = ['name', 'email', 'service', 'message'];
 
 export function ContactForm({ services }: { services: Option[] }) {
     const locale = useLocale();
-    const t = copy[locale];
+    const t = useContent('contact');
     const ref = useRef<HTMLDivElement>(null);
     const [sent, setSent] = useState(false);
     const [failed, setFailed] = useState(false);

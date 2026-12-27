@@ -10,9 +10,9 @@ import {
 } from '@/components/landing/primitives';
 import { Aftercare } from '@/components/landing/aftercare';
 import { formatRupiah } from '@/lib/format';
-import { useLocale } from '@/lib/locale';
+import { useContent, useSections } from '@/lib/content';
 import { cn } from '@/lib/utils';
-import { fillTemplate, PACKAGE_MESSAGE } from '@/lib/whatsapp';
+import { fillTemplate } from '@/lib/whatsapp';
 import type { PackageCategory, PackageProduct } from '@/types';
 
 // The classic Japanese three ranks: 梅 plum, 竹 bamboo, 松 pine (the highest).
@@ -25,50 +25,6 @@ const tierKanji: Record<string, string> = {
 // Categories billed per period instead of once per project.
 const monthly = ['maintenance'];
 
-const copy = {
-    id: {
-        label: 'Paket & harga',
-        title: 'Harga bersahabat, mulai dari yang paling sederhana.',
-        intro: 'Tiga tingkatan ala Jepang: Ume (梅, plum), Take (竹, bambu), dan Matsu (松, pinus) yang tertinggi. Mulai dari yang Anda butuhkan sekarang, naik kelas saat bisnis tumbuh. Semua paket bisa disesuaikan.',
-        tabs: 'Kategori layanan',
-        perMonth: '/bulan',
-        startingPrices:
-            'Harga di atas adalah harga awal; harga final ditentukan setelah diskusi brief.',
-        hiddenPrices:
-            'Harga sedang kami susun ulang. Tanyakan langsung via WhatsApp untuk penawaran sesuai kebutuhan Anda.',
-        orderNote:
-            'Tombol pesan membuka WhatsApp dengan pesan yang sudah terisi otomatis.',
-        recommended: 'Rekomendasi',
-        price: 'Harga',
-        from: 'Mulai dari',
-        custom: 'Sesuai brief',
-        soon: 'Segera hadir',
-        order: 'Pesan via WhatsApp',
-        discuss: 'Diskusikan via WhatsApp',
-        ask: 'Tanya harga via WhatsApp',
-    },
-    en: {
-        label: 'Packages & pricing',
-        title: 'Friendly prices, starting with the simplest.',
-        intro: 'Three Japanese ranks: Ume (梅, plum), Take (竹, bamboo) and Matsu (松, pine), the highest. Start with what you need now and move up as your business grows. Every package can be adjusted.',
-        tabs: 'Service categories',
-        perMonth: '/month',
-        startingPrices:
-            'These are starting prices. We set the final price after discussing your brief.',
-        hiddenPrices:
-            'We are revising our prices. Ask on WhatsApp for a quote that fits your needs.',
-        orderNote: 'The buttons open WhatsApp with a message already written.',
-        recommended: 'Recommended',
-        price: 'Price',
-        from: 'From',
-        custom: 'Depends on the brief',
-        soon: 'Coming soon',
-        order: 'Order on WhatsApp',
-        discuss: 'Discuss on WhatsApp',
-        ask: 'Ask for the price on WhatsApp',
-    },
-};
-
 export function Pricing({
     categories,
     showPrices,
@@ -76,7 +32,8 @@ export function Pricing({
     categories: PackageCategory[];
     showPrices: boolean;
 }) {
-    const t = copy[useLocale()];
+    const t = useContent('pricing');
+    const { isVisible, numberOf } = useSections();
     const [activeSlug, setActiveSlug] = useState(categories[0]?.slug);
     const active =
         categories.find((category) => category.slug === activeSlug) ??
@@ -93,7 +50,7 @@ export function Pricing({
         >
             <Container className="flex flex-col gap-12 sm:gap-16">
                 <SectionHeading
-                    index={3}
+                    index={numberOf('pricing')}
                     label={t.label}
                     ja="料金"
                     title={t.title}
@@ -161,7 +118,7 @@ export function Pricing({
                     {t.orderNote}
                 </p>
 
-                <Aftercare />
+                {isVisible('aftercare') && <Aftercare />}
             </Container>
         </section>
     );
@@ -180,17 +137,14 @@ function PackageColumn({
     unit?: string;
     showPrice: boolean;
 }) {
-    const locale = useLocale();
-    const t = copy[locale];
+    const t = useContent('pricing');
+    const messages = useContent('whatsapp');
     const featured = product.is_featured;
     const kanji = tierKanji[product.name.toLowerCase()];
-    const message = fillTemplate(
-        product.wa_template ?? PACKAGE_MESSAGE[locale],
-        {
-            paket: product.name,
-            kategori: categoryName,
-        },
-    );
+    const message = fillTemplate(product.wa_template ?? messages.package, {
+        paket: product.name,
+        kategori: categoryName,
+    });
 
     return (
         <li className="border-line relative border-b lg:border-b-0 lg:border-l lg:first:border-l-0 lg:[&:first-child>div]:pl-0">

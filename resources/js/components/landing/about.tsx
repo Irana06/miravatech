@@ -1,58 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal, Rule } from '@/components/landing/motion';
 import { Container, SectionHeading } from '@/components/landing/primitives';
-import { useLocale } from '@/lib/locale';
-
-const copy = {
-    id: {
-        label: 'Tentang',
-        title: 'Kami tim di balik Miravatech.',
-        who: 'Tim developer profesional yang membangun website dengan Laravel dan React, aplikasi mobile dengan Flutter, dan mengurus server sampai semuanya benar-benar online.',
-        name: 'Nama Miravatech artinya kurang lebih teknologi yang menciptakan inovasi untuk masa depan.',
-        infrastructure: 'Infrastruktur',
-        meanings: [
-            'dari mirai, masa depan',
-            'dari innovate, inovasi',
-            'teknologi',
-        ],
-    },
-    en: {
-        label: 'About',
-        title: 'We are the team behind Miravatech.',
-        who: 'A professional developer team. We build websites with Laravel and React, mobile apps with Flutter, and run the servers until everything is really online.',
-        name: 'The name Miravatech means, roughly, technology that creates innovation for the future.',
-        infrastructure: 'Infrastructure',
-        meanings: ['from mirai, the future', 'from innovate', 'technology'],
-    },
-};
-
-const roots = [
-    { root: 'Mira', ja: '未来' },
-    { root: 'Vate', ja: '革新' },
-    { root: 'Tech', ja: '技術' },
-];
-
-const team = [
-    {
-        name: 'Yushika',
-        role: 'Founder',
-        url: 'https://founder.miravatech.dev',
-    },
-    {
-        name: 'Lumiva',
-        role: 'Cofounder',
-        url: 'https://cofounder.miravatech.dev',
-    },
-];
-
-const expertise = (infrastructure: string) => [
-    { area: 'Web', tools: 'Laravel · React' },
-    { area: 'Mobile', tools: 'Flutter' },
-    { area: infrastructure, tools: 'Server · CI/CD' },
-];
+import { paragraphs, useContent, useSections } from '@/lib/content';
 
 export function About() {
-    const t = copy[useLocale()];
+    const t = useContent('about');
+    const { numberOf } = useSections();
 
     return (
         <section
@@ -62,7 +15,7 @@ export function About() {
             <Container className="grid gap-14 lg:grid-cols-12 lg:gap-10">
                 <div className="flex flex-col gap-8 lg:col-span-6">
                     <SectionHeading
-                        index={6}
+                        index={numberOf('about')}
                         label={t.label}
                         ja="紹介"
                         title={t.title}
@@ -71,10 +24,13 @@ export function About() {
                         delay={100}
                         className="text-ink-soft flex max-w-[560px] flex-col gap-5 text-[16px] leading-[1.8] sm:pl-[calc(1.5rem+2rem)] sm:text-[17px] lg:pl-[calc(1.5rem+3rem)]"
                     >
-                        <p>{t.who}</p>
-                        <p>{t.name}</p>
+                        {[...paragraphs(t.who), ...paragraphs(t.name)].map(
+                            (text) => (
+                                <p key={text}>{text}</p>
+                            ),
+                        )}
                         <ul className="border-line mt-3 grid gap-x-10 gap-y-5 border-t pt-6 sm:grid-cols-2">
-                            {team.map((person) => (
+                            {t.team.map((person) => (
                                 <li
                                     key={person.name}
                                     className="flex flex-col gap-1"
@@ -82,24 +38,30 @@ export function About() {
                                     <span className="text-ink-subtle font-mono text-[11px] tracking-[0.1em] uppercase">
                                         {person.role}
                                     </span>
-                                    <a
-                                        href={person.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="link-sweep text-ink inline-flex items-center gap-1.5 self-start text-[22px] leading-[1.3] font-light tracking-[-0.02em]"
-                                    >
-                                        {person.name}
-                                        <ArrowUpRight
-                                            aria-hidden="true"
-                                            className="size-4"
-                                            strokeWidth={1.5}
-                                        />
-                                    </a>
+                                    {person.url ? (
+                                        <a
+                                            href={person.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="link-sweep text-ink inline-flex items-center gap-1.5 self-start text-[22px] leading-[1.3] font-light tracking-[-0.02em]"
+                                        >
+                                            {person.name}
+                                            <ArrowUpRight
+                                                aria-hidden="true"
+                                                className="size-4"
+                                                strokeWidth={1.5}
+                                            />
+                                        </a>
+                                    ) : (
+                                        <span className="text-ink text-[22px] leading-[1.3] font-light tracking-[-0.02em]">
+                                            {person.name}
+                                        </span>
+                                    )}
                                 </li>
                             ))}
                         </ul>
                         <dl className="border-line flex flex-wrap gap-x-10 gap-y-4 border-t pt-6">
-                            {expertise(t.infrastructure).map((item) => (
+                            {t.expertise.map((item) => (
                                 <div
                                     key={item.area}
                                     className="flex flex-col gap-1"
@@ -118,7 +80,7 @@ export function About() {
 
                 {/* The name, root by root. */}
                 <ul className="border-ink flex flex-col self-end border-t lg:col-span-5 lg:col-start-8">
-                    {roots.map((item, index) => (
+                    {t.roots.map((item, index) => (
                         <li key={item.root}>
                             <Reveal
                                 delay={index * 120}
@@ -129,7 +91,7 @@ export function About() {
                                         {item.root}
                                     </p>
                                     <p className="text-ink-subtle text-[14px]">
-                                        {t.meanings[index]}
+                                        {item.meaning}
                                     </p>
                                 </div>
                                 <p

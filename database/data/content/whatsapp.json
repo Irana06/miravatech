@@ -1,0 +1,10 @@
+{
+    "consult": {
+        "id": "Halo Miravatech, saya ingin konsultasi tentang pembuatan website/aplikasi.",
+        "en": "Hello Miravatech, I would like to discuss a website or app project."
+    },
+    "package": {
+        "id": "Halo Miravatech, saya tertarik dengan paket {paket} ({kategori}). Boleh konsultasi dulu?",
+        "en": "Hello Miravatech, I am interested in the {paket} package ({kategori}). Can we discuss it?"
+    }
+}

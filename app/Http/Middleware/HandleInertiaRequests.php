@@ -2,7 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Content\SiteContent;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use Inertia\Middleware;
 
@@ -42,16 +44,29 @@ class HandleInertiaRequests extends Middleware
             'auth' => [
                 'user' => $request->user(),
             ],
-            'contact' => [
-                'whatsapp' => config('miravatech.whatsapp'),
-                'email' => config('miravatech.email'),
-                'instagram' => config('miravatech.instagram'),
-                'business_hours' => config('miravatech.business_hours'),
-            ],
             // Closures, because the route sets its language after this middleware runs.
+            'site' => fn () => $request->attributes->get('public_page') ? $this->site() : null,
             'locale' => fn () => app()->getLocale(),
             'languages' => fn () => $this->languages($request),
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+        ];
+    }
+
+    /**
+     * What the header, footer and WhatsApp buttons on every public page need.
+     *
+     * @return array<string, mixed>
+     */
+    private function site(): array
+    {
+        $content = app(SiteContent::class);
+
+        return [
+            'company' => Arr::except($content->get('company'), 'terms'),
+            'navigation' => $content->get('navigation'),
+            'whatsapp' => $content->get('whatsapp'),
+            'sections' => $content->visibleSections(),
+            'services' => array_column($content->get('services')['services'], 'title'),
         ];
     }
 
@@ -68,7 +83,7 @@ class HandleInertiaRequests extends Middleware
             return null;
         }
 
-        $query = array_filter([...$request->only('kode'), 'slug' => $request->route('slug')]);
+        $query = array_filter([...$request->only('kode', SiteContent::PREVIEW_PARAMETER), 'slug' => $request->route('slug')]);
 
         return ['id' => route($name, $query), 'en' => route("en.{$name}", $query)];
     }

@@ -1,0 +1,30 @@
+{
+    "back": {
+        "id": "Portofolio",
+        "en": "Portfolio"
+    },
+    "visit": {
+        "id": "Buka project",
+        "en": "Open the project"
+    },
+    "tools": {
+        "id": "Dibangun dengan",
+        "en": "Built with"
+    },
+    "next": {
+        "id": "Berikutnya",
+        "en": "Next"
+    },
+    "ask": {
+        "id": "Konsultasi",
+        "en": "Consult us"
+    },
+    "results": {
+        "id": "Hasil",
+        "en": "Results"
+    },
+    "gallery": {
+        "id": "Tampilan lainnya",
+        "en": "More screens"
+    }
+}

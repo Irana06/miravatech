@@ -7,46 +7,21 @@ import {
     Container,
     WhatsappLink,
 } from '@/components/landing/primitives';
-import { caseStudies } from '@/data/case-studies';
-import { portfolio } from '@/data/portfolio';
+import { paragraphs, useContent, useSections } from '@/lib/content';
 import { localRoutes, sectionHref, useLocale } from '@/lib/locale';
-import { CONSULT_MESSAGE } from '@/lib/whatsapp';
+import type { PortfolioProject } from '@/types';
 
-const copy = {
-    id: {
-        back: 'Portofolio',
-        visit: 'Buka project',
-        tools: 'Dibangun dengan',
-        next: 'Berikutnya',
-        ask: 'Konsultasi',
-        alt: 'Tampilan',
-    },
-    en: {
-        back: 'Portfolio',
-        visit: 'Open the project',
-        tools: 'Built with',
-        next: 'Next',
-        ask: 'Consult us',
-        alt: 'Cover of',
-    },
+type Props = {
+    project: PortfolioProject;
+    next: Pick<PortfolioProject, 'slug' | 'title'> | null;
 };
 
-const withStory = portfolio.filter((item) => item.slug);
-
-export default function CaseStudyPage({ slug }: { slug: string }) {
+export default function CaseStudyPage({ project: item, next }: Props) {
     const locale = useLocale();
-    const t = copy[locale];
-    const index = withStory.findIndex((item) => item.slug === slug);
-    const item = withStory[index];
-    const study = caseStudies[slug];
-
-    // The server only routes known slugs, so this guards a mismatch between the two lists.
-    if (!item || !study) {
-        return null;
-    }
-
-    const { category, summary } = item[locale];
-    const next = withStory[(index + 1) % withStory.length];
+    const t = useContent('casePage');
+    const messages = useContent('whatsapp');
+    const { isVisible } = useSections();
+    const { category, summary } = item;
 
     return (
         <>
@@ -62,7 +37,11 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
                 <Container className="flex flex-col gap-12 sm:gap-20">
                     <header className="flex flex-col gap-6 sm:gap-8">
                         <a
-                            href={sectionHref(locale, 'portofolio')}
+                            href={
+                                isVisible('portfolio')
+                                    ? sectionHref(locale, 'portofolio')
+                                    : localRoutes[locale].home.url()
+                            }
                             className="text-ink-muted hover:text-ink inline-flex min-h-11 items-center gap-2 self-start text-[14px] transition-colors"
                         >
                             <ArrowLeft
@@ -97,13 +76,13 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
 
                     <img
                         src={item.image}
-                        alt={`${t.alt} ${item.title}`}
+                        alt={item.alt}
                         fetchPriority="high"
                         className="bg-paper-deep aspect-[4/3] w-full max-w-[960px] object-cover lg:self-end"
                     />
 
                     <div className="flex flex-col">
-                        {study[locale].sections.map(({ heading, text }) => (
+                        {item.sections.map(({ heading, text }) => (
                             <section
                                 key={heading}
                                 className="border-line grid gap-4 border-t py-8 sm:py-10 lg:grid-cols-[1fr_2fr]"
@@ -111,22 +90,74 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
                                 <h2 className="max-w-[320px] text-[22px] leading-[1.25] font-light tracking-[-0.02em] sm:text-[26px]">
                                     {heading}
                                 </h2>
-                                <p className="text-ink-soft max-w-[640px] text-[16px] leading-[1.8]">
-                                    {text}
-                                </p>
+                                <div className="text-ink-soft flex max-w-[640px] flex-col gap-4 text-[16px] leading-[1.8]">
+                                    {paragraphs(text).map((part) => (
+                                        <p key={part}>{part}</p>
+                                    ))}
+                                </div>
                             </section>
                         ))}
-                        <section className="border-line grid gap-4 border-t py-8 sm:py-10 lg:grid-cols-[1fr_2fr]">
-                            <h2 className="text-[22px] leading-[1.25] font-light tracking-[-0.02em] sm:text-[26px]">
-                                {t.tools}
-                            </h2>
-                            <ul className="text-ink-soft flex flex-wrap gap-x-6 gap-y-2 text-[16px] leading-[1.8]">
-                                {study.tools.map((tool) => (
-                                    <li key={tool}>{tool}</li>
-                                ))}
-                            </ul>
-                        </section>
+                        {item.results.length > 0 && (
+                            <section className="border-line grid gap-4 border-t py-8 sm:py-10 lg:grid-cols-[1fr_2fr]">
+                                <h2 className="text-[22px] leading-[1.25] font-light tracking-[-0.02em] sm:text-[26px]">
+                                    {t.results}
+                                </h2>
+                                <dl className="flex flex-wrap gap-x-12 gap-y-6">
+                                    {item.results.map(({ value, label }) => (
+                                        <div
+                                            key={label}
+                                            className="flex max-w-[220px] flex-col-reverse justify-end gap-1"
+                                        >
+                                            <dt className="text-ink-muted text-[15px] leading-[1.6]">
+                                                {label}
+                                            </dt>
+                                            <dd className="text-[34px] leading-none font-light tracking-[-0.03em] sm:text-[44px]">
+                                                {value}
+                                            </dd>
+                                        </div>
+                                    ))}
+                                </dl>
+                            </section>
+                        )}
+                        {item.tools.length > 0 && (
+                            <section className="border-line grid gap-4 border-t py-8 sm:py-10 lg:grid-cols-[1fr_2fr]">
+                                <h2 className="text-[22px] leading-[1.25] font-light tracking-[-0.02em] sm:text-[26px]">
+                                    {t.tools}
+                                </h2>
+                                <ul className="text-ink-soft flex flex-wrap gap-x-6 gap-y-2 text-[16px] leading-[1.8]">
+                                    {item.tools.map((tool) => (
+                                        <li key={tool}>{tool}</li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
                     </div>
+
+                    {item.gallery.length > 0 && (
+                        <section
+                            aria-label={t.gallery}
+                            className="grid gap-x-10 gap-y-12 md:grid-cols-2"
+                        >
+                            {item.gallery.map(({ image, alt, caption }) => (
+                                <figure
+                                    key={image}
+                                    className="flex flex-col gap-3"
+                                >
+                                    <img
+                                        src={image}
+                                        alt={alt}
+                                        loading="lazy"
+                                        className="bg-paper-deep aspect-[4/3] w-full object-contain"
+                                    />
+                                    {caption && (
+                                        <figcaption className="text-ink-muted text-[14px] leading-[1.6]">
+                                            {caption}
+                                        </figcaption>
+                                    )}
+                                </figure>
+                            ))}
+                        </section>
+                    )}
 
                     <div className="flex flex-col gap-10">
                         <div className="flex flex-wrap gap-3">
@@ -146,13 +177,13 @@ export default function CaseStudyPage({ slug }: { slug: string }) {
                                 </a>
                             )}
                             <WhatsappLink
-                                message={CONSULT_MESSAGE[locale]}
+                                message={messages.consult}
                                 className={buttonOutline}
                             >
                                 {t.ask}
                             </WhatsappLink>
                         </div>
-                        {next?.slug && (
+                        {next && (
                             <Link
                                 href={localRoutes[locale].caseStudy(next.slug)}
                                 className="border-ink group flex items-center justify-between gap-6 border-t pt-8"

@@ -7,34 +7,15 @@ import {
     Container,
     WhatsappLink,
 } from '@/components/landing/primitives';
+import { useContent, useSections } from '@/lib/content';
 import { sectionHref, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
-import { CONSULT_MESSAGE } from '@/lib/whatsapp';
-
-const copy = {
-    id: {
-        lines: ['Teknologi yang', 'membawa bisnis', 'ke masa depan'],
-        intro: 'Miravatech membangun website, aplikasi mobile, dan server yang rapi dan mudah dikembangkan. Harga bersahabat untuk bisnis yang baru mulai, dengan standar kerja yang siap untuk skala lebih besar.',
-        audienceLabel: 'Untuk',
-        audience: 'UMKM, industri, klien internasional',
-        consult: 'Konsultasi gratis',
-        packages: 'Lihat paket',
-        meaning: 'mirai · masa depan',
-    },
-    en: {
-        lines: ['Technology that', 'takes business', 'to the future'],
-        intro: 'Miravatech builds websites, mobile apps and servers that are clean and easy to extend. Friendly prices for businesses just starting out, with working standards ready for a larger scale.',
-        audienceLabel: 'For',
-        audience: 'Small businesses, industry, international clients',
-        consult: 'Free consultation',
-        packages: 'See packages',
-        meaning: 'mirai · the future',
-    },
-};
 
 export function Hero() {
     const locale = useLocale();
-    const t = copy[locale];
+    const t = useContent('hero');
+    const messages = useContent('whatsapp');
+    const { isVisible } = useSections();
 
     return (
         <section className="relative overflow-hidden">
@@ -80,26 +61,28 @@ export function Hero() {
                             </div>
                             <div className="flex gap-4">
                                 <dt className="text-ink-subtle w-16 shrink-0">
-                                    Stack
+                                    {t.stackLabel}
                                 </dt>
-                                <dd>Laravel, React, Flutter, server</dd>
+                                <dd>{t.stack}</dd>
                             </div>
                         </dl>
 
                         <div className="flex flex-col gap-3 sm:col-span-2 sm:flex-row lg:col-span-4 lg:flex-wrap lg:content-start lg:justify-end">
                             <WhatsappLink
-                                message={CONSULT_MESSAGE[locale]}
+                                message={messages.consult}
                                 className={cn(buttonPrimary, 'h-13 px-7')}
                             >
                                 {t.consult}
                                 <ArrowRight className="size-4" />
                             </WhatsappLink>
-                            <a
-                                href={sectionHref(locale, 'paket')}
-                                className={cn(buttonOutline, 'h-13 px-7')}
-                            >
-                                {t.packages}
-                            </a>
+                            {isVisible('pricing') && (
+                                <a
+                                    href={sectionHref(locale, 'paket')}
+                                    className={cn(buttonOutline, 'h-13 px-7')}
+                                >
+                                    {t.packages}
+                                </a>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -135,7 +118,7 @@ function Sunrise({ className }: { className?: string }) {
                     未来
                 </span>
                 <span className="font-mono tracking-[0.08em] uppercase">
-                    {copy[useLocale()].meaning}
+                    {useContent('hero').meaning}
                 </span>
             </div>
         </div>

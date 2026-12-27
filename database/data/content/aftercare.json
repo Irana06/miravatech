@@ -1,0 +1,42 @@
+{
+    "title": {
+        "id": "Setelah project selesai, pilih yang paling nyaman.",
+        "en": "When the project is done, choose what suits you."
+    },
+    "intro": {
+        "id": "Dua-duanya tersedia. Bisa juga mulai dengan Maintenance, lalu minta serah terima kapan saja.",
+        "en": "Both are available. You can also start with Maintenance and ask for a handover at any time."
+    },
+    "options": [
+        {
+            "title": {
+                "id": "Dirawat Miravatech",
+                "en": "Miravatech looks after it"
+            },
+            "badge": {
+                "id": "Paling banyak dipilih",
+                "en": "Chosen most often"
+            },
+            "description": {
+                "id": "Website atau aplikasi tetap online di server yang kami kelola. Update, backup, dan perbaikan sudah diurus lewat paket Maintenance bulanan, jadi Anda cukup fokus ke bisnis.",
+                "en": "Your website or app stays online on servers we manage. A monthly Maintenance package covers updates, backups and fixes, so you can focus on your business."
+            },
+            "kanji": "守"
+        },
+        {
+            "title": {
+                "id": "Serah terima source code",
+                "en": "Source code handover"
+            },
+            "badge": {
+                "id": null,
+                "en": null
+            },
+            "description": {
+                "id": "Source code, database, dan akses server diserahkan lengkap dengan panduan singkat. Anda bebas mengelola sendiri atau dengan tim Anda.",
+                "en": "You receive the source code, database and server access with a short guide. Manage it yourself or with your own team."
+            },
+            "kanji": "渡"
+        }
+    ]
+}

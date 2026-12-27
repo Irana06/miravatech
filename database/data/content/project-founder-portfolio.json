@@ -1,0 +1,66 @@
+{
+    "title": "founder.miravatech.dev",
+    "category": {
+        "id": "Website · React",
+        "en": "Website · React"
+    },
+    "summary": {
+        "id": "Portofolio pribadi dengan terminal interaktif, di-hosting sendiri di home server lewat Cloudflare Tunnel.",
+        "en": "A personal portfolio with an interactive terminal, self-hosted on a home server through Cloudflare Tunnel."
+    },
+    "highlights": {
+        "id": [
+            "Terminal yang benar-benar bisa diketik, diagram alur ala BPMN",
+            "Satu file data untuk semua konten dan halaman CV",
+            "Server di rumah, tanpa port terbuka, lewat Cloudflare Tunnel"
+        ],
+        "en": [
+            "A terminal you can actually type in, BPMN-style flow diagrams",
+            "One data file for all content and the CV page",
+            "Home server with no open ports, through Cloudflare Tunnel"
+        ]
+    },
+    "image": "/images/portfolio/founder-portfolio.webp",
+    "imageEn": null,
+    "alt": {
+        "id": "Tampilan founder.miravatech.dev",
+        "en": "Cover of founder.miravatech.dev"
+    },
+    "url": "https://founder.miravatech.dev",
+    "comingSoon": null,
+    "sections": [
+        {
+            "heading": {
+                "id": "Terminal yang menjawab",
+                "en": "A terminal that answers"
+            },
+            "text": {
+                "id": "Pengunjung bisa mengetik perintah di terminal pada halaman depan. Jawabannya diambil dari data yang sama dengan isi halaman, jadi keduanya selalu cocok.",
+                "en": "Visitors can type commands into a terminal on the front page. The answers come from the same data as the page itself, so the two always match."
+            }
+        },
+        {
+            "heading": {
+                "id": "Satu file untuk semua isi",
+                "en": "One file for all content"
+            },
+            "text": {
+                "id": "Profil, project, pengalaman, dan sertifikat ditulis di satu file data. Halaman CV dibuat dari file yang sama dan siap dicetak. Bagian yang datanya kosong tidak ditampilkan.",
+                "en": "The profile, projects, experience and certificates are written in one data file. The CV page is made from the same file and is ready to print. Sections without data are not shown."
+            }
+        },
+        {
+            "heading": {
+                "id": "Berjalan di server sendiri",
+                "en": "Running on its own server"
+            },
+            "text": {
+                "id": "Situs ini di-hosting di home server dan terhubung ke internet lewat Cloudflare Tunnel, tanpa membuka port di jaringan rumah.",
+                "en": "The site is hosted on a home server and reaches the internet through Cloudflare Tunnel, with no open ports on the home network."
+            }
+        }
+    ],
+    "tools": ["React", "Vite", "TypeScript", "Tailwind CSS", "GSAP"],
+    "results": [],
+    "gallery": []
+}

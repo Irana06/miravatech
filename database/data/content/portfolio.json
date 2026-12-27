@@ -1,0 +1,22 @@
+{
+    "label": {
+        "id": "Portofolio",
+        "en": "Portfolio"
+    },
+    "title": {
+        "id": "Karya terpilih.",
+        "en": "Selected work."
+    },
+    "clients": {
+        "id": "Kata klien",
+        "en": "What clients say"
+    },
+    "soon": {
+        "id": "Segera hadir",
+        "en": "Coming soon"
+    },
+    "story": {
+        "id": "Baca studi kasus",
+        "en": "Read the case study"
+    }
+}

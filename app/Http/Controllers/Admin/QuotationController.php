@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Content\SiteContent;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\QuotationRequest;
 use App\Models\Lead;
@@ -13,6 +14,8 @@ use Inertia\Response;
 
 class QuotationController extends Controller
 {
+    public function __construct(private SiteContent $content) {}
+
     public function create(Lead $lead): Response
     {
         return Inertia::render('admin/quotations/create', [
@@ -26,10 +29,10 @@ class QuotationController extends Controller
                 ]],
                 'discount' => 0,
                 'tax_rate' => '0',
-                'terms' => Quotation::DEFAULT_TERMS[$lead->locale],
+                'terms' => $this->content->text('company', 'terms', $lead->locale),
                 'valid_until' => now('Asia/Jakarta')->addDays(Quotation::VALID_DAYS)->toDateString(),
             ],
-            'defaultTerms' => Quotation::DEFAULT_TERMS,
+            'defaultTerms' => $this->content->raw('company')['terms'],
         ]);
     }
 
@@ -58,7 +61,7 @@ class QuotationController extends Controller
                 'terms' => $quotation->terms,
                 'valid_until' => $quotation->valid_until->toDateString(),
             ],
-            'defaultTerms' => Quotation::DEFAULT_TERMS,
+            'defaultTerms' => $this->content->raw('company')['terms'],
         ]);
     }
 

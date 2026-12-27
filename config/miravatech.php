@@ -8,7 +8,8 @@ return [
     |--------------------------------------------------------------------------
     |
     | Contact details shown on the public website. The WhatsApp number is used
-    | for every "order / consult" button; write it as 08xx or 628xx.
+    | for every "order / consult" button; write it as 08xx or 628xx. These are
+    | used until the details are saved in the admin under Konten.
     |
     */
 
@@ -31,17 +32,5 @@ return [
     */
 
     'show_prices' => (bool) env('MIRAVATECH_SHOW_PRICES', false),
-
-    /*
-    |--------------------------------------------------------------------------
-    | Case Studies
-    |--------------------------------------------------------------------------
-    |
-    | Portfolio items with their own page. The texts are in
-    | resources/js/data/case-studies.ts, under the same names.
-    |
-    */
-
-    'case_studies' => ['monshika', 'otosora', 'founder-portfolio', 'cofounder-portfolio'],
 
 ];

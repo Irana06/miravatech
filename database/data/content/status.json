@@ -1,0 +1,38 @@
+{
+    "label": {
+        "id": "Cek status project",
+        "en": "Project status"
+    },
+    "title": {
+        "id": "Pantau progres project Anda, kapan saja.",
+        "en": "Follow your project at any time."
+    },
+    "intro": {
+        "id": "Setiap order mendapat kode project. Masukkan kodenya untuk melihat tahap pengerjaan terbaru beserta catatan dari developer, tanpa perlu menunggu balasan chat.",
+        "en": "Every order gets a project code. Enter it to see the current stage and the latest note from the developers, without waiting for a chat reply."
+    },
+    "badge": {
+        "id": "Contoh tampilan",
+        "en": "Example"
+    },
+    "exampleTitle": {
+        "id": "Website Company Profile",
+        "en": "Company Profile Website"
+    },
+    "examplePackage": {
+        "id": "Paket Take · Website",
+        "en": "Take package · Website"
+    },
+    "exampleNote": {
+        "id": "Halaman beranda dan katalog sudah bisa dicoba.",
+        "en": "The home page and catalog are ready to try."
+    },
+    "exampleBrief": {
+        "id": "2 Sep",
+        "en": "2 Sep"
+    },
+    "exampleDesign": {
+        "id": "9 Sep",
+        "en": "9 Sep"
+    }
+}

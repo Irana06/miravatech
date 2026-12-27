@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Content\SiteContent;
 use App\Enums\LeadStageEnum;
 use App\Mail\QuotationSent;
 use App\Models\Lead;
@@ -108,15 +109,15 @@ class QuotationTest extends TestCase
             ->assertInertia(fn (Assert $page) => $page
                 ->component('admin/quotations/create')
                 ->where('quotation.items.0', ['description' => 'Website Development', 'quantity' => 1, 'price' => 2_000_000])
-                ->where('quotation.terms', Quotation::DEFAULT_TERMS['en']));
+                ->where('quotation.terms', app(SiteContent::class)->text('company', 'terms', 'en')));
     }
 
-    public function test_the_default_terms_match_the_faq()
+    public function test_the_first_payment_terms_match_the_faq()
     {
-        $faq = (string) file_get_contents(resource_path('js/data/faq.ts'));
+        $content = app(SiteContent::class);
 
-        foreach (Quotation::DEFAULT_TERMS as $terms) {
-            $this->assertStringContainsString($terms, $faq);
+        foreach (['id', 'en'] as $locale) {
+            $this->assertStringContainsString((string) $content->text('company', 'terms', $locale), json_encode($content->get('faq', $locale), JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
         }
     }
 

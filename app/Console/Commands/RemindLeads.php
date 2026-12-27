@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Content\SiteContent;
 use App\Mail\LeadReminder;
 use App\Models\Lead;
 use Illuminate\Console\Command;
@@ -20,8 +21,9 @@ class RemindLeads extends Command
      */
     protected $description = 'Email each owner the leads that are due for follow-up';
 
-    public function handle(): int
+    public function handle(SiteContent $content): int
     {
+        $team = (string) $content->text('company', 'email');
         $failed = false;
 
         Lead::query()
@@ -30,7 +32,7 @@ class RemindLeads extends Command
             ->orderBy('follow_up_on')
             ->get()
             // Leads without an owner, or whose owner left the team, go to the shared mailbox.
-            ->groupBy(fn (Lead $lead) => $lead->owner?->is_admin ? $lead->owner->email : (string) config('miravatech.email'))
+            ->groupBy(fn (Lead $lead) => $lead->owner?->is_admin ? $lead->owner->email : $team)
             ->each(function ($leads, string $email) use (&$failed) {
                 try {
                     Mail::to($email)->send(new LeadReminder($leads));

@@ -2,36 +2,12 @@ import { Form } from '@inertiajs/react';
 import type { ComponentProps } from 'react';
 import { buttonPrimary } from '@/components/landing/primitives';
 import { Spinner } from '@/components/ui/spinner';
+import { useContent } from '@/lib/content';
 import { localRoutes, useLocale } from '@/lib/locale';
 import { cn } from '@/lib/utils';
 
 const control =
     'border-line-strong placeholder:text-ink-subtle focus-visible:border-ink focus-visible:outline-ai aria-invalid:border-red-700 w-full rounded-none border-b bg-transparent py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-4';
-
-const copy = {
-    id: {
-        title: 'Bagaimana pengalaman Anda?',
-        intro: 'Project Anda sudah selesai. Ulasan Anda membantu calon klien lain mengenal cara kerja kami.',
-        quote: 'Ulasan',
-        name: 'Nama yang ditampilkan',
-        role: 'Peran atau nama usaha (opsional)',
-        consent:
-            'Miravatech boleh menampilkan ulasan, nama, dan peran ini di website.',
-        submit: 'Kirim ulasan',
-        thanks: 'Terima kasih, ulasan Anda sudah kami terima. Ulasan akan tampil di website setelah kami periksa.',
-    },
-    en: {
-        title: 'How was it?',
-        intro: 'Your project is finished. Your review helps other clients get to know how we work.',
-        quote: 'Review',
-        name: 'Name to show',
-        role: 'Role or business name (optional)',
-        consent:
-            'Miravatech may show this review, name and role on the website.',
-        submit: 'Send review',
-        thanks: 'Thank you, we have received your review. It will appear on the website after we check it.',
-    },
-};
 
 const fields = ['quote', 'name', 'role', 'consent'];
 
@@ -43,7 +19,7 @@ export function ReviewForm({
     state: 'open' | 'sent';
 }) {
     const locale = useLocale();
-    const t = copy[locale];
+    const t = useContent('statusPage').review;
 
     if (state === 'sent') {
         return (

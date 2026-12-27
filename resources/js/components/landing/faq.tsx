@@ -3,33 +3,15 @@ import { useReducedMotion } from 'motion/react';
 import * as m from 'motion/react-m';
 import { useId, useState } from 'react';
 import { Container, SectionHeading } from '@/components/landing/primitives';
-import { faq } from '@/data/faq';
-import type { FaqItem } from '@/data/faq';
-import { useLocale } from '@/lib/locale';
+import { paragraphs, useContent, useSections } from '@/lib/content';
 import { cn } from '@/lib/utils';
+import type { SiteTexts } from '@/types';
 
-// Answers that still hold a [PLACEHOLDER] stay hidden until the real policy is filled in.
-const isAnswered = (item: FaqItem) => !/\[[^\]]+\]/.test(item.answer);
-
-const copy = {
-    id: {
-        title: 'Yang sering ditanyakan.',
-        intro: 'Pertanyaan lain? Tanyakan langsung lewat WhatsApp.',
-    },
-    en: {
-        title: 'Common questions.',
-        intro: 'Something else? Ask us on WhatsApp.',
-    },
-};
+type FaqItem = SiteTexts['faq']['items'][number];
 
 export function Faq() {
-    const locale = useLocale();
-    const t = copy[locale];
-    const answered = faq[locale].filter(isAnswered);
-
-    if (answered.length === 0) {
-        return null;
-    }
+    const t = useContent('faq');
+    const { numberOf } = useSections();
 
     return (
         <section
@@ -38,7 +20,7 @@ export function Faq() {
         >
             <Container className="grid gap-12 lg:grid-cols-12 lg:gap-10">
                 <SectionHeading
-                    index={7}
+                    index={numberOf('faq')}
                     label="FAQ"
                     ja="質問"
                     title={t.title}
@@ -47,7 +29,7 @@ export function Faq() {
                 />
 
                 <div className="border-ink border-t lg:col-span-7">
-                    {answered.map((item, index) => (
+                    {t.items.map((item, index) => (
                         <Entry
                             key={item.question}
                             item={item}
@@ -100,9 +82,17 @@ function Entry({ item, defaultOpen }: { item: FaqItem; defaultOpen: boolean }) {
                 }}
                 className="overflow-hidden"
             >
-                <p className="text-ink-muted max-w-[640px] pb-7 text-[15px] leading-[1.8] sm:pb-9 sm:text-base">
-                    {item.answer}
-                </p>
+                {paragraphs(item.answer).map((text, index, all) => (
+                    <p
+                        key={text}
+                        className={cn(
+                            'text-ink-muted max-w-[640px] pb-7 text-[15px] leading-[1.8] sm:pb-9 sm:text-base',
+                            index < all.length - 1 && 'pb-4 sm:pb-4',
+                        )}
+                    >
+                        {text}
+                    </p>
+                ))}
             </m.div>
         </div>
     );

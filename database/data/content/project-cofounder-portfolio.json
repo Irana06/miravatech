@@ -1,0 +1,56 @@
+{
+    "title": "cofounder.miravatech.dev",
+    "category": {
+        "id": "Website · Next.js",
+        "en": "Website · Next.js"
+    },
+    "summary": {
+        "id": "Portofolio pribadi Lumiva, software engineer dan cofounder Miravatech, dengan nuansa Jepang di setiap bagiannya.",
+        "en": "The personal portfolio of Lumiva, software engineer and Miravatech cofounder, with Japanese touches throughout."
+    },
+    "highlights": {
+        "id": [
+            "Dibangun dengan Next.js 16 dan Tailwind CSS 4",
+            "Tema terang dan gelap, dengan CV yang bisa diunduh",
+            "Proyek pilihan di bidang kesehatan, keuangan, dan open source"
+        ],
+        "en": [
+            "Built with Next.js 16 and Tailwind CSS 4",
+            "Light and dark themes, with a downloadable CV",
+            "Selected projects in health, finance and open source"
+        ]
+    },
+    "image": "/images/portfolio/cofounder-portfolio.webp",
+    "imageEn": null,
+    "alt": {
+        "id": "Tampilan cofounder.miravatech.dev",
+        "en": "Cover of cofounder.miravatech.dev"
+    },
+    "url": "https://cofounder.miravatech.dev",
+    "comingSoon": null,
+    "sections": [
+        {
+            "heading": {
+                "id": "Nuansa Jepang yang konsisten",
+                "en": "A consistent Japanese character"
+            },
+            "text": {
+                "id": "Sentuhan Jepang dipakai di setiap bagian halaman, dengan tema terang dan gelap.",
+                "en": "Japanese touches run through every part of the page, in both a light and a dark theme."
+            }
+        },
+        {
+            "heading": {
+                "id": "Pekerjaan yang mudah dilihat",
+                "en": "Work that is easy to find"
+            },
+            "text": {
+                "id": "Halaman ini menampilkan project pilihan di bidang kesehatan, keuangan, dan open source. CV-nya bisa langsung diunduh.",
+                "en": "The page shows selected projects in health, finance and open source. The CV can be downloaded directly."
+            }
+        }
+    ],
+    "tools": ["Next.js 16", "Tailwind CSS 4"],
+    "results": [],
+    "gallery": []
+}

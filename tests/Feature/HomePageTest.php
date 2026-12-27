@@ -80,7 +80,7 @@ class HomePageTest extends TestCase
 
         $this->get(route('home'))
             ->assertInertia(fn (Assert $page) => $page
-                ->where('contact.whatsapp', '081234567890')
+                ->where('site.company.whatsapp', '081234567890')
             );
     }
 }

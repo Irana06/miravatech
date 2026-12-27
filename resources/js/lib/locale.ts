@@ -34,31 +34,3 @@ export const localRoutes = {
 export function sectionHref(locale: Locale, id: string) {
     return `${locale === 'en' ? '/en' : '/'}#${id}`;
 }
-
-const days: Record<string, string> = {
-    Senin: 'Monday',
-    Selasa: 'Tuesday',
-    Rabu: 'Wednesday',
-    Kamis: 'Thursday',
-    Jumat: 'Friday',
-    Sabtu: 'Saturday',
-    Minggu: 'Sunday',
-};
-
-/**
- * When visitors can expect a reply. The hours are typed in Indonesian in .env.
- * A plain number means "replies within N hours".
- */
-export function replyTime(hours: string, locale: Locale) {
-    if (/^\d+$/.test(hours)) {
-        return locale === 'en'
-            ? `We reply within ${hours} hours.`
-            : `Dibalas dalam ${hours} jam.`;
-    }
-
-    return locale === 'en'
-        ? `We reply ${hours
-              .replace(/\p{L}+/gu, (word) => days[word] ?? word)
-              .replace('WIB', 'WIB (UTC+7)')}.`
-        : `Balasan pada ${hours}.`;
-}

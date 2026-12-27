@@ -1,0 +1,94 @@
+{
+    "label": {
+        "id": "Tentang",
+        "en": "About"
+    },
+    "title": {
+        "id": "Kami tim di balik Miravatech.",
+        "en": "We are the team behind Miravatech."
+    },
+    "who": {
+        "id": "Tim developer profesional yang membangun website dengan Laravel dan React, aplikasi mobile dengan Flutter, dan mengurus server sampai semuanya benar-benar online.",
+        "en": "A professional developer team. We build websites with Laravel and React, mobile apps with Flutter, and run the servers until everything is really online."
+    },
+    "name": {
+        "id": "Nama Miravatech artinya kurang lebih teknologi yang menciptakan inovasi untuk masa depan.",
+        "en": "The name Miravatech means, roughly, technology that creates innovation for the future."
+    },
+    "team": [
+        {
+            "name": "Yushika",
+            "role": {
+                "id": "Founder",
+                "en": "Founder"
+            },
+            "url": "https://founder.miravatech.dev"
+        },
+        {
+            "name": "Lumiva",
+            "role": {
+                "id": "Cofounder",
+                "en": "Cofounder"
+            },
+            "url": "https://cofounder.miravatech.dev"
+        }
+    ],
+    "expertise": [
+        {
+            "area": {
+                "id": "Web",
+                "en": "Web"
+            },
+            "tools": {
+                "id": "Laravel · React",
+                "en": "Laravel · React"
+            }
+        },
+        {
+            "area": {
+                "id": "Mobile",
+                "en": "Mobile"
+            },
+            "tools": {
+                "id": "Flutter",
+                "en": "Flutter"
+            }
+        },
+        {
+            "area": {
+                "id": "Infrastruktur",
+                "en": "Infrastructure"
+            },
+            "tools": {
+                "id": "Server · CI/CD",
+                "en": "Server · CI/CD"
+            }
+        }
+    ],
+    "roots": [
+        {
+            "root": "Mira",
+            "ja": "未来",
+            "meaning": {
+                "id": "dari mirai, masa depan",
+                "en": "from mirai, the future"
+            }
+        },
+        {
+            "root": "Vate",
+            "ja": "革新",
+            "meaning": {
+                "id": "dari innovate, inovasi",
+                "en": "from innovate"
+            }
+        },
+        {
+            "root": "Tech",
+            "ja": "技術",
+            "meaning": {
+                "id": "teknologi",
+                "en": "technology"
+            }
+        }
+    ]
+}

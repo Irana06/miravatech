@@ -1,6 +1,6 @@
-import { usePage } from '@inertiajs/react';
 import type { ComponentProps, ReactNode } from 'react';
 import { Reveal } from '@/components/landing/motion';
+import { useContent } from '@/lib/content';
 import { whatsappLink } from '@/lib/whatsapp';
 import { cn } from '@/lib/utils';
 
@@ -121,7 +121,7 @@ type WhatsappLinkProps = Omit<ComponentProps<'a'>, 'href'> & {
  * Opens WhatsApp with a pre-filled message, using the configured business number.
  */
 export function WhatsappLink({ message, ...props }: WhatsappLinkProps) {
-    const { contact } = usePage().props;
+    const contact = useContent('company');
     const href = whatsappLink(contact.whatsapp, message);
     const external = href.startsWith('https://');
 

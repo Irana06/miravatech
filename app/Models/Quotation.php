@@ -33,12 +33,6 @@ class Quotation extends Model
     /** @use HasFactory<QuotationFactory> */
     use HasFactory, HasUuids;
 
-    /** The same payment terms as the FAQ (resources/js/data/faq.ts): change both together. */
-    public const DEFAULT_TERMS = [
-        'id' => 'DP 50% sebelum pengerjaan dimulai, pelunasan 50% setelah project selesai dan sebelum online atau serah terima.',
-        'en' => '50% before work starts and 50% when the project is finished, before launch or handover.',
-    ];
-
     public const VALID_DAYS = 14;
 
     /**

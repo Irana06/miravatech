@@ -1,0 +1,66 @@
+{
+    "label": {
+        "id": "Paket & harga",
+        "en": "Packages & pricing"
+    },
+    "title": {
+        "id": "Harga bersahabat, mulai dari yang paling sederhana.",
+        "en": "Friendly prices, starting with the simplest."
+    },
+    "intro": {
+        "id": "Tiga tingkatan ala Jepang: Ume (梅, plum), Take (竹, bambu), dan Matsu (松, pinus) yang tertinggi. Mulai dari yang Anda butuhkan sekarang, naik kelas saat bisnis tumbuh. Semua paket bisa disesuaikan.",
+        "en": "Three Japanese ranks: Ume (梅, plum), Take (竹, bamboo) and Matsu (松, pine), the highest. Start with what you need now and move up as your business grows. Every package can be adjusted."
+    },
+    "tabs": {
+        "id": "Kategori layanan",
+        "en": "Service categories"
+    },
+    "perMonth": {
+        "id": "/bulan",
+        "en": "/month"
+    },
+    "startingPrices": {
+        "id": "Harga di atas adalah harga awal; harga final ditentukan setelah diskusi brief.",
+        "en": "These are starting prices. We set the final price after discussing your brief."
+    },
+    "hiddenPrices": {
+        "id": "Harga sedang kami susun ulang. Tanyakan langsung via WhatsApp untuk penawaran sesuai kebutuhan Anda.",
+        "en": "We are revising our prices. Ask on WhatsApp for a quote that fits your needs."
+    },
+    "orderNote": {
+        "id": "Tombol pesan membuka WhatsApp dengan pesan yang sudah terisi otomatis.",
+        "en": "The buttons open WhatsApp with a message already written."
+    },
+    "recommended": {
+        "id": "Rekomendasi",
+        "en": "Recommended"
+    },
+    "price": {
+        "id": "Harga",
+        "en": "Price"
+    },
+    "from": {
+        "id": "Mulai dari",
+        "en": "From"
+    },
+    "custom": {
+        "id": "Sesuai brief",
+        "en": "Depends on the brief"
+    },
+    "soon": {
+        "id": "Segera hadir",
+        "en": "Coming soon"
+    },
+    "order": {
+        "id": "Pesan via WhatsApp",
+        "en": "Order on WhatsApp"
+    },
+    "discuss": {
+        "id": "Diskusikan via WhatsApp",
+        "en": "Discuss on WhatsApp"
+    },
+    "ask": {
+        "id": "Tanya harga via WhatsApp",
+        "en": "Ask for the price on WhatsApp"
+    }
+}

@@ -64,10 +64,11 @@ class ContentImageController extends Controller
         }
 
         // Phones store photos sideways with a note on how to turn them. That note is lost in WebP.
-        $orientation = function_exists('exif_read_data') && $file->getMimeType() === 'image/jpeg'
-            ? (@exif_read_data($file->getPathname())['Orientation'] ?? 1)
-            : 1;
-        $image = imagerotate($image, [3 => 180, 6 => -90, 8 => 90][$orientation] ?? 0, 0) ?: $image;
+        $exif = function_exists('exif_read_data') && $file->getMimeType() === 'image/jpeg'
+            ? @exif_read_data($file->getPathname())
+            : false;
+        $turn = [3 => 180, 6 => -90, 8 => 90][$exif['Orientation'] ?? 1] ?? 0;
+        $image = imagerotate($image, $turn, 0) ?: $image;
 
         imagepalettetotruecolor($image);
         imagesavealpha($image, true);
